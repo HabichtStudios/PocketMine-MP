@@ -23,6 +23,9 @@ declare(strict_types=1);
 
 namespace pocketmine\block;
 
+use pocketmine\block\utils\StaticSupportTrait;
+use pocketmine\math\Facing;
+
 class DecorativePlant extends Flowable{
 
 	public function getFlameEncouragement() : int{
@@ -31,5 +34,20 @@ class DecorativePlant extends Flowable{
 
 	public function getFlammability() : int{
 		return 100;
+	}
+
+	use StaticSupportTrait;
+
+	private function canBeSupportedAt(Block $block) : bool{
+		$below = $block->getSide(Facing::DOWN);
+		$onSoil = $below->hasTypeTag(BlockTypeTags::DIRT) || $below->hasTypeTag(BlockTypeTags::MUD);
+		return match($this->getTypeId()){
+			//dry vegetation also grows on sand and terracotta
+			BlockTypeIds::SHORT_DRY_GRASS, BlockTypeIds::TALL_DRY_GRASS, BlockTypeIds::RED_SHRUB => $onSoil ||
+				$below->hasTypeTag(BlockTypeTags::SAND) ||
+				$below->getTypeId() === BlockTypeIds::HARDENED_CLAY ||
+				$below->getTypeId() === BlockTypeIds::STAINED_CLAY,
+			default => $onSoil
+		};
 	}
 }

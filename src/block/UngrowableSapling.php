@@ -23,6 +23,8 @@ declare(strict_types=1);
 
 namespace pocketmine\block;
 
+use pocketmine\block\utils\StaticSupportTrait;
+use pocketmine\math\Facing;
 use pocketmine\data\runtime\RuntimeDataDescriber;
 
 class UngrowableSapling extends Flowable{
@@ -38,5 +40,12 @@ class UngrowableSapling extends Flowable{
 	public function setReady(bool $ready) : self{
 		$this->ready = $ready;
 		return $this;
+	}
+
+	use StaticSupportTrait;
+
+	private function canBeSupportedAt(Block $block) : bool{
+		$below = $block->getSide(Facing::DOWN);
+		return $below->hasTypeTag(BlockTypeTags::DIRT) || $below->hasTypeTag(BlockTypeTags::MUD);
 	}
 }

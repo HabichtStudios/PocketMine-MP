@@ -351,7 +351,7 @@ final class VanillaItemsInputs extends RegistrySource{
 		self::register("poplar_boat", fn(IID $id) => new LimitedStackItem($id, "Poplar Boat", 1));
 		self::register("poplar_chest_boat", fn(IID $id) => new LimitedStackItem($id, "Poplar Chest Boat", 1));
 		self::register("portfolio", fn(IID $id) => new Item($id, "Portfolio"));
-		self::register("powder_snow_bucket", fn(IID $id) => new LimitedStackItem($id, "Powder Snow Bucket", 1));
+		self::register("powder_snow_bucket", fn(IID $id) => new PowderSnowBucket($id, "Powder Snow Bucket"));
 		self::register("pufferfish_bucket", fn(IID $id) => new LimitedStackItem($id, "Pufferfish Bucket", 1));
 		self::register("pufferfish_spawn_egg", fn(IID $id) => new Item($id, "Pufferfish Spawn Egg"));
 		self::register("purple_bundle", fn(IID $id) => new LimitedStackItem($id, "Purple Bundle", 1));

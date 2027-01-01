@@ -23,5 +23,37 @@ declare(strict_types=1);
 
 namespace pocketmine\block;
 
+use pocketmine\item\Item;
+use pocketmine\item\ItemTypeIds;
+use pocketmine\item\VanillaItems;
+use pocketmine\math\Vector3;
+use pocketmine\player\Player;
+use pocketmine\world\sound\BucketFillWaterSound;
+
 class PowderSnow extends Transparent{
+
+	protected function recalculateCollisionBoxes() : array{
+		//entities sink into powder snow
+		return [];
+	}
+
+	public function onInteract(Item $item, int $face, Vector3 $clickVector, ?Player $player = null, array &$returnedItems = []) : bool{
+		if($item->getTypeId() !== ItemTypeIds::BUCKET){
+			return false;
+		}
+		$world = $this->position->getWorld();
+		$world->setBlock($this->position, VanillaBlocks::AIR());
+		$world->addSound($this->position->add(0.5, 0.5, 0.5), new BucketFillWaterSound());
+		$item->pop();
+		$returnedItems[] = VanillaItems::POWDER_SNOW_BUCKET();
+		return true;
+	}
+
+	public function getDropsForCompatibleTool(Item $item) : array{
+		return [];
+	}
+
+	public function isAffectedBySilkTouch() : bool{
+		return false;
+	}
 }

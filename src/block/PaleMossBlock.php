@@ -23,7 +23,7 @@ declare(strict_types=1);
 
 namespace pocketmine\block;
 
-class PaleMossBlock extends Opaque{
+class PaleMossBlock extends MossBlock{
 
 	public function getFlameEncouragement() : int{
 		return 15;

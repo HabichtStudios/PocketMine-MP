@@ -450,7 +450,7 @@ final class VanillaItems{
 	private static Item $_mPORTFOLIO;
 	private static Potato $_mPOTATO;
 	private static Potion $_mPOTION;
-	private static LimitedStackItem $_mPOWDER_SNOW_BUCKET;
+	private static PowderSnowBucket $_mPOWDER_SNOW_BUCKET;
 	private static Item $_mPRISMARINE_CRYSTALS;
 	private static Item $_mPRISMARINE_SHARD;
 	private static Item $_mPRIZE_POTTERY_SHERD;
@@ -1061,7 +1061,7 @@ final class VanillaItems{
 			"portfolio" => fn(Item $v) => self::$_mPORTFOLIO = $v,
 			"potato" => fn(Potato $v) => self::$_mPOTATO = $v,
 			"potion" => fn(Potion $v) => self::$_mPOTION = $v,
-			"powder_snow_bucket" => fn(LimitedStackItem $v) => self::$_mPOWDER_SNOW_BUCKET = $v,
+			"powder_snow_bucket" => fn(PowderSnowBucket $v) => self::$_mPOWDER_SNOW_BUCKET = $v,
 			"prismarine_crystals" => fn(Item $v) => self::$_mPRISMARINE_CRYSTALS = $v,
 			"prismarine_shard" => fn(Item $v) => self::$_mPRISMARINE_SHARD = $v,
 			"prize_pottery_sherd" => fn(Item $v) => self::$_mPRIZE_POTTERY_SHERD = $v,
@@ -3324,7 +3324,7 @@ final class VanillaItems{
 		return clone self::$_mPOTION;
 	}
 
-	public static function POWDER_SNOW_BUCKET() : LimitedStackItem{
+	public static function POWDER_SNOW_BUCKET() : PowderSnowBucket{
 		if(!isset(self::$_mPOWDER_SNOW_BUCKET)){ self::init(); }
 		return clone self::$_mPOWDER_SNOW_BUCKET;
 	}

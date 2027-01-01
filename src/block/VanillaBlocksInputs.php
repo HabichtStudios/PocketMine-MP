@@ -1204,7 +1204,7 @@ final class VanillaBlocksInputs extends RegistrySource{
 		self::register("packed_ice_brick_wall", fn(BID $id) => new Wall($id, "Packed Ice Brick Wall", $iceInfo));
 		self::register("chiseled_packed_ice", fn(BID $id) => new Opaque($id, "Chiseled Packed Ice", $iceInfo));
 		self::register("dripstone_block", fn(BID $id) => new Opaque($id, "Dripstone Block", new Info(BreakInfo::pickaxe(1.5, ToolTier::WOOD, 5.0))));
-		self::register("moss_block", fn(BID $id) => new Opaque($id, "Moss Block", new Info(new BreakInfo(0.1, ToolType::HOE))));
+		self::register("moss_block", fn(BID $id) => new MossBlock($id, "Moss Block", new Info(new BreakInfo(0.1, ToolType::HOE), [Tags::DIRT])));
 
 		$concreteInfo = new Info(BreakInfo::pickaxe(1.8, ToolTier::WOOD, 0.36 * 5));
 		self::register("concrete_slab", fn(BID $id) => new ConcreteSlab($id, "Concrete", $concreteInfo));
@@ -1241,7 +1241,7 @@ final class VanillaBlocksInputs extends RegistrySource{
 		self::register("honey_block", fn(BID $id) => new HoneyBlock($id, "Honey Block", new Info(new BreakInfo(0.0, ToolType::NONE, 0, 0.0 * 5))));
 		self::register("conduit", fn(BID $id) => new Conduit($id, "Conduit", new Info(new BreakInfo(3.0, ToolType::NONE, 0, 3.0 * 5))));
 		self::register("frog_spawn", fn(BID $id) => new FrogSpawn($id, "Frog Spawn", new Info(new BreakInfo(0.0, ToolType::NONE, 0, 0.0 * 5))));
-		self::register("pale_moss_block", fn(BID $id) => new PaleMossBlock($id, "Pale Moss Block", new Info(new BreakInfo(0.1, ToolType::HOE, 0, 0.1 * 5))));
+		self::register("pale_moss_block", fn(BID $id) => new PaleMossBlock($id, "Pale Moss Block", new Info(new BreakInfo(0.1, ToolType::HOE, 0, 0.1 * 5), [Tags::DIRT])));
 		self::register("deny", fn(BID $id) => new Deny($id, "Deny", new Info(new BreakInfo(0.2, ToolType::NONE, 0, 3600.0 * 5))));
 		self::register("allow", fn(BID $id) => new Allow($id, "Allow", new Info(new BreakInfo(0.2, ToolType::NONE, 0, 3600.0 * 5))));
 		self::register("target", fn(BID $id) => new Target($id, "Target", new Info(new BreakInfo(0.5, ToolType::NONE, 0, 0.5 * 5))));

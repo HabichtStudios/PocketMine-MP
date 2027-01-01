@@ -23,9 +23,15 @@ declare(strict_types=1);
 
 namespace pocketmine\block;
 
+use pocketmine\block\utils\Fallable;
+use pocketmine\block\utils\FallableTrait;
+use pocketmine\entity\object\FallingBlock;
+use pocketmine\item\Item;
+use pocketmine\world\particle\BlockBreakParticle;
+use pocketmine\world\sound\BlockBreakSound;
 use pocketmine\data\runtime\RuntimeDataDescriber;
 
-class SuspiciousBlock extends Opaque{
+class SuspiciousBlock extends Opaque implements Fallable{
 	protected int $brushedProgress = 0;
 	protected bool $hanging = false;
 
@@ -51,5 +57,23 @@ class SuspiciousBlock extends Opaque{
 	public function setHanging(bool $hanging) : self{
 		$this->hanging = $hanging;
 		return $this;
+	}
+
+	use FallableTrait;
+
+	public function onHitGround(FallingBlock $blockEntity) : bool{
+		$position = $blockEntity->getPosition();
+		$position->getWorld()->addParticle($position, new BlockBreakParticle($this));
+		$position->getWorld()->addSound($position, new BlockBreakSound($this));
+		//suspicious blocks break instead of landing
+		return false;
+	}
+
+	public function getDropsForCompatibleTool(Item $item) : array{
+		return [];
+	}
+
+	public function isAffectedBySilkTouch() : bool{
+		return false;
 	}
 }
