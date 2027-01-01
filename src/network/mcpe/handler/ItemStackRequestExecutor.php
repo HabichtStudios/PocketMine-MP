@@ -23,7 +23,16 @@ declare(strict_types=1);
 
 namespace pocketmine\network\mcpe\handler;
 
+use pocketmine\block\inventory\AnvilInventory;
+use pocketmine\block\inventory\BeaconInventory;
 use pocketmine\block\inventory\EnchantInventory;
+use pocketmine\block\inventory\GrindstoneInventory;
+use pocketmine\block\inventory\LoomInventory;
+use pocketmine\block\inventory\SmithingTableInventory;
+use pocketmine\block\tile\Beacon as TileBeacon;
+use pocketmine\inventory\transaction\WorkstationCalculator;
+use pocketmine\inventory\transaction\WorkstationResult;
+use pocketmine\inventory\transaction\WorkstationTransaction;
 use pocketmine\inventory\Inventory;
 use pocketmine\inventory\transaction\action\CreateItemAction;
 use pocketmine\inventory\transaction\action\DestroyItemAction;
@@ -44,6 +53,10 @@ use pocketmine\network\mcpe\protocol\types\inventory\stackrequest\CraftingCreate
 use pocketmine\network\mcpe\protocol\types\inventory\stackrequest\CraftRecipeAutoStackRequestAction;
 use pocketmine\network\mcpe\protocol\types\inventory\stackrequest\CraftRecipeStackRequestAction;
 use pocketmine\network\mcpe\protocol\types\inventory\stackrequest\CreativeCreateStackRequestAction;
+use pocketmine\network\mcpe\protocol\types\inventory\stackrequest\LoomStackRequestAction;
+use pocketmine\network\mcpe\protocol\types\inventory\stackrequest\GrindstoneStackRequestAction;
+use pocketmine\network\mcpe\protocol\types\inventory\stackrequest\CraftRecipeOptionalStackRequestAction;
+use pocketmine\network\mcpe\protocol\types\inventory\stackrequest\BeaconPaymentStackRequestAction;
 use pocketmine\network\mcpe\protocol\types\inventory\stackrequest\DeprecatedCraftingResultsStackRequestAction;
 use pocketmine\network\mcpe\protocol\types\inventory\stackrequest\DestroyStackRequestAction;
 use pocketmine\network\mcpe\protocol\types\inventory\stackrequest\DropStackRequestAction;
@@ -265,6 +278,39 @@ class ItemStackRequestExecutor{
 	/**
 	 * @throws ItemStackRequestProcessException
 	 */
+	private function beginWorkstation(?WorkstationResult $result) : void{
+		if($this->specialTransaction !== null){
+			throw new ItemStackRequestProcessException("Another special transaction is already in progress");
+		}
+		if($result === null){
+			throw new ItemStackRequestProcessException("These items can't be combined");
+		}
+		$this->specialTransaction = new WorkstationTransaction($this->player, $result);
+		$this->setNextCreatedItem($result->output);
+	}
+
+	/**
+	 * @throws ItemStackRequestProcessException
+	 */
+	private function beginBeaconPayment(int $primary, int $secondary) : void{
+		$window = $this->player->getCurrentWindow();
+		if(!$window instanceof BeaconInventory){
+			throw new ItemStackRequestProcessException("No beacon open");
+		}
+		$position = $window->getHolder();
+		$tile = $position->getWorld()->getTile($position);
+		$payment = $window->getItem(BeaconInventory::SLOT_PAYMENT);
+		if(!$tile instanceof TileBeacon || !TileBeacon::isPayment($payment) || !$tile->isValidChoice($primary, $secondary)){
+			throw new ItemStackRequestProcessException("Invalid beacon payment");
+		}
+		$this->beginWorkstation(new WorkstationResult(null, [(clone $payment)->setCount(1)], 0, function() use ($tile, $primary, $secondary) : void{
+			$tile->activate($primary, $secondary);
+		}));
+	}
+
+	/**
+	 * @throws ItemStackRequestProcessException
+	 */
 	protected function takeCreatedItem(int $count) : Item{
 		if($count < 1){
 			//this should be impossible at the protocol level, but in case of buggy core code this will prevent exploits
@@ -295,7 +341,7 @@ class ItemStackRequestExecutor{
 	 * @throws ItemStackRequestProcessException
 	 */
 	private function assertDoingCrafting() : void{
-		if(!$this->specialTransaction instanceof CraftingTransaction && !$this->specialTransaction instanceof EnchantingTransaction){
+		if(!$this->specialTransaction instanceof CraftingTransaction && !$this->specialTransaction instanceof EnchantingTransaction && !$this->specialTransaction instanceof WorkstationTransaction){
 			if($this->specialTransaction === null){
 				throw new ItemStackRequestProcessException("Expected CraftRecipe or CraftRecipeAuto action to precede this action");
 			}else{
@@ -331,7 +377,10 @@ class ItemStackRequestExecutor{
 
 		}elseif($action instanceof DestroyStackRequestAction){
 			$destroyed = $this->removeItemFromSlot($action->getSource(), $action->getCount());
-			$this->builder->addAction(new DestroyItemAction($destroyed));
+			//beacon payments are balanced by the workstation transaction instead
+			if(!($this->specialTransaction instanceof WorkstationTransaction && $this->player->getCurrentWindow() instanceof BeaconInventory)){
+				$this->builder->addAction(new DestroyItemAction($destroyed));
+			}
 
 		}elseif($action instanceof CreativeCreateStackRequestAction){
 			$item = $this->player->getCreativeInventory()->getItem($action->getCreativeItemId());
@@ -348,9 +397,26 @@ class ItemStackRequestExecutor{
 					$this->specialTransaction = new EnchantingTransaction($this->player, $option, $optionId + 1);
 					$this->setNextCreatedItem($window->getOutput($optionId));
 				}
+			}elseif($window instanceof SmithingTableInventory){
+				$this->beginWorkstation(WorkstationCalculator::smithing($window));
 			}else{
 				$this->beginCrafting($action->getRecipeId(), $action->getRepetitions());
 			}
+		}elseif($action instanceof CraftRecipeOptionalStackRequestAction){
+			$window = $this->player->getCurrentWindow();
+			if(!$window instanceof AnvilInventory){
+				throw new ItemStackRequestProcessException("No anvil open");
+			}
+			$name = $this->request->getFilterStrings()[$action->getFilterStringIndex()] ?? null;
+			$this->beginWorkstation(WorkstationCalculator::anvil($this->player, $window, $name));
+		}elseif($action instanceof GrindstoneStackRequestAction){
+			$window = $this->player->getCurrentWindow();
+			$this->beginWorkstation($window instanceof GrindstoneInventory ? WorkstationCalculator::grindstone($window) : null);
+		}elseif($action instanceof LoomStackRequestAction){
+			$window = $this->player->getCurrentWindow();
+			$this->beginWorkstation($window instanceof LoomInventory && $action->getRepetitions() === 1 ? WorkstationCalculator::loom($window, $action->getPatternId()) : null);
+		}elseif($action instanceof BeaconPaymentStackRequestAction){
+			$this->beginBeaconPayment($action->getPrimaryEffectId(), $action->getSecondaryEffectId());
 		}elseif($action instanceof CraftRecipeAutoStackRequestAction){
 			$this->beginCrafting($action->getRecipeId(), $action->getRepetitions());
 		}elseif($action instanceof CraftingConsumeInputStackRequestAction){

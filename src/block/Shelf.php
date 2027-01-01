@@ -23,14 +23,18 @@ declare(strict_types=1);
 
 namespace pocketmine\block;
 
+use pocketmine\block\tile\Shelf as TileShelf;
 use pocketmine\block\utils\HorizontalFacing;
 use pocketmine\block\utils\HorizontalFacingTrait;
 use pocketmine\data\runtime\RuntimeDataDescriber;
 use pocketmine\item\Item;
+use pocketmine\math\Axis;
 use pocketmine\math\Facing;
 use pocketmine\math\Vector3;
 use pocketmine\player\Player;
 use pocketmine\world\BlockTransaction;
+use function max;
+use function min;
 
 class Shelf extends Transparent implements HorizontalFacing{
 	use HorizontalFacingTrait{
@@ -70,6 +74,33 @@ class Shelf extends Transparent implements HorizontalFacing{
 			$this->facing = Facing::opposite($player->getHorizontalFacing());
 		}
 		return parent::place($tx, $item, $blockReplace, $blockClicked, $face, $clickVector, $player);
+	}
+
+	public function onInteract(Item $item, int $face, Vector3 $clickVector, ?Player $player = null, array &$returnedItems = []) : bool{
+		if($player === null || $face !== $this->facing){
+			return false;
+		}
+		$world = $this->position->getWorld();
+		$tile = $world->getTile($this->position);
+		if(!$tile instanceof TileShelf){
+			$tile = new TileShelf($world, $this->position);
+			$world->addTile($tile);
+		}
+
+		$x = Facing::axis($face) === Axis::X ? $clickVector->z : $clickVector->x;
+		if(Facing::isPositive(Facing::rotateY($face, true))){
+			$x = 1 - $x;
+		}
+		$slot = max(0, min(2, (int) ($x * 3)));
+
+		//swap the held stack with the clicked slot
+		$stored = $tile->getItem($slot);
+		$tile->setItem($slot, $item);
+		$item->pop($item->getCount());
+		$returnedItems[] = $stored;
+
+		$world->setBlock($this->position, $this);
+		return true;
 	}
 
 	public function getFlameEncouragement() : int{

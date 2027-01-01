@@ -55,6 +55,8 @@ final class TileFactory{
 		$this->register(Beacon::class, ["Beacon", "minecraft:beacon"]);
 		$this->register(Bed::class, ["Bed", "minecraft:bed"]);
 		$this->register(Bell::class, ["Bell", "minecraft:bell"]);
+		$this->register(BrushableBlock::class, ["BrushableBlock", "minecraft:brushable_block"]);
+		$this->register(Shelf::class, ["Shelf", "minecraft:shelf"]);
 		$this->register(BlastFurnace::class, ["BlastFurnace", "minecraft:blast_furnace"]);
 		$this->register(BrewingStand::class, ["BrewingStand", "minecraft:brewing_stand"]);
 		$this->register(Campfire::class, ["Campfire", "minecraft:campfire"]);

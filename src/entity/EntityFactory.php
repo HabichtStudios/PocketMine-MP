@@ -34,6 +34,10 @@ use pocketmine\data\SavedDataLoadingException;
 use pocketmine\entity\EntityDataHelper as Helper;
 use pocketmine\entity\object\AreaEffectCloud;
 use pocketmine\entity\object\EndCrystal;
+use pocketmine\block\utils\DyeColor;
+use pocketmine\data\bedrock\DyeColorIdMap;
+use pocketmine\entity\object\ArmorStand;
+use pocketmine\entity\object\Cushion;
 use pocketmine\entity\object\ExperienceOrb;
 use pocketmine\entity\object\FallingBlock;
 use pocketmine\entity\object\ItemEntity;
@@ -143,6 +147,15 @@ final class EntityFactory{
 			}
 			return new ItemEntity(Helper::parseLocation($nbt, $world), $item, $nbt);
 		}, ['Item', 'minecraft:item']);
+
+		$this->register(ArmorStand::class, function(World $world, CompoundTag $nbt) : ArmorStand{
+			return new ArmorStand(Helper::parseLocation($nbt, $world), $nbt);
+		}, ['ArmorStand', 'minecraft:armor_stand']);
+
+		$this->register(Cushion::class, function(World $world, CompoundTag $nbt) : Cushion{
+			$color = DyeColorIdMap::getInstance()->fromId($nbt->getByte('Color', 0)) ?? DyeColor::WHITE;
+			return new Cushion(Helper::parseLocation($nbt, $world), $color, $nbt);
+		}, ['Cushion', 'minecraft:cushion']);
 
 		$this->register(Painting::class, function(World $world, CompoundTag $nbt) : Painting{
 			$motive = PaintingMotive::getMotiveByName($nbt->getString(Painting::TAG_MOTIVE));

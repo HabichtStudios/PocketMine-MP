@@ -27,6 +27,7 @@ use pocketmine\block\utils\GrindstoneAttachment;
 use pocketmine\block\utils\HorizontalFacing;
 use pocketmine\block\utils\HorizontalFacingTrait;
 use pocketmine\data\runtime\RuntimeDataDescriber;
+use pocketmine\block\inventory\GrindstoneInventory;
 use pocketmine\item\Item;
 use pocketmine\math\Facing;
 use pocketmine\math\Vector3;
@@ -64,5 +65,10 @@ class Grindstone extends Transparent implements HorizontalFacing{
 			$this->facing = $face;
 		}
 		return parent::place($tx, $item, $blockReplace, $blockClicked, $face, $clickVector, $player);
+	}
+
+	public function onInteract(Item $item, int $face, Vector3 $clickVector, ?Player $player = null, array &$returnedItems = []) : bool{
+		$player?->setCurrentWindow(new GrindstoneInventory($this->position));
+		return true;
 	}
 }

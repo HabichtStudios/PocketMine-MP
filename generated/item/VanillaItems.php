@@ -51,7 +51,7 @@ final class VanillaItems{
 	private static Item $_mARCHER_POTTERY_SHERD;
 	private static Item $_mARMADILLO_SCUTE;
 	private static Item $_mARMADILLO_SPAWN_EGG;
-	private static LimitedStackItem $_mARMOR_STAND;
+	private static ArmorStandItem $_mARMOR_STAND;
 	private static Item $_mARMS_UP_POTTERY_SHERD;
 	private static Arrow $_mARROW;
 	private static LimitedStackItem $_mAXOLOTL_BUCKET;
@@ -74,7 +74,7 @@ final class VanillaItems{
 	private static HangingSign $_mBIRCH_HANGING_SIGN;
 	private static ItemBlockWallOrFloor $_mBIRCH_SIGN;
 	private static LimitedStackItem $_mBLACK_BUNDLE;
-	private static Item $_mBLACK_CUSHION;
+	private static CushionItem $_mBLACK_CUSHION;
 	private static LimitedStackItem $_mBLACK_HARNESS;
 	private static Item $_mBLADE_POTTERY_SHERD;
 	private static Item $_mBLAZE_POWDER;
@@ -82,7 +82,7 @@ final class VanillaItems{
 	private static Item $_mBLAZE_SPAWN_EGG;
 	private static Item $_mBLEACH;
 	private static LimitedStackItem $_mBLUE_BUNDLE;
-	private static Item $_mBLUE_CUSHION;
+	private static CushionItem $_mBLUE_CUSHION;
 	private static Egg $_mBLUE_EGG;
 	private static LimitedStackItem $_mBLUE_HARNESS;
 	private static Item $_mBOARD;
@@ -100,7 +100,7 @@ final class VanillaItems{
 	private static Item $_mBREWER_POTTERY_SHERD;
 	private static Item $_mBRICK;
 	private static LimitedStackItem $_mBROWN_BUNDLE;
-	private static Item $_mBROWN_CUSHION;
+	private static CushionItem $_mBROWN_CUSHION;
 	private static Egg $_mBROWN_EGG;
 	private static LimitedStackItem $_mBROWN_HARNESS;
 	private static SimpleDurableItem $_mBRUSH;
@@ -204,7 +204,7 @@ final class VanillaItems{
 	private static ItemBlockWallOrFloor $_mCRIMSON_SIGN;
 	private static SimpleDurableItem $_mCROSSBOW;
 	private static LimitedStackItem $_mCYAN_BUNDLE;
-	private static Item $_mCYAN_CUSHION;
+	private static CushionItem $_mCYAN_CUSHION;
 	private static LimitedStackItem $_mCYAN_HARNESS;
 	private static Item $_mDANGER_POTTERY_SHERD;
 	private static Boat $_mDARK_OAK_BOAT;
@@ -297,10 +297,10 @@ final class VanillaItems{
 	private static Item $_mGOLD_INGOT;
 	private static Item $_mGOLD_NUGGET;
 	private static LimitedStackItem $_mGRAY_BUNDLE;
-	private static Item $_mGRAY_CUSHION;
+	private static CushionItem $_mGRAY_CUSHION;
 	private static LimitedStackItem $_mGRAY_HARNESS;
 	private static LimitedStackItem $_mGREEN_BUNDLE;
-	private static Item $_mGREEN_CUSHION;
+	private static CushionItem $_mGREEN_CUSHION;
 	private static LimitedStackItem $_mGREEN_HARNESS;
 	private static Item $_mGUARDIAN_SPAWN_EGG;
 	private static Item $_mGUNPOWDER;
@@ -350,20 +350,20 @@ final class VanillaItems{
 	private static Armor $_mLEATHER_PANTS;
 	private static Armor $_mLEATHER_TUNIC;
 	private static LimitedStackItem $_mLIGHT_BLUE_BUNDLE;
-	private static Item $_mLIGHT_BLUE_CUSHION;
+	private static CushionItem $_mLIGHT_BLUE_CUSHION;
 	private static LimitedStackItem $_mLIGHT_BLUE_HARNESS;
 	private static LimitedStackItem $_mLIGHT_GRAY_BUNDLE;
-	private static Item $_mLIGHT_GRAY_CUSHION;
+	private static CushionItem $_mLIGHT_GRAY_CUSHION;
 	private static LimitedStackItem $_mLIGHT_GRAY_HARNESS;
 	private static LimitedStackItem $_mLIME_BUNDLE;
-	private static Item $_mLIME_CUSHION;
+	private static CushionItem $_mLIME_CUSHION;
 	private static LimitedStackItem $_mLIME_HARNESS;
 	private static SplashPotion $_mLINGERING_POTION;
 	private static Item $_mLLAMA_SPAWN_EGG;
 	private static LimitedStackItem $_mLODESTONE_COMPASS;
 	private static Mace $_mMACE;
 	private static LimitedStackItem $_mMAGENTA_BUNDLE;
-	private static Item $_mMAGENTA_CUSHION;
+	private static CushionItem $_mMAGENTA_CUSHION;
 	private static LimitedStackItem $_mMAGENTA_HARNESS;
 	private static Item $_mMAGMA_CREAM;
 	private static Item $_mMAGMA_CUBE_SPAWN_EGG;
@@ -416,7 +416,7 @@ final class VanillaItems{
 	private static Item $_mOMINOUS_BOTTLE;
 	private static Item $_mOMINOUS_TRIAL_KEY;
 	private static LimitedStackItem $_mORANGE_BUNDLE;
-	private static Item $_mORANGE_CUSHION;
+	private static CushionItem $_mORANGE_CUSHION;
 	private static LimitedStackItem $_mORANGE_HARNESS;
 	private static PaintingItem $_mPAINTING;
 	private static UnplaceableBoat $_mPALE_OAK_BOAT;
@@ -436,7 +436,7 @@ final class VanillaItems{
 	private static Item $_mPIG_SPAWN_EGG;
 	private static Item $_mPILLAGER_SPAWN_EGG;
 	private static LimitedStackItem $_mPINK_BUNDLE;
-	private static Item $_mPINK_CUSHION;
+	private static CushionItem $_mPINK_CUSHION;
 	private static LimitedStackItem $_mPINK_HARNESS;
 	private static PitcherPod $_mPITCHER_POD;
 	private static Item $_mPLENTY_POTTERY_SHERD;
@@ -460,7 +460,7 @@ final class VanillaItems{
 	private static PumpkinPie $_mPUMPKIN_PIE;
 	private static PumpkinSeeds $_mPUMPKIN_SEEDS;
 	private static LimitedStackItem $_mPURPLE_BUNDLE;
-	private static Item $_mPURPLE_CUSHION;
+	private static CushionItem $_mPURPLE_CUSHION;
 	private static LimitedStackItem $_mPURPLE_HARNESS;
 	private static Item $_mRABBIT_FOOT;
 	private static Item $_mRABBIT_HIDE;
@@ -502,7 +502,7 @@ final class VanillaItems{
 	private static Item $_mRECOVERY_COMPASS;
 	private static Redstone $_mREDSTONE_DUST;
 	private static LimitedStackItem $_mRED_BUNDLE;
-	private static Item $_mRED_CUSHION;
+	private static CushionItem $_mRED_CUSHION;
 	private static LimitedStackItem $_mRED_HARNESS;
 	private static Item $_mRESIN_BRICK;
 	private static Item $_mRIB_ARMOR_TRIM_SMITHING_TEMPLATE;
@@ -589,7 +589,7 @@ final class VanillaItems{
 	private static Item $_mWHEAT;
 	private static WheatSeeds $_mWHEAT_SEEDS;
 	private static LimitedStackItem $_mWHITE_BUNDLE;
-	private static Item $_mWHITE_CUSHION;
+	private static CushionItem $_mWHITE_CUSHION;
 	private static LimitedStackItem $_mWHITE_HARNESS;
 	private static Item $_mWILD_ARMOR_TRIM_SMITHING_TEMPLATE;
 	private static LimitedStackItem $_mWIND_CHARGE;
@@ -607,7 +607,7 @@ final class VanillaItems{
 	private static WritableBook $_mWRITABLE_BOOK;
 	private static WrittenBook $_mWRITTEN_BOOK;
 	private static LimitedStackItem $_mYELLOW_BUNDLE;
-	private static Item $_mYELLOW_CUSHION;
+	private static CushionItem $_mYELLOW_CUSHION;
 	private static LimitedStackItem $_mYELLOW_HARNESS;
 	private static Item $_mZOGLIN_SPAWN_EGG;
 	private static Item $_mZOMBIE_HORSE_SPAWN_EGG;
@@ -662,7 +662,7 @@ final class VanillaItems{
 			"archer_pottery_sherd" => fn(Item $v) => self::$_mARCHER_POTTERY_SHERD = $v,
 			"armadillo_scute" => fn(Item $v) => self::$_mARMADILLO_SCUTE = $v,
 			"armadillo_spawn_egg" => fn(Item $v) => self::$_mARMADILLO_SPAWN_EGG = $v,
-			"armor_stand" => fn(LimitedStackItem $v) => self::$_mARMOR_STAND = $v,
+			"armor_stand" => fn(ArmorStandItem $v) => self::$_mARMOR_STAND = $v,
 			"arms_up_pottery_sherd" => fn(Item $v) => self::$_mARMS_UP_POTTERY_SHERD = $v,
 			"arrow" => fn(Arrow $v) => self::$_mARROW = $v,
 			"axolotl_bucket" => fn(LimitedStackItem $v) => self::$_mAXOLOTL_BUCKET = $v,
@@ -685,7 +685,7 @@ final class VanillaItems{
 			"birch_hanging_sign" => fn(HangingSign $v) => self::$_mBIRCH_HANGING_SIGN = $v,
 			"birch_sign" => fn(ItemBlockWallOrFloor $v) => self::$_mBIRCH_SIGN = $v,
 			"black_bundle" => fn(LimitedStackItem $v) => self::$_mBLACK_BUNDLE = $v,
-			"black_cushion" => fn(Item $v) => self::$_mBLACK_CUSHION = $v,
+			"black_cushion" => fn(CushionItem $v) => self::$_mBLACK_CUSHION = $v,
 			"black_harness" => fn(LimitedStackItem $v) => self::$_mBLACK_HARNESS = $v,
 			"blade_pottery_sherd" => fn(Item $v) => self::$_mBLADE_POTTERY_SHERD = $v,
 			"blaze_powder" => fn(Item $v) => self::$_mBLAZE_POWDER = $v,
@@ -693,7 +693,7 @@ final class VanillaItems{
 			"blaze_spawn_egg" => fn(Item $v) => self::$_mBLAZE_SPAWN_EGG = $v,
 			"bleach" => fn(Item $v) => self::$_mBLEACH = $v,
 			"blue_bundle" => fn(LimitedStackItem $v) => self::$_mBLUE_BUNDLE = $v,
-			"blue_cushion" => fn(Item $v) => self::$_mBLUE_CUSHION = $v,
+			"blue_cushion" => fn(CushionItem $v) => self::$_mBLUE_CUSHION = $v,
 			"blue_egg" => fn(Egg $v) => self::$_mBLUE_EGG = $v,
 			"blue_harness" => fn(LimitedStackItem $v) => self::$_mBLUE_HARNESS = $v,
 			"board" => fn(Item $v) => self::$_mBOARD = $v,
@@ -711,7 +711,7 @@ final class VanillaItems{
 			"brewer_pottery_sherd" => fn(Item $v) => self::$_mBREWER_POTTERY_SHERD = $v,
 			"brick" => fn(Item $v) => self::$_mBRICK = $v,
 			"brown_bundle" => fn(LimitedStackItem $v) => self::$_mBROWN_BUNDLE = $v,
-			"brown_cushion" => fn(Item $v) => self::$_mBROWN_CUSHION = $v,
+			"brown_cushion" => fn(CushionItem $v) => self::$_mBROWN_CUSHION = $v,
 			"brown_egg" => fn(Egg $v) => self::$_mBROWN_EGG = $v,
 			"brown_harness" => fn(LimitedStackItem $v) => self::$_mBROWN_HARNESS = $v,
 			"brush" => fn(SimpleDurableItem $v) => self::$_mBRUSH = $v,
@@ -815,7 +815,7 @@ final class VanillaItems{
 			"crimson_sign" => fn(ItemBlockWallOrFloor $v) => self::$_mCRIMSON_SIGN = $v,
 			"crossbow" => fn(SimpleDurableItem $v) => self::$_mCROSSBOW = $v,
 			"cyan_bundle" => fn(LimitedStackItem $v) => self::$_mCYAN_BUNDLE = $v,
-			"cyan_cushion" => fn(Item $v) => self::$_mCYAN_CUSHION = $v,
+			"cyan_cushion" => fn(CushionItem $v) => self::$_mCYAN_CUSHION = $v,
 			"cyan_harness" => fn(LimitedStackItem $v) => self::$_mCYAN_HARNESS = $v,
 			"danger_pottery_sherd" => fn(Item $v) => self::$_mDANGER_POTTERY_SHERD = $v,
 			"dark_oak_boat" => fn(Boat $v) => self::$_mDARK_OAK_BOAT = $v,
@@ -908,10 +908,10 @@ final class VanillaItems{
 			"gold_ingot" => fn(Item $v) => self::$_mGOLD_INGOT = $v,
 			"gold_nugget" => fn(Item $v) => self::$_mGOLD_NUGGET = $v,
 			"gray_bundle" => fn(LimitedStackItem $v) => self::$_mGRAY_BUNDLE = $v,
-			"gray_cushion" => fn(Item $v) => self::$_mGRAY_CUSHION = $v,
+			"gray_cushion" => fn(CushionItem $v) => self::$_mGRAY_CUSHION = $v,
 			"gray_harness" => fn(LimitedStackItem $v) => self::$_mGRAY_HARNESS = $v,
 			"green_bundle" => fn(LimitedStackItem $v) => self::$_mGREEN_BUNDLE = $v,
-			"green_cushion" => fn(Item $v) => self::$_mGREEN_CUSHION = $v,
+			"green_cushion" => fn(CushionItem $v) => self::$_mGREEN_CUSHION = $v,
 			"green_harness" => fn(LimitedStackItem $v) => self::$_mGREEN_HARNESS = $v,
 			"guardian_spawn_egg" => fn(Item $v) => self::$_mGUARDIAN_SPAWN_EGG = $v,
 			"gunpowder" => fn(Item $v) => self::$_mGUNPOWDER = $v,
@@ -961,20 +961,20 @@ final class VanillaItems{
 			"leather_pants" => fn(Armor $v) => self::$_mLEATHER_PANTS = $v,
 			"leather_tunic" => fn(Armor $v) => self::$_mLEATHER_TUNIC = $v,
 			"light_blue_bundle" => fn(LimitedStackItem $v) => self::$_mLIGHT_BLUE_BUNDLE = $v,
-			"light_blue_cushion" => fn(Item $v) => self::$_mLIGHT_BLUE_CUSHION = $v,
+			"light_blue_cushion" => fn(CushionItem $v) => self::$_mLIGHT_BLUE_CUSHION = $v,
 			"light_blue_harness" => fn(LimitedStackItem $v) => self::$_mLIGHT_BLUE_HARNESS = $v,
 			"light_gray_bundle" => fn(LimitedStackItem $v) => self::$_mLIGHT_GRAY_BUNDLE = $v,
-			"light_gray_cushion" => fn(Item $v) => self::$_mLIGHT_GRAY_CUSHION = $v,
+			"light_gray_cushion" => fn(CushionItem $v) => self::$_mLIGHT_GRAY_CUSHION = $v,
 			"light_gray_harness" => fn(LimitedStackItem $v) => self::$_mLIGHT_GRAY_HARNESS = $v,
 			"lime_bundle" => fn(LimitedStackItem $v) => self::$_mLIME_BUNDLE = $v,
-			"lime_cushion" => fn(Item $v) => self::$_mLIME_CUSHION = $v,
+			"lime_cushion" => fn(CushionItem $v) => self::$_mLIME_CUSHION = $v,
 			"lime_harness" => fn(LimitedStackItem $v) => self::$_mLIME_HARNESS = $v,
 			"lingering_potion" => fn(SplashPotion $v) => self::$_mLINGERING_POTION = $v,
 			"llama_spawn_egg" => fn(Item $v) => self::$_mLLAMA_SPAWN_EGG = $v,
 			"lodestone_compass" => fn(LimitedStackItem $v) => self::$_mLODESTONE_COMPASS = $v,
 			"mace" => fn(Mace $v) => self::$_mMACE = $v,
 			"magenta_bundle" => fn(LimitedStackItem $v) => self::$_mMAGENTA_BUNDLE = $v,
-			"magenta_cushion" => fn(Item $v) => self::$_mMAGENTA_CUSHION = $v,
+			"magenta_cushion" => fn(CushionItem $v) => self::$_mMAGENTA_CUSHION = $v,
 			"magenta_harness" => fn(LimitedStackItem $v) => self::$_mMAGENTA_HARNESS = $v,
 			"magma_cream" => fn(Item $v) => self::$_mMAGMA_CREAM = $v,
 			"magma_cube_spawn_egg" => fn(Item $v) => self::$_mMAGMA_CUBE_SPAWN_EGG = $v,
@@ -1027,7 +1027,7 @@ final class VanillaItems{
 			"ominous_bottle" => fn(Item $v) => self::$_mOMINOUS_BOTTLE = $v,
 			"ominous_trial_key" => fn(Item $v) => self::$_mOMINOUS_TRIAL_KEY = $v,
 			"orange_bundle" => fn(LimitedStackItem $v) => self::$_mORANGE_BUNDLE = $v,
-			"orange_cushion" => fn(Item $v) => self::$_mORANGE_CUSHION = $v,
+			"orange_cushion" => fn(CushionItem $v) => self::$_mORANGE_CUSHION = $v,
 			"orange_harness" => fn(LimitedStackItem $v) => self::$_mORANGE_HARNESS = $v,
 			"painting" => fn(PaintingItem $v) => self::$_mPAINTING = $v,
 			"pale_oak_boat" => fn(UnplaceableBoat $v) => self::$_mPALE_OAK_BOAT = $v,
@@ -1047,7 +1047,7 @@ final class VanillaItems{
 			"pig_spawn_egg" => fn(Item $v) => self::$_mPIG_SPAWN_EGG = $v,
 			"pillager_spawn_egg" => fn(Item $v) => self::$_mPILLAGER_SPAWN_EGG = $v,
 			"pink_bundle" => fn(LimitedStackItem $v) => self::$_mPINK_BUNDLE = $v,
-			"pink_cushion" => fn(Item $v) => self::$_mPINK_CUSHION = $v,
+			"pink_cushion" => fn(CushionItem $v) => self::$_mPINK_CUSHION = $v,
 			"pink_harness" => fn(LimitedStackItem $v) => self::$_mPINK_HARNESS = $v,
 			"pitcher_pod" => fn(PitcherPod $v) => self::$_mPITCHER_POD = $v,
 			"plenty_pottery_sherd" => fn(Item $v) => self::$_mPLENTY_POTTERY_SHERD = $v,
@@ -1071,7 +1071,7 @@ final class VanillaItems{
 			"pumpkin_pie" => fn(PumpkinPie $v) => self::$_mPUMPKIN_PIE = $v,
 			"pumpkin_seeds" => fn(PumpkinSeeds $v) => self::$_mPUMPKIN_SEEDS = $v,
 			"purple_bundle" => fn(LimitedStackItem $v) => self::$_mPURPLE_BUNDLE = $v,
-			"purple_cushion" => fn(Item $v) => self::$_mPURPLE_CUSHION = $v,
+			"purple_cushion" => fn(CushionItem $v) => self::$_mPURPLE_CUSHION = $v,
 			"purple_harness" => fn(LimitedStackItem $v) => self::$_mPURPLE_HARNESS = $v,
 			"rabbit_foot" => fn(Item $v) => self::$_mRABBIT_FOOT = $v,
 			"rabbit_hide" => fn(Item $v) => self::$_mRABBIT_HIDE = $v,
@@ -1113,7 +1113,7 @@ final class VanillaItems{
 			"recovery_compass" => fn(Item $v) => self::$_mRECOVERY_COMPASS = $v,
 			"redstone_dust" => fn(Redstone $v) => self::$_mREDSTONE_DUST = $v,
 			"red_bundle" => fn(LimitedStackItem $v) => self::$_mRED_BUNDLE = $v,
-			"red_cushion" => fn(Item $v) => self::$_mRED_CUSHION = $v,
+			"red_cushion" => fn(CushionItem $v) => self::$_mRED_CUSHION = $v,
 			"red_harness" => fn(LimitedStackItem $v) => self::$_mRED_HARNESS = $v,
 			"resin_brick" => fn(Item $v) => self::$_mRESIN_BRICK = $v,
 			"rib_armor_trim_smithing_template" => fn(Item $v) => self::$_mRIB_ARMOR_TRIM_SMITHING_TEMPLATE = $v,
@@ -1200,7 +1200,7 @@ final class VanillaItems{
 			"wheat" => fn(Item $v) => self::$_mWHEAT = $v,
 			"wheat_seeds" => fn(WheatSeeds $v) => self::$_mWHEAT_SEEDS = $v,
 			"white_bundle" => fn(LimitedStackItem $v) => self::$_mWHITE_BUNDLE = $v,
-			"white_cushion" => fn(Item $v) => self::$_mWHITE_CUSHION = $v,
+			"white_cushion" => fn(CushionItem $v) => self::$_mWHITE_CUSHION = $v,
 			"white_harness" => fn(LimitedStackItem $v) => self::$_mWHITE_HARNESS = $v,
 			"wild_armor_trim_smithing_template" => fn(Item $v) => self::$_mWILD_ARMOR_TRIM_SMITHING_TEMPLATE = $v,
 			"wind_charge" => fn(LimitedStackItem $v) => self::$_mWIND_CHARGE = $v,
@@ -1218,7 +1218,7 @@ final class VanillaItems{
 			"writable_book" => fn(WritableBook $v) => self::$_mWRITABLE_BOOK = $v,
 			"written_book" => fn(WrittenBook $v) => self::$_mWRITTEN_BOOK = $v,
 			"yellow_bundle" => fn(LimitedStackItem $v) => self::$_mYELLOW_BUNDLE = $v,
-			"yellow_cushion" => fn(Item $v) => self::$_mYELLOW_CUSHION = $v,
+			"yellow_cushion" => fn(CushionItem $v) => self::$_mYELLOW_CUSHION = $v,
 			"yellow_harness" => fn(LimitedStackItem $v) => self::$_mYELLOW_HARNESS = $v,
 			"zoglin_spawn_egg" => fn(Item $v) => self::$_mZOGLIN_SPAWN_EGG = $v,
 			"zombie_horse_spawn_egg" => fn(Item $v) => self::$_mZOMBIE_HORSE_SPAWN_EGG = $v,
@@ -1329,7 +1329,7 @@ final class VanillaItems{
 		return clone self::$_mARMADILLO_SPAWN_EGG;
 	}
 
-	public static function ARMOR_STAND() : LimitedStackItem{
+	public static function ARMOR_STAND() : ArmorStandItem{
 		if(!isset(self::$_mARMOR_STAND)){ self::init(); }
 		return clone self::$_mARMOR_STAND;
 	}
@@ -1444,7 +1444,7 @@ final class VanillaItems{
 		return clone self::$_mBLACK_BUNDLE;
 	}
 
-	public static function BLACK_CUSHION() : Item{
+	public static function BLACK_CUSHION() : CushionItem{
 		if(!isset(self::$_mBLACK_CUSHION)){ self::init(); }
 		return clone self::$_mBLACK_CUSHION;
 	}
@@ -1484,7 +1484,7 @@ final class VanillaItems{
 		return clone self::$_mBLUE_BUNDLE;
 	}
 
-	public static function BLUE_CUSHION() : Item{
+	public static function BLUE_CUSHION() : CushionItem{
 		if(!isset(self::$_mBLUE_CUSHION)){ self::init(); }
 		return clone self::$_mBLUE_CUSHION;
 	}
@@ -1574,7 +1574,7 @@ final class VanillaItems{
 		return clone self::$_mBROWN_BUNDLE;
 	}
 
-	public static function BROWN_CUSHION() : Item{
+	public static function BROWN_CUSHION() : CushionItem{
 		if(!isset(self::$_mBROWN_CUSHION)){ self::init(); }
 		return clone self::$_mBROWN_CUSHION;
 	}
@@ -2094,7 +2094,7 @@ final class VanillaItems{
 		return clone self::$_mCYAN_BUNDLE;
 	}
 
-	public static function CYAN_CUSHION() : Item{
+	public static function CYAN_CUSHION() : CushionItem{
 		if(!isset(self::$_mCYAN_CUSHION)){ self::init(); }
 		return clone self::$_mCYAN_CUSHION;
 	}
@@ -2559,7 +2559,7 @@ final class VanillaItems{
 		return clone self::$_mGRAY_BUNDLE;
 	}
 
-	public static function GRAY_CUSHION() : Item{
+	public static function GRAY_CUSHION() : CushionItem{
 		if(!isset(self::$_mGRAY_CUSHION)){ self::init(); }
 		return clone self::$_mGRAY_CUSHION;
 	}
@@ -2574,7 +2574,7 @@ final class VanillaItems{
 		return clone self::$_mGREEN_BUNDLE;
 	}
 
-	public static function GREEN_CUSHION() : Item{
+	public static function GREEN_CUSHION() : CushionItem{
 		if(!isset(self::$_mGREEN_CUSHION)){ self::init(); }
 		return clone self::$_mGREEN_CUSHION;
 	}
@@ -2824,7 +2824,7 @@ final class VanillaItems{
 		return clone self::$_mLIGHT_BLUE_BUNDLE;
 	}
 
-	public static function LIGHT_BLUE_CUSHION() : Item{
+	public static function LIGHT_BLUE_CUSHION() : CushionItem{
 		if(!isset(self::$_mLIGHT_BLUE_CUSHION)){ self::init(); }
 		return clone self::$_mLIGHT_BLUE_CUSHION;
 	}
@@ -2839,7 +2839,7 @@ final class VanillaItems{
 		return clone self::$_mLIGHT_GRAY_BUNDLE;
 	}
 
-	public static function LIGHT_GRAY_CUSHION() : Item{
+	public static function LIGHT_GRAY_CUSHION() : CushionItem{
 		if(!isset(self::$_mLIGHT_GRAY_CUSHION)){ self::init(); }
 		return clone self::$_mLIGHT_GRAY_CUSHION;
 	}
@@ -2854,7 +2854,7 @@ final class VanillaItems{
 		return clone self::$_mLIME_BUNDLE;
 	}
 
-	public static function LIME_CUSHION() : Item{
+	public static function LIME_CUSHION() : CushionItem{
 		if(!isset(self::$_mLIME_CUSHION)){ self::init(); }
 		return clone self::$_mLIME_CUSHION;
 	}
@@ -2889,7 +2889,7 @@ final class VanillaItems{
 		return clone self::$_mMAGENTA_BUNDLE;
 	}
 
-	public static function MAGENTA_CUSHION() : Item{
+	public static function MAGENTA_CUSHION() : CushionItem{
 		if(!isset(self::$_mMAGENTA_CUSHION)){ self::init(); }
 		return clone self::$_mMAGENTA_CUSHION;
 	}
@@ -3154,7 +3154,7 @@ final class VanillaItems{
 		return clone self::$_mORANGE_BUNDLE;
 	}
 
-	public static function ORANGE_CUSHION() : Item{
+	public static function ORANGE_CUSHION() : CushionItem{
 		if(!isset(self::$_mORANGE_CUSHION)){ self::init(); }
 		return clone self::$_mORANGE_CUSHION;
 	}
@@ -3254,7 +3254,7 @@ final class VanillaItems{
 		return clone self::$_mPINK_BUNDLE;
 	}
 
-	public static function PINK_CUSHION() : Item{
+	public static function PINK_CUSHION() : CushionItem{
 		if(!isset(self::$_mPINK_CUSHION)){ self::init(); }
 		return clone self::$_mPINK_CUSHION;
 	}
@@ -3374,7 +3374,7 @@ final class VanillaItems{
 		return clone self::$_mPURPLE_BUNDLE;
 	}
 
-	public static function PURPLE_CUSHION() : Item{
+	public static function PURPLE_CUSHION() : CushionItem{
 		if(!isset(self::$_mPURPLE_CUSHION)){ self::init(); }
 		return clone self::$_mPURPLE_CUSHION;
 	}
@@ -3584,7 +3584,7 @@ final class VanillaItems{
 		return clone self::$_mRED_BUNDLE;
 	}
 
-	public static function RED_CUSHION() : Item{
+	public static function RED_CUSHION() : CushionItem{
 		if(!isset(self::$_mRED_CUSHION)){ self::init(); }
 		return clone self::$_mRED_CUSHION;
 	}
@@ -4019,7 +4019,7 @@ final class VanillaItems{
 		return clone self::$_mWHITE_BUNDLE;
 	}
 
-	public static function WHITE_CUSHION() : Item{
+	public static function WHITE_CUSHION() : CushionItem{
 		if(!isset(self::$_mWHITE_CUSHION)){ self::init(); }
 		return clone self::$_mWHITE_CUSHION;
 	}
@@ -4109,7 +4109,7 @@ final class VanillaItems{
 		return clone self::$_mYELLOW_BUNDLE;
 	}
 
-	public static function YELLOW_CUSHION() : Item{
+	public static function YELLOW_CUSHION() : CushionItem{
 		if(!isset(self::$_mYELLOW_CUSHION)){ self::init(); }
 		return clone self::$_mYELLOW_CUSHION;
 	}

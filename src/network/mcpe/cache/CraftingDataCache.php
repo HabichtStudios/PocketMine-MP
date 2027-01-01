@@ -24,7 +24,9 @@ declare(strict_types=1);
 namespace pocketmine\network\mcpe\cache;
 
 use pocketmine\crafting\CraftingManager;
+use pocketmine\crafting\ExactRecipeIngredient;
 use pocketmine\crafting\FurnaceType;
+use pocketmine\crafting\SmithingRecipeList;
 use pocketmine\crafting\ShapedRecipe;
 use pocketmine\crafting\ShapelessRecipe;
 use pocketmine\crafting\ShapelessRecipeType;
@@ -39,6 +41,7 @@ use pocketmine\network\mcpe\protocol\types\recipe\RecipeUnlockingRequirement;
 use pocketmine\network\mcpe\protocol\types\recipe\ShapedRecipe as ProtocolShapedRecipe;
 use pocketmine\network\mcpe\protocol\types\recipe\ShapelessRecipe as ProtocolShapelessRecipe;
 use pocketmine\network\mcpe\protocol\types\recipe\StringIdMetaItemDescriptor;
+use pocketmine\network\mcpe\protocol\types\recipe\SmithingTransformRecipe as ProtocolSmithingTransformRecipe;
 use pocketmine\timings\Timings;
 use pocketmine\utils\AssumptionFailedError;
 use pocketmine\utils\SingletonTrait;
@@ -60,6 +63,7 @@ final class CraftingDataCache{
 	 * This doesn't actually affect the function of the recipe, but it is annoying, so this offset fixes it
 	 */
 	public const RECIPE_ID_OFFSET = 1;
+	private const SMITHING_RECIPE_ID_OFFSET = 1000000;
 
 	public function getCache(CraftingManager $manager) : CraftingDataPacket{
 		$id = spl_object_id($manager);
@@ -192,6 +196,19 @@ final class CraftingDataCache{
 			);
 		}
 
+		$smithingRecipes = [];
+		foreach(SmithingRecipeList::getAll() as $i => [$template, $input, $addition, $output]){
+			$smithingRecipes[] = new ProtocolSmithingTransformRecipe(
+				"pocketmine:smithing_$i",
+				$converter->coreRecipeIngredientToNet(new ExactRecipeIngredient($template)),
+				$converter->coreRecipeIngredientToNet(new ExactRecipeIngredient($input)),
+				$converter->coreRecipeIngredientToNet(new ExactRecipeIngredient($addition)),
+				$converter->coreItemStackToNet($output),
+				CraftingRecipeBlockName::SMITHING_TABLE,
+				self::SMITHING_RECIPE_ID_OFFSET + $i
+			);
+		}
+
 		Timings::$craftingDataCacheRebuild->stopTiming();
 		return CraftingDataPacket::create(
 			$shapedRecipes,
@@ -200,7 +217,7 @@ final class CraftingDataCache{
 			[],
 			[],
 			[],
-			[],
+			$smithingRecipes,
 			[],
 			$potionTypeRecipes,
 			$potionContainerChangeRecipes,

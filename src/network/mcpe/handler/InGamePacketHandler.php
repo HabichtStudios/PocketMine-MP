@@ -27,6 +27,7 @@ use pocketmine\block\BaseSign;
 use pocketmine\block\Lectern;
 use pocketmine\block\tile\Sign;
 use pocketmine\block\utils\SignText;
+use pocketmine\entity\object\Cushion;
 use pocketmine\entity\Attribute;
 use pocketmine\entity\InvalidSkinException;
 use pocketmine\event\player\PlayerEditBookEvent;
@@ -653,6 +654,10 @@ class InGamePacketHandler extends PacketHandler{
 		}
 		if($packet->action === InteractPacket::ACTION_OPEN_INVENTORY && $target === $this->player){
 			$this->inventoryManager->onClientOpenMainInventory();
+			return true;
+		}
+		if($packet->action === InteractPacket::ACTION_LEAVE_VEHICLE && $target instanceof Cushion && $target->getRider() === $this->player){
+			$target->dismount();
 			return true;
 		}
 		return false; //TODO

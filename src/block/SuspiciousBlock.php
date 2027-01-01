@@ -23,10 +23,19 @@ declare(strict_types=1);
 
 namespace pocketmine\block;
 
+use pocketmine\block\tile\BrushableBlock;
 use pocketmine\block\utils\Fallable;
 use pocketmine\block\utils\FallableTrait;
 use pocketmine\entity\object\FallingBlock;
 use pocketmine\item\Item;
+use pocketmine\item\ItemTypeIds;
+use pocketmine\item\Durable;
+use pocketmine\item\VanillaItems;
+use pocketmine\math\Vector3;
+use pocketmine\network\mcpe\protocol\types\LevelSoundEvent;
+use pocketmine\player\Player;
+use pocketmine\world\sound\BrushSound;
+use function array_rand;
 use pocketmine\world\particle\BlockBreakParticle;
 use pocketmine\world\sound\BlockBreakSound;
 use pocketmine\data\runtime\RuntimeDataDescriber;
@@ -60,6 +69,47 @@ class SuspiciousBlock extends Opaque implements Fallable{
 	}
 
 	use FallableTrait;
+
+	public function onInteract(Item $item, int $face, Vector3 $clickVector, ?Player $player = null, array &$returnedItems = []) : bool{
+		if($player === null || $item->getTypeId() !== ItemTypeIds::BRUSH){
+			return false;
+		}
+		$world = $this->position->getWorld();
+		$tile = $world->getTile($this->position);
+		if(!$tile instanceof BrushableBlock){
+			$tile = new BrushableBlock($world, $this->position);
+			$world->addTile($tile);
+		}
+		$tick = $world->getServer()->getTick();
+		if($tick - $tile->getLastBrushTick() < 8){
+			return true;
+		}
+		$tile->setLastBrushTick($tick);
+
+		if($this->brushedProgress < 3){
+			$this->brushedProgress++;
+			$world->addSound($this->position, new BrushSound(LevelSoundEvent::BRUSH));
+			$world->setBlock($this->position, $this);
+			return true;
+		}
+
+		$loot = $tile->getItem();
+		if($loot === null){
+			$table = [
+				VanillaItems::COAL(), VanillaItems::STICK(), VanillaItems::WHEAT(), VanillaItems::BRICK(),
+				VanillaItems::CLAY(), VanillaItems::EMERALD(), VanillaItems::GOLD_NUGGET()
+			];
+			$loot = $table[array_rand($table)];
+		}
+		$drop = $this->position->getSide($face)->add(0.5, 0.25, 0.5);
+		$world->addSound($this->position, new BrushSound(LevelSoundEvent::BRUSH_COMPLETED));
+		$world->setBlock($this->position, $this->getTypeId() === BlockTypeIds::SUSPICIOUS_SAND ? VanillaBlocks::SAND() : VanillaBlocks::GRAVEL());
+		$world->dropItem($drop, $loot);
+		if($item instanceof Durable && $player->hasFiniteResources()){
+			$item->applyDamage(1);
+		}
+		return true;
+	}
 
 	public function onHitGround(FallingBlock $blockEntity) : bool{
 		$position = $blockEntity->getPosition();

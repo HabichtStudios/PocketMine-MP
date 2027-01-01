@@ -23,6 +23,7 @@ declare(strict_types=1);
 
 namespace pocketmine\item;
 
+use pocketmine\block\utils\DyeColor;
 use pocketmine\block\utils\RecordType;
 use pocketmine\block\VanillaBlocks as Blocks;
 use pocketmine\entity\Entity;
@@ -196,7 +197,7 @@ final class VanillaItemsInputs extends RegistrySource{
 		self::register("agent_spawn_egg", fn(IID $id) => new Item($id, "Agent Spawn Egg"));
 		self::register("allay_spawn_egg", fn(IID $id) => new Item($id, "Allay Spawn Egg"));
 		self::register("armadillo_spawn_egg", fn(IID $id) => new Item($id, "Armadillo Spawn Egg"));
-		self::register("armor_stand", fn(IID $id) => new LimitedStackItem($id, "Armor Stand", 16));
+		self::register("armor_stand", fn(IID $id) => new ArmorStandItem($id, "Armor Stand"));
 		self::register("axolotl_bucket", fn(IID $id) => new LimitedStackItem($id, "Axolotl Bucket", 1));
 		self::register("axolotl_spawn_egg", fn(IID $id) => new Item($id, "Axolotl Spawn Egg"));
 		self::register("balloon", fn(IID $id) => new Item($id, "Balloon"));
@@ -206,11 +207,11 @@ final class VanillaItemsInputs extends RegistrySource{
 		self::register("bee_spawn_egg", fn(IID $id) => new Item($id, "Bee Spawn Egg"));
 		self::register("birch_chest_boat", fn(IID $id) => new UnplaceableBoat($id, "Birch Chest Boat"));
 		self::register("black_bundle", fn(IID $id) => new LimitedStackItem($id, "Black Bundle", 1));
-		self::register("black_cushion", fn(IID $id) => new Item($id, "Black Cushion"));
+		self::register("black_cushion", fn(IID $id) => new CushionItem($id, "Black Cushion", DyeColor::BLACK));
 		self::register("black_harness", fn(IID $id) => new LimitedStackItem($id, "Black Harness", 1));
 		self::register("blaze_spawn_egg", fn(IID $id) => new Item($id, "Blaze Spawn Egg"));
 		self::register("blue_bundle", fn(IID $id) => new LimitedStackItem($id, "Blue Bundle", 1));
-		self::register("blue_cushion", fn(IID $id) => new Item($id, "Blue Cushion"));
+		self::register("blue_cushion", fn(IID $id) => new CushionItem($id, "Blue Cushion", DyeColor::BLUE));
 		self::register("blue_egg", fn(IID $id) => new Egg($id, "Blue Egg"));
 		self::register("blue_harness", fn(IID $id) => new LimitedStackItem($id, "Blue Harness", 1));
 		self::register("board", fn(IID $id) => new Item($id, "Board"));
@@ -218,7 +219,7 @@ final class VanillaItemsInputs extends RegistrySource{
 		self::register("bordure_indented_banner_pattern", fn(IID $id) => new LimitedStackItem($id, "Bordure Indented Banner Pattern", 1));
 		self::register("breeze_spawn_egg", fn(IID $id) => new Item($id, "Breeze Spawn Egg"));
 		self::register("brown_bundle", fn(IID $id) => new LimitedStackItem($id, "Brown Bundle", 1));
-		self::register("brown_cushion", fn(IID $id) => new Item($id, "Brown Cushion"));
+		self::register("brown_cushion", fn(IID $id) => new CushionItem($id, "Brown Cushion", DyeColor::BROWN));
 		self::register("brown_egg", fn(IID $id) => new Egg($id, "Brown Egg"));
 		self::register("brown_harness", fn(IID $id) => new LimitedStackItem($id, "Brown Harness", 1));
 		self::register("brush", fn(IID $id) => new SimpleDurableItem($id, "Brush", 64));
@@ -245,7 +246,7 @@ final class VanillaItemsInputs extends RegistrySource{
 		self::register("creeper_spawn_egg", fn(IID $id) => new Item($id, "Creeper Spawn Egg"));
 		self::register("crossbow", fn(IID $id) => new SimpleDurableItem($id, "Crossbow", 464));
 		self::register("cyan_bundle", fn(IID $id) => new LimitedStackItem($id, "Cyan Bundle", 1));
-		self::register("cyan_cushion", fn(IID $id) => new Item($id, "Cyan Cushion"));
+		self::register("cyan_cushion", fn(IID $id) => new CushionItem($id, "Cyan Cushion", DyeColor::CYAN));
 		self::register("cyan_harness", fn(IID $id) => new LimitedStackItem($id, "Cyan Harness", 1));
 		self::register("dark_oak_chest_boat", fn(IID $id) => new UnplaceableBoat($id, "Dark Oak Chest Boat"));
 		self::register("diamond_horse_armor", fn(IID $id) => new LimitedStackItem($id, "Diamond Horse Armor", 1));
@@ -277,10 +278,10 @@ final class VanillaItemsInputs extends RegistrySource{
 		self::register("golden_nautilus_armor", fn(IID $id) => new LimitedStackItem($id, "Golden Nautilus Armor", 1));
 		self::register("golden_spear", fn(IID $id) => new Spear($id, "Golden Spear", 32, 1));
 		self::register("gray_bundle", fn(IID $id) => new LimitedStackItem($id, "Gray Bundle", 1));
-		self::register("gray_cushion", fn(IID $id) => new Item($id, "Gray Cushion"));
+		self::register("gray_cushion", fn(IID $id) => new CushionItem($id, "Gray Cushion", DyeColor::GRAY));
 		self::register("gray_harness", fn(IID $id) => new LimitedStackItem($id, "Gray Harness", 1));
 		self::register("green_bundle", fn(IID $id) => new LimitedStackItem($id, "Green Bundle", 1));
-		self::register("green_cushion", fn(IID $id) => new Item($id, "Green Cushion"));
+		self::register("green_cushion", fn(IID $id) => new CushionItem($id, "Green Cushion", DyeColor::GREEN));
 		self::register("green_harness", fn(IID $id) => new LimitedStackItem($id, "Green Harness", 1));
 		self::register("guardian_spawn_egg", fn(IID $id) => new Item($id, "Guardian Spawn Egg"));
 		self::register("guster_banner_pattern", fn(IID $id) => new LimitedStackItem($id, "Guster Banner Pattern", 1));
@@ -298,19 +299,19 @@ final class VanillaItemsInputs extends RegistrySource{
 		self::register("lead", fn(IID $id) => new Item($id, "Lead"));
 		self::register("leather_horse_armor", fn(IID $id) => new LimitedStackItem($id, "Leather Horse Armor", 1));
 		self::register("light_blue_bundle", fn(IID $id) => new LimitedStackItem($id, "Light Blue Bundle", 1));
-		self::register("light_blue_cushion", fn(IID $id) => new Item($id, "Light Blue Cushion"));
+		self::register("light_blue_cushion", fn(IID $id) => new CushionItem($id, "Light Blue Cushion", DyeColor::LIGHT_BLUE));
 		self::register("light_blue_harness", fn(IID $id) => new LimitedStackItem($id, "Light Blue Harness", 1));
 		self::register("light_gray_bundle", fn(IID $id) => new LimitedStackItem($id, "Light Gray Bundle", 1));
-		self::register("light_gray_cushion", fn(IID $id) => new Item($id, "Light Gray Cushion"));
+		self::register("light_gray_cushion", fn(IID $id) => new CushionItem($id, "Light Gray Cushion", DyeColor::LIGHT_GRAY));
 		self::register("light_gray_harness", fn(IID $id) => new LimitedStackItem($id, "Light Gray Harness", 1));
 		self::register("lime_bundle", fn(IID $id) => new LimitedStackItem($id, "Lime Bundle", 1));
-		self::register("lime_cushion", fn(IID $id) => new Item($id, "Lime Cushion"));
+		self::register("lime_cushion", fn(IID $id) => new CushionItem($id, "Lime Cushion", DyeColor::LIME));
 		self::register("lime_harness", fn(IID $id) => new LimitedStackItem($id, "Lime Harness", 1));
 		self::register("llama_spawn_egg", fn(IID $id) => new Item($id, "Llama Spawn Egg"));
 		self::register("lodestone_compass", fn(IID $id) => new LimitedStackItem($id, "Lodestone Compass", 1));
 		self::register("mace", fn(IID $id) => new Mace($id, "Mace"));
 		self::register("magenta_bundle", fn(IID $id) => new LimitedStackItem($id, "Magenta Bundle", 1));
-		self::register("magenta_cushion", fn(IID $id) => new Item($id, "Magenta Cushion"));
+		self::register("magenta_cushion", fn(IID $id) => new CushionItem($id, "Magenta Cushion", DyeColor::MAGENTA));
 		self::register("magenta_harness", fn(IID $id) => new LimitedStackItem($id, "Magenta Harness", 1));
 		self::register("magma_cube_spawn_egg", fn(IID $id) => new Item($id, "Magma Cube Spawn Egg"));
 		self::register("mangrove_chest_boat", fn(IID $id) => new UnplaceableBoat($id, "Mangrove Chest Boat"));
@@ -329,7 +330,7 @@ final class VanillaItemsInputs extends RegistrySource{
 		self::register("ocelot_spawn_egg", fn(IID $id) => new Item($id, "Ocelot Spawn Egg"));
 		self::register("ominous_bottle", fn(IID $id) => new Item($id, "Ominous Bottle"));
 		self::register("orange_bundle", fn(IID $id) => new LimitedStackItem($id, "Orange Bundle", 1));
-		self::register("orange_cushion", fn(IID $id) => new Item($id, "Orange Cushion"));
+		self::register("orange_cushion", fn(IID $id) => new CushionItem($id, "Orange Cushion", DyeColor::ORANGE));
 		self::register("orange_harness", fn(IID $id) => new LimitedStackItem($id, "Orange Harness", 1));
 		self::register("pale_oak_boat", fn(IID $id) => new UnplaceableBoat($id, "Pale Oak Boat"));
 		self::register("pale_oak_chest_boat", fn(IID $id) => new UnplaceableBoat($id, "Pale Oak Chest Boat"));
@@ -344,7 +345,7 @@ final class VanillaItemsInputs extends RegistrySource{
 		self::register("piglin_spawn_egg", fn(IID $id) => new Item($id, "Piglin Spawn Egg"));
 		self::register("pillager_spawn_egg", fn(IID $id) => new Item($id, "Pillager Spawn Egg"));
 		self::register("pink_bundle", fn(IID $id) => new LimitedStackItem($id, "Pink Bundle", 1));
-		self::register("pink_cushion", fn(IID $id) => new Item($id, "Pink Cushion"));
+		self::register("pink_cushion", fn(IID $id) => new CushionItem($id, "Pink Cushion", DyeColor::PINK));
 		self::register("pink_harness", fn(IID $id) => new LimitedStackItem($id, "Pink Harness", 1));
 		self::register("polar_bear_spawn_egg", fn(IID $id) => new Item($id, "Polar Bear Spawn Egg"));
 		self::register("poplar_boat", fn(IID $id) => new UnplaceableBoat($id, "Poplar Boat"));
@@ -354,13 +355,13 @@ final class VanillaItemsInputs extends RegistrySource{
 		self::register("pufferfish_bucket", fn(IID $id) => new LimitedStackItem($id, "Pufferfish Bucket", 1));
 		self::register("pufferfish_spawn_egg", fn(IID $id) => new Item($id, "Pufferfish Spawn Egg"));
 		self::register("purple_bundle", fn(IID $id) => new LimitedStackItem($id, "Purple Bundle", 1));
-		self::register("purple_cushion", fn(IID $id) => new Item($id, "Purple Cushion"));
+		self::register("purple_cushion", fn(IID $id) => new CushionItem($id, "Purple Cushion", DyeColor::PURPLE));
 		self::register("purple_harness", fn(IID $id) => new LimitedStackItem($id, "Purple Harness", 1));
 		self::register("rabbit_spawn_egg", fn(IID $id) => new Item($id, "Rabbit Spawn Egg"));
 		self::register("rapid_fertilizer", fn(IID $id) => new Item($id, "Rapid Fertilizer"));
 		self::register("ravager_spawn_egg", fn(IID $id) => new Item($id, "Ravager Spawn Egg"));
 		self::register("red_bundle", fn(IID $id) => new LimitedStackItem($id, "Red Bundle", 1));
-		self::register("red_cushion", fn(IID $id) => new Item($id, "Red Cushion"));
+		self::register("red_cushion", fn(IID $id) => new CushionItem($id, "Red Cushion", DyeColor::RED));
 		self::register("red_harness", fn(IID $id) => new LimitedStackItem($id, "Red Harness", 1));
 		self::register("saddle", fn(IID $id) => new LimitedStackItem($id, "Saddle", 1));
 		self::register("salmon_bucket", fn(IID $id) => new LimitedStackItem($id, "Salmon Bucket", 1));
@@ -396,7 +397,7 @@ final class VanillaItemsInputs extends RegistrySource{
 		self::register("warden_spawn_egg", fn(IID $id) => new Item($id, "Warden Spawn Egg"));
 		self::register("warped_fungus_on_a_stick", fn(IID $id) => new SimpleDurableItem($id, "Warped Fungus On A Stick", 100));
 		self::register("white_bundle", fn(IID $id) => new LimitedStackItem($id, "White Bundle", 1));
-		self::register("white_cushion", fn(IID $id) => new Item($id, "White Cushion"));
+		self::register("white_cushion", fn(IID $id) => new CushionItem($id, "White Cushion", DyeColor::WHITE));
 		self::register("white_harness", fn(IID $id) => new LimitedStackItem($id, "White Harness", 1));
 		self::register("wind_charge", fn(IID $id) => new LimitedStackItem($id, "Wind Charge", 16));
 		self::register("witch_spawn_egg", fn(IID $id) => new Item($id, "Witch Spawn Egg"));
@@ -406,7 +407,7 @@ final class VanillaItemsInputs extends RegistrySource{
 		self::register("wolf_spawn_egg", fn(IID $id) => new Item($id, "Wolf Spawn Egg"));
 		self::register("wooden_spear", fn(IID $id) => new Spear($id, "Wooden Spear", 59, 1));
 		self::register("yellow_bundle", fn(IID $id) => new LimitedStackItem($id, "Yellow Bundle", 1));
-		self::register("yellow_cushion", fn(IID $id) => new Item($id, "Yellow Cushion"));
+		self::register("yellow_cushion", fn(IID $id) => new CushionItem($id, "Yellow Cushion", DyeColor::YELLOW));
 		self::register("yellow_harness", fn(IID $id) => new LimitedStackItem($id, "Yellow Harness", 1));
 		self::register("zoglin_spawn_egg", fn(IID $id) => new Item($id, "Zoglin Spawn Egg"));
 		self::register("zombie_horse_spawn_egg", fn(IID $id) => new Item($id, "Zombie Horse Spawn Egg"));
