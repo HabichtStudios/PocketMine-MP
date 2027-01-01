@@ -23,8 +23,13 @@ declare(strict_types=1);
 
 namespace pocketmine\block;
 
+use pocketmine\entity\Entity;
+use pocketmine\math\Vector3;
+use pocketmine\player\Player;
 use pocketmine\item\Item;
 use pocketmine\data\runtime\RuntimeDataDescriber;
+use function max;
+use function min;
 
 class BubbleColumn extends Flowable{
 	protected bool $dragDown = false;
@@ -43,5 +48,19 @@ class BubbleColumn extends Flowable{
 
 	public function getDropsForCompatibleTool(Item $item) : array{
 		return [];
+	}
+
+	public function hasEntityCollision() : bool{
+		return true;
+	}
+
+	public function onEntityInside(Entity $entity) : bool{
+		if(!$entity instanceof Player){
+			$motion = $entity->getMotion();
+			$y = $this->dragDown ? max(-0.3, $motion->y - 0.06) : min(0.7, $motion->y + 0.1);
+			$entity->setMotion(new Vector3($motion->x, $y, $motion->z));
+			$entity->resetFallDistance();
+		}
+		return true;
 	}
 }

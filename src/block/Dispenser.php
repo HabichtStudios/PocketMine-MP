@@ -23,6 +23,7 @@ declare(strict_types=1);
 
 namespace pocketmine\block;
 
+use pocketmine\block\tile\Container;
 use pocketmine\block\utils\AnyFacing;
 use pocketmine\block\utils\AnyFacingTrait;
 use pocketmine\data\runtime\RuntimeDataDescriber;
@@ -59,5 +60,15 @@ class Dispenser extends Opaque implements AnyFacing{
 			$this->facing = abs($pitch) > 45 ? ($pitch > 0 ? Facing::UP : Facing::DOWN) : Facing::opposite($player->getHorizontalFacing());
 		}
 		return parent::place($tx, $item, $blockReplace, $blockClicked, $face, $clickVector, $player);
+	}
+
+	public function onInteract(Item $item, int $face, Vector3 $clickVector, ?Player $player = null, array &$returnedItems = []) : bool{
+		if($player !== null){
+			$tile = $this->position->getWorld()->getTile($this->position);
+			if($tile instanceof Container && $tile->canOpenWith($item->getCustomName())){
+				$player->setCurrentWindow($tile->getInventory());
+			}
+		}
+		return true;
 	}
 }

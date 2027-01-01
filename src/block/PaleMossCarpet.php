@@ -23,6 +23,8 @@ declare(strict_types=1);
 
 namespace pocketmine\block;
 
+use pocketmine\block\utils\StaticSupportTrait;
+use pocketmine\math\Facing;
 use pocketmine\item\Item;
 use pocketmine\block\utils\MossCarpetSide;
 use pocketmine\data\runtime\RuntimeDataDescriber;
@@ -92,5 +94,11 @@ class PaleMossCarpet extends Flowable{
 
 	public function getDropsForCompatibleTool(Item $item) : array{
 		return $this->upper ? [] : parent::getDropsForCompatibleTool($item);
+	}
+
+	use StaticSupportTrait;
+
+	private function canBeSupportedAt(Block $block) : bool{
+		return $block->getSide(Facing::DOWN)->getTypeId() !== BlockTypeIds::AIR;
 	}
 }

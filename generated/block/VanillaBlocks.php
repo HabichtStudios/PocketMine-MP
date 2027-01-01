@@ -182,7 +182,7 @@ final class VanillaBlocks{
 	private static Wood $_mCHERRY_LOG;
 	private static Planks $_mCHERRY_PLANKS;
 	private static WoodenPressurePlate $_mCHERRY_PRESSURE_PLATE;
-	private static UngrowableSapling $_mCHERRY_SAPLING;
+	private static SpecialSapling $_mCHERRY_SAPLING;
 	private static Shelf $_mCHERRY_SHELF;
 	private static FloorSign $_mCHERRY_SIGN;
 	private static WoodenSlab $_mCHERRY_SLAB;
@@ -697,7 +697,7 @@ final class VanillaBlocks{
 	private static Wood $_mPALE_OAK_LOG;
 	private static Planks $_mPALE_OAK_PLANKS;
 	private static WoodenPressurePlate $_mPALE_OAK_PRESSURE_PLATE;
-	private static UngrowableSapling $_mPALE_OAK_SAPLING;
+	private static SpecialSapling $_mPALE_OAK_SAPLING;
 	private static Shelf $_mPALE_OAK_SHELF;
 	private static FloorSign $_mPALE_OAK_SIGN;
 	private static WoodenSlab $_mPALE_OAK_SLAB;
@@ -768,7 +768,7 @@ final class VanillaBlocks{
 	private static Wood $_mPOPLAR_LOG;
 	private static Planks $_mPOPLAR_PLANKS;
 	private static WoodenPressurePlate $_mPOPLAR_PRESSURE_PLATE;
-	private static UngrowableSapling $_mPOPLAR_SAPLING;
+	private static SpecialSapling $_mPOPLAR_SAPLING;
 	private static Shelf $_mPOPLAR_SHELF;
 	private static FloorSign $_mPOPLAR_SIGN;
 	private static WoodenSlab $_mPOPLAR_SLAB;
@@ -1182,7 +1182,7 @@ final class VanillaBlocks{
 			"cherry_log" => fn(Wood $v) => self::$_mCHERRY_LOG = $v,
 			"cherry_planks" => fn(Planks $v) => self::$_mCHERRY_PLANKS = $v,
 			"cherry_pressure_plate" => fn(WoodenPressurePlate $v) => self::$_mCHERRY_PRESSURE_PLATE = $v,
-			"cherry_sapling" => fn(UngrowableSapling $v) => self::$_mCHERRY_SAPLING = $v,
+			"cherry_sapling" => fn(SpecialSapling $v) => self::$_mCHERRY_SAPLING = $v,
 			"cherry_shelf" => fn(Shelf $v) => self::$_mCHERRY_SHELF = $v,
 			"cherry_sign" => fn(FloorSign $v) => self::$_mCHERRY_SIGN = $v,
 			"cherry_slab" => fn(WoodenSlab $v) => self::$_mCHERRY_SLAB = $v,
@@ -1697,7 +1697,7 @@ final class VanillaBlocks{
 			"pale_oak_log" => fn(Wood $v) => self::$_mPALE_OAK_LOG = $v,
 			"pale_oak_planks" => fn(Planks $v) => self::$_mPALE_OAK_PLANKS = $v,
 			"pale_oak_pressure_plate" => fn(WoodenPressurePlate $v) => self::$_mPALE_OAK_PRESSURE_PLATE = $v,
-			"pale_oak_sapling" => fn(UngrowableSapling $v) => self::$_mPALE_OAK_SAPLING = $v,
+			"pale_oak_sapling" => fn(SpecialSapling $v) => self::$_mPALE_OAK_SAPLING = $v,
 			"pale_oak_shelf" => fn(Shelf $v) => self::$_mPALE_OAK_SHELF = $v,
 			"pale_oak_sign" => fn(FloorSign $v) => self::$_mPALE_OAK_SIGN = $v,
 			"pale_oak_slab" => fn(WoodenSlab $v) => self::$_mPALE_OAK_SLAB = $v,
@@ -1768,7 +1768,7 @@ final class VanillaBlocks{
 			"poplar_log" => fn(Wood $v) => self::$_mPOPLAR_LOG = $v,
 			"poplar_planks" => fn(Planks $v) => self::$_mPOPLAR_PLANKS = $v,
 			"poplar_pressure_plate" => fn(WoodenPressurePlate $v) => self::$_mPOPLAR_PRESSURE_PLATE = $v,
-			"poplar_sapling" => fn(UngrowableSapling $v) => self::$_mPOPLAR_SAPLING = $v,
+			"poplar_sapling" => fn(SpecialSapling $v) => self::$_mPOPLAR_SAPLING = $v,
 			"poplar_shelf" => fn(Shelf $v) => self::$_mPOPLAR_SHELF = $v,
 			"poplar_sign" => fn(FloorSign $v) => self::$_mPOPLAR_SIGN = $v,
 			"poplar_slab" => fn(WoodenSlab $v) => self::$_mPOPLAR_SLAB = $v,
@@ -2762,7 +2762,7 @@ final class VanillaBlocks{
 		return clone self::$_mCHERRY_PRESSURE_PLATE;
 	}
 
-	public static function CHERRY_SAPLING() : UngrowableSapling{
+	public static function CHERRY_SAPLING() : SpecialSapling{
 		if(!isset(self::$_mCHERRY_SAPLING)){ self::init(); }
 		return clone self::$_mCHERRY_SAPLING;
 	}
@@ -5337,7 +5337,7 @@ final class VanillaBlocks{
 		return clone self::$_mPALE_OAK_PRESSURE_PLATE;
 	}
 
-	public static function PALE_OAK_SAPLING() : UngrowableSapling{
+	public static function PALE_OAK_SAPLING() : SpecialSapling{
 		if(!isset(self::$_mPALE_OAK_SAPLING)){ self::init(); }
 		return clone self::$_mPALE_OAK_SAPLING;
 	}
@@ -5692,7 +5692,7 @@ final class VanillaBlocks{
 		return clone self::$_mPOPLAR_PRESSURE_PLATE;
 	}
 
-	public static function POPLAR_SAPLING() : UngrowableSapling{
+	public static function POPLAR_SAPLING() : SpecialSapling{
 		if(!isset(self::$_mPOPLAR_SAPLING)){ self::init(); }
 		return clone self::$_mPOPLAR_SAPLING;
 	}

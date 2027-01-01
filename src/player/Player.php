@@ -23,6 +23,8 @@ declare(strict_types=1);
 
 namespace pocketmine\player;
 
+use pocketmine\world\sound\ShieldBlockSound;
+use pocketmine\item\ItemTypeIds;
 use pocketmine\block\BaseSign;
 use pocketmine\block\Bed;
 use pocketmine\block\BlockTypeTags;
@@ -2677,7 +2679,55 @@ class Player extends Human implements CommandSender, ChunkListener, IPlayer, Nev
 			$source->cancel();
 		}
 
+		if(!$source->isCancelled() && $source instanceof EntityDamageByEntityEvent){
+			$this->blockWithShield($source);
+		}
+
 		parent::attack($source);
+	}
+
+	/**
+	 * Cancels attacks coming from the front if the player is sneaking with a shield in either hand.
+	 */
+	private function blockWithShield(EntityDamageByEntityEvent $source) : void{
+		$cause = $source->getCause();
+		if(!$this->isSneaking() || (
+			$cause !== EntityDamageEvent::CAUSE_ENTITY_ATTACK &&
+			$cause !== EntityDamageEvent::CAUSE_PROJECTILE &&
+			$cause !== EntityDamageEvent::CAUSE_ENTITY_EXPLOSION
+		)){
+			return;
+		}
+		$damager = $source->getDamager();
+		if($damager === null){
+			return;
+		}
+		$toDamager = $damager->getPosition()->subtractVector($this->location);
+		$direction = $this->getDirectionVector();
+		if($toDamager->x * $direction->x + $toDamager->z * $direction->z <= 0){
+			return; //the attack comes from behind
+		}
+
+		$inventory = $this->getOffHandInventory();
+		$shield = $inventory->getItem(0);
+		$inOffHand = $shield->getTypeId() === ItemTypeIds::SHIELD;
+		if(!$inOffHand){
+			$shield = $this->inventory->getItemInHand();
+			if($shield->getTypeId() !== ItemTypeIds::SHIELD){
+				return;
+			}
+		}
+
+		$source->cancel();
+		$this->broadcastSound(new ShieldBlockSound());
+		if($this->hasFiniteResources() && $shield instanceof Durable && $source->getBaseDamage() >= 3){
+			$shield->applyDamage((int) $source->getBaseDamage() + 1);
+			if($inOffHand){
+				$inventory->setItem(0, $shield);
+			}else{
+				$this->inventory->setItemInHand($shield);
+			}
+		}
 	}
 
 	protected function syncNetworkData(EntityMetadataCollection $properties) : void{

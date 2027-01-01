@@ -265,13 +265,21 @@ final class WorkstationCalculator{
 		if(!$banner instanceof Banner || !$dye instanceof Dye || $type === null || count($banner->getPatterns()) >= 6){
 			return null;
 		}
-		$needsPatternItem = match($type){
-			BannerPatternType::CREEPER, BannerPatternType::SKULL, BannerPatternType::MOJANG, BannerPatternType::FLOWER,
-			BannerPatternType::BRICKS, BannerPatternType::CURLY_BORDER, BannerPatternType::PIGLIN, BannerPatternType::GLOBE,
-			BannerPatternType::FLOW, BannerPatternType::GUSTER => true,
-			default => false
+		//these patterns can only be applied with the matching pattern item in the loom
+		$patternItem = match($type){
+			BannerPatternType::CREEPER => VanillaItems::CREEPER_BANNER_PATTERN(),
+			BannerPatternType::SKULL => VanillaItems::SKULL_BANNER_PATTERN(),
+			BannerPatternType::MOJANG => VanillaItems::MOJANG_BANNER_PATTERN(),
+			BannerPatternType::FLOWER => VanillaItems::FLOWER_BANNER_PATTERN(),
+			BannerPatternType::BRICKS => VanillaItems::FIELD_MASONED_BANNER_PATTERN(),
+			BannerPatternType::CURLY_BORDER => VanillaItems::BORDURE_INDENTED_BANNER_PATTERN(),
+			BannerPatternType::PIGLIN => VanillaItems::PIGLIN_BANNER_PATTERN(),
+			BannerPatternType::GLOBE => VanillaItems::GLOBE_BANNER_PATTERN(),
+			BannerPatternType::FLOW => VanillaItems::FLOW_BANNER_PATTERN(),
+			BannerPatternType::GUSTER => VanillaItems::GUSTER_BANNER_PATTERN(),
+			default => null
 		};
-		if($needsPatternItem && $inventory->getItem(LoomInventory::SLOT_PATTERN)->isNull()){
+		if($patternItem !== null && $inventory->getItem(LoomInventory::SLOT_PATTERN)->getTypeId() !== $patternItem->getTypeId()){
 			return null;
 		}
 

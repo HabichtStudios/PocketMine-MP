@@ -23,6 +23,8 @@ declare(strict_types=1);
 
 namespace pocketmine\block;
 
+use pocketmine\block\tile\DecoratedPot as TileDecoratedPot;
+use pocketmine\nbt\tag\CompoundTag;
 use pocketmine\block\utils\HorizontalFacing;
 use pocketmine\block\utils\HorizontalFacingTrait;
 use pocketmine\data\runtime\RuntimeDataDescriber;
@@ -46,5 +48,34 @@ class DecoratedPot extends Transparent implements HorizontalFacing{
 			$this->facing = Facing::opposite($player->getHorizontalFacing());
 		}
 		return parent::place($tx, $item, $blockReplace, $blockClicked, $face, $clickVector, $player);
+	}
+
+	public function onInteract(Item $item, int $face, Vector3 $clickVector, ?Player $player = null, array &$returnedItems = []) : bool{
+		$tile = $this->position->getWorld()->getTile($this->position);
+		if(!$tile instanceof TileDecoratedPot || $item->isNull()){
+			return false;
+		}
+		$stored = $tile->getItem();
+		if(!$stored->isNull() && (!$stored->canStackWith($item) || $stored->getCount() >= $stored->getMaxStackSize())){
+			return true;
+		}
+
+		$inserted = $item->pop();
+		$tile->setItem($stored->isNull() ? $inserted : $stored->setCount($stored->getCount() + 1));
+		$tile->clearSpawnCompoundCache();
+		$this->position->getWorld()->setBlock($this->position, $this);
+		return true;
+	}
+
+	public function getDrops(Item $item) : array{
+		$drop = $this->asItem();
+		$tile = $this->position->getWorld()->getTile($this->position);
+		if($tile instanceof TileDecoratedPot){
+			$tile->writeSherds($data = new CompoundTag());
+			if($data->getCount() > 0){
+				$drop->setCustomBlockData($data);
+			}
+		}
+		return [$drop];
 	}
 }

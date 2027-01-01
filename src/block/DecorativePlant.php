@@ -23,6 +23,7 @@ declare(strict_types=1);
 
 namespace pocketmine\block;
 
+use function shuffle;
 use pocketmine\block\utils\BlockEventHelper;
 use pocketmine\item\Fertilizer;
 use pocketmine\player\Player;
@@ -71,6 +72,12 @@ class DecorativePlant extends Flowable{
 	}
 
 	public function onInteract(Item $item, int $face, Vector3 $clickVector, ?Player $player = null, array &$returnedItems = []) : bool{
+		if($item instanceof Fertilizer && ($this->getTypeId() === BlockTypeIds::BUSH || $this->getTypeId() === BlockTypeIds::FIREFLY_BUSH)){
+			if($this->spreadToNeighbour()){
+				$item->pop();
+			}
+			return true;
+		}
 		if(!$item instanceof Fertilizer || $this->getTypeId() !== BlockTypeIds::SHORT_DRY_GRASS){
 			return false;
 		}
@@ -78,5 +85,17 @@ class DecorativePlant extends Flowable{
 			$item->pop();
 		}
 		return true;
+	}
+
+	private function spreadToNeighbour() : bool{
+		$sides = Facing::HORIZONTAL;
+		shuffle($sides);
+		foreach($sides as $side){
+			$target = $this->getSide($side);
+			if($target->getTypeId() === BlockTypeIds::AIR && $this->canBeSupportedAt($target)){
+				return BlockEventHelper::spread($target, clone $this, $this);
+			}
+		}
+		return false;
 	}
 }
