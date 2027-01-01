@@ -23,23 +23,42 @@ declare(strict_types=1);
 
 namespace pocketmine\block;
 
-use pocketmine\data\runtime\RuntimeDataDescriber;
+use pocketmine\block\tile\Cauldron as TileCauldron;
+use pocketmine\item\Item;
+use pocketmine\item\ItemTypeIds;
+use pocketmine\item\VanillaItems;
+use pocketmine\math\Vector3;
+use pocketmine\player\Player;
+use pocketmine\world\sound\CauldronEmptyWaterSound;
+use pocketmine\world\sound\CauldronFillWaterSound;
+use pocketmine\world\sound\Sound;
+use function assert;
 
-class PowderSnowCauldron extends Transparent{
-	protected int $fillLevel = 1;
+final class PowderSnowCauldron extends FillableCauldron{
 
-	protected function describeBlockOnlyState(RuntimeDataDescriber $w) : void{
-		$w->boundedIntAuto(1, 6, $this->fillLevel);
+	public function writeStateToWorld() : void{
+		parent::writeStateToWorld();
+		$tile = $this->position->getWorld()->getTile($this->position);
+		assert($tile instanceof TileCauldron);
+
+		$tile->setCustomWaterColor(null);
+		$tile->setPotionItem(null);
 	}
 
-	public function getFillLevel() : int{ return $this->fillLevel; }
+	public function getFillSound() : Sound{
+		return new CauldronFillWaterSound();
+	}
 
-	/** @return $this */
-	public function setFillLevel(int $fillLevel) : self{
-		if($fillLevel < 1 || $fillLevel > 6){
-			throw new \InvalidArgumentException("FillLevel must be in range 1 ... 6");
-		}
-		$this->fillLevel = $fillLevel;
-		return $this;
+	public function getEmptySound() : Sound{
+		return new CauldronEmptyWaterSound();
+	}
+
+	public function onInteract(Item $item, int $face, Vector3 $clickVector, ?Player $player = null, array &$returnedItems = []) : bool{
+		match($item->getTypeId()){
+			ItemTypeIds::BUCKET => $this->removeFillLevels(self::MAX_FILL_LEVEL, $item, VanillaItems::POWDER_SNOW_BUCKET(), $returnedItems),
+			ItemTypeIds::WATER_BUCKET, ItemTypeIds::LAVA_BUCKET => $this->mix($item, VanillaItems::BUCKET(), $returnedItems),
+			default => null
+		};
+		return true;
 	}
 }

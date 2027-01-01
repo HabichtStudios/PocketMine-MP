@@ -23,6 +23,10 @@ declare(strict_types=1);
 
 namespace pocketmine\block;
 
+use pocketmine\world\BlockTransaction;
+use pocketmine\player\Player;
+use pocketmine\math\Vector3;
+use pocketmine\item\Item;
 use pocketmine\block\utils\EggCrackState;
 use pocketmine\block\utils\TurtleEggCount;
 use pocketmine\data\runtime\RuntimeDataDescriber;
@@ -50,5 +54,45 @@ class TurtleEgg extends Transparent{
 	public function setEggCount(TurtleEggCount $eggCount) : self{
 		$this->eggCount = $eggCount;
 		return $this;
+	}
+
+	private function getEggAmount() : int{
+		return match($this->eggCount){
+			TurtleEggCount::ONE_EGG => 1,
+			TurtleEggCount::TWO_EGG => 2,
+			TurtleEggCount::THREE_EGG => 3,
+			TurtleEggCount::FOUR_EGG => 4,
+		};
+	}
+
+	public function canBePlacedAt(Block $blockReplace, Vector3 $clickVector, int $face, bool $isClickedBlock) : bool{
+		if($blockReplace instanceof TurtleEgg){
+			return $blockReplace->eggCount !== TurtleEggCount::FOUR_EGG;
+		}
+		return parent::canBePlacedAt($blockReplace, $clickVector, $face, $isClickedBlock);
+	}
+
+	public function place(BlockTransaction $tx, Item $item, Block $blockReplace, Block $blockClicked, int $face, Vector3 $clickVector, ?Player $player = null) : bool{
+		if($blockReplace instanceof TurtleEgg){
+			$this->crackedState = $blockReplace->crackedState;
+			$this->eggCount = match($blockReplace->eggCount){
+				TurtleEggCount::ONE_EGG => TurtleEggCount::TWO_EGG,
+				TurtleEggCount::TWO_EGG => TurtleEggCount::THREE_EGG,
+				default => TurtleEggCount::FOUR_EGG,
+			};
+		}
+		return parent::place($tx, $item, $blockReplace, $blockClicked, $face, $clickVector, $player);
+	}
+
+	public function getDropsForCompatibleTool(Item $item) : array{
+		return [];
+	}
+
+	public function isAffectedBySilkTouch() : bool{
+		return true;
+	}
+
+	public function getSilkTouchDrops(Item $item) : array{
+		return [$this->asItem()->setCount($this->getEggAmount())];
 	}
 }

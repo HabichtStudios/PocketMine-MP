@@ -23,6 +23,11 @@ declare(strict_types=1);
 
 namespace pocketmine\block;
 
+use pocketmine\block\utils\SupportType;
+use pocketmine\math\Facing;
+use pocketmine\player\Player;
+use pocketmine\math\Vector3;
+use pocketmine\item\Item;
 class LeafLitter extends PinkPetals{
 
 	public function getFlameEncouragement() : int{
@@ -31,5 +36,14 @@ class LeafLitter extends PinkPetals{
 
 	public function getFlammability() : int{
 		return 100;
+	}
+
+	protected function canBeSupportedAt(Block $block) : bool{
+		return $block->getAdjacentSupportType(Facing::DOWN) === SupportType::FULL;
+	}
+
+	public function onInteract(Item $item, int $face, Vector3 $clickVector, ?Player $player = null, array &$returnedItems = []) : bool{
+		//unlike flowers, leaf litter can't be grown with bone meal
+		return false;
 	}
 }

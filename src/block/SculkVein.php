@@ -23,16 +23,38 @@ declare(strict_types=1);
 
 namespace pocketmine\block;
 
+use pocketmine\block\utils\SupportType;
+use pocketmine\item\Item;
 use pocketmine\block\utils\MultiAnyFacing;
-use pocketmine\block\utils\MultiAnyFacingTrait;
-use pocketmine\data\runtime\RuntimeDataDescriber;
+use pocketmine\block\utils\MultiAnySupportTrait;
 
 class SculkVein extends Flowable implements MultiAnyFacing{
-	use MultiAnyFacingTrait{
-		MultiAnyFacingTrait::describeBlockOnlyState as private describeMultiAnyFacingTrait;
+	use MultiAnySupportTrait;
+
+	public function isSolid() : bool{
+		return false;
 	}
 
-	protected function describeBlockOnlyState(RuntimeDataDescriber $w) : void{
-		$w->facingFlags($this->faces);
+	public function getSupportType(int $facing) : SupportType{
+		return SupportType::NONE;
+	}
+
+	public function canBeReplaced() : bool{
+		return true;
+	}
+
+	/**
+	 * @return int[]
+	 */
+	protected function getInitialPlaceFaces(Block $blockReplace) : array{
+		return $blockReplace instanceof SculkVein ? $blockReplace->faces : [];
+	}
+
+	public function getDropsForCompatibleTool(Item $item) : array{
+		return [];
+	}
+
+	public function isAffectedBySilkTouch() : bool{
+		return true;
 	}
 }

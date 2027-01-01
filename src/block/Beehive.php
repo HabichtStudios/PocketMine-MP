@@ -23,6 +23,9 @@ declare(strict_types=1);
 
 namespace pocketmine\block;
 
+use pocketmine\item\VanillaItems;
+use pocketmine\item\Shears;
+use pocketmine\item\ItemTypeIds;
 use pocketmine\block\utils\HorizontalFacing;
 use pocketmine\block\utils\HorizontalFacingTrait;
 use pocketmine\data\runtime\RuntimeDataDescriber;
@@ -68,5 +71,23 @@ class Beehive extends Opaque implements HorizontalFacing{
 
 	public function getFlammability() : int{
 		return 20;
+	}
+
+	public function onInteract(Item $item, int $face, Vector3 $clickVector, ?Player $player = null, array &$returnedItems = []) : bool{
+		if($this->honeyLevel < 5){
+			return false;
+		}
+		$world = $this->position->getWorld();
+		if($item instanceof Shears){
+			$item->applyDamage(1);
+			$world->dropItem($this->position->add(0.5, 0.5, 0.5), VanillaItems::HONEYCOMB()->setCount(3));
+		}elseif($item->getTypeId() === ItemTypeIds::GLASS_BOTTLE){
+			$item->pop();
+			$returnedItems[] = VanillaItems::HONEY_BOTTLE();
+		}else{
+			return false;
+		}
+		$world->setBlock($this->position, $this->setHoneyLevel(0));
+		return true;
 	}
 }

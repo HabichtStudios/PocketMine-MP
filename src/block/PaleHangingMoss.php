@@ -23,6 +23,13 @@ declare(strict_types=1);
 
 namespace pocketmine\block;
 
+use pocketmine\block\utils\BlockEventHelper;
+use pocketmine\item\Fertilizer;
+use pocketmine\math\Facing;
+use pocketmine\world\BlockTransaction;
+use pocketmine\player\Player;
+use pocketmine\math\Vector3;
+use pocketmine\item\Item;
 use pocketmine\data\runtime\RuntimeDataDescriber;
 
 class PaleHangingMoss extends Flowable{
@@ -46,5 +53,53 @@ class PaleHangingMoss extends Flowable{
 
 	public function getFlammability() : int{
 		return 100;
+	}
+
+	private function canBeSupportedAt(Block $block) : bool{
+		$above = $block->getSide(Facing::UP);
+		return $above->hasSameTypeId($this) || $above instanceof Leaves || $above->getSupportType(Facing::DOWN)->hasCenterSupport();
+	}
+
+	public function canBePlacedAt(Block $blockReplace, Vector3 $clickVector, int $face, bool $isClickedBlock) : bool{
+		return $this->canBeSupportedAt($blockReplace) && parent::canBePlacedAt($blockReplace, $clickVector, $face, $isClickedBlock);
+	}
+
+	public function place(BlockTransaction $tx, Item $item, Block $blockReplace, Block $blockClicked, int $face, Vector3 $clickVector, ?Player $player = null) : bool{
+		$this->tip = true;
+		return parent::place($tx, $item, $blockReplace, $blockClicked, $face, $clickVector, $player);
+	}
+
+	public function onNearbyBlockChange() : void{
+		$world = $this->position->getWorld();
+		if(!$this->canBeSupportedAt($this)){
+			$world->useBreakOn($this->position);
+			return;
+		}
+		$tip = !$this->getSide(Facing::DOWN)->hasSameTypeId($this);
+		if($tip !== $this->tip){
+			$world->setBlock($this->position, $this->setTip($tip));
+		}
+	}
+
+	public function onInteract(Item $item, int $face, Vector3 $clickVector, ?Player $player = null, array &$returnedItems = []) : bool{
+		if(!$item instanceof Fertilizer){
+			return false;
+		}
+		$below = $this->getSide(Facing::DOWN);
+		while($below->hasSameTypeId($this)){
+			$below = $below->getSide(Facing::DOWN);
+		}
+		$pos = $below->getPosition();
+		if($below->getTypeId() !== BlockTypeIds::AIR || !$pos->getWorld()->isInWorld($pos->getFloorX(), $pos->getFloorY(), $pos->getFloorZ())){
+			return false;
+		}
+		if(BlockEventHelper::grow($below, (clone $this)->setTip(true), $player)){
+			$item->pop();
+		}
+		return true;
+	}
+
+	public function getDrops(Item $item) : array{
+		return ($item->getBlockToolType() & BlockToolType::SHEARS) !== 0 ? $this->getDropsForCompatibleTool($item) : [];
 	}
 }

@@ -23,9 +23,26 @@ declare(strict_types=1);
 
 namespace pocketmine\block;
 
+use function min;
+use pocketmine\math\Facing;
+use pocketmine\math\AxisAlignedBB;
+use pocketmine\entity\Entity;
+use pocketmine\block\utils\SupportType;
+use pocketmine\block\utils\FallableTrait;
+use pocketmine\block\utils\Fallable;
+use pocketmine\world\BlockTransaction;
+use pocketmine\player\Player;
+use pocketmine\math\Vector3;
+use pocketmine\item\Item;
 use pocketmine\data\runtime\RuntimeDataDescriber;
 
-class Scaffolding extends Transparent{
+class Scaffolding extends Transparent implements Fallable{
+	use FallableTrait{
+		onNearbyBlockChange as private startFalling;
+	}
+
+	private const MAX_STABILITY = 7;
+
 	protected bool $bottom = false;
 	protected int $stability = 0;
 	protected bool $stabilityCheck = false;
@@ -69,5 +86,71 @@ class Scaffolding extends Transparent{
 
 	public function getFlammability() : int{
 		return 20;
+	}
+
+	public function canClimb() : bool{
+		return true;
+	}
+
+	public function hasEntityCollision() : bool{
+		return true;
+	}
+
+	public function onEntityInside(Entity $entity) : bool{
+		$entity->resetFallDistance();
+		return true;
+	}
+
+	protected function recalculateCollisionBoxes() : array{
+		return [AxisAlignedBB::one()->trim(Facing::DOWN, 14 / 16)];
+	}
+
+	public function getSupportType(int $facing) : SupportType{
+		return $facing === Facing::UP ? SupportType::FULL : SupportType::NONE;
+	}
+
+	/**
+	 * Returns the horizontal distance to the nearest supported scaffolding column.
+	 */
+	private function calculateStability() : int{
+		$below = $this->getSide(Facing::DOWN);
+		if($below instanceof Scaffolding){
+			return $below->stability;
+		}
+		if($below->getSupportType(Facing::UP) === SupportType::FULL){
+			return 0;
+		}
+		$result = self::MAX_STABILITY;
+		foreach(Facing::HORIZONTAL as $side){
+			$neighbour = $this->getSide($side);
+			if($neighbour instanceof Scaffolding){
+				$result = min($result, $neighbour->stability + 1);
+			}
+		}
+		return $result;
+	}
+
+	private function updateStability() : bool{
+		$stability = $this->calculateStability();
+		$bottom = $stability > 0 && !$this->getSide(Facing::DOWN) instanceof Scaffolding;
+		$changed = $stability !== $this->stability || $bottom !== $this->bottom;
+		$this->stability = $stability;
+		$this->bottom = $bottom;
+		return $changed;
+	}
+
+	public function place(BlockTransaction $tx, Item $item, Block $blockReplace, Block $blockClicked, int $face, Vector3 $clickVector, ?Player $player = null) : bool{
+		$this->position = $blockReplace->position;
+		$this->updateStability();
+		return parent::place($tx, $item, $blockReplace, $blockClicked, $face, $clickVector, $player);
+	}
+
+	public function onNearbyBlockChange() : void{
+		$changed = $this->updateStability();
+		if($this->stability >= self::MAX_STABILITY && $this->getSide(Facing::DOWN)->canBeReplaced()){
+			$this->startFalling();
+		}elseif($changed){
+			$this->position->getWorld()->setBlock($this->position, $this);
+		}
 	}
 }

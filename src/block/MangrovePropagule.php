@@ -23,9 +23,13 @@ declare(strict_types=1);
 
 namespace pocketmine\block;
 
+use pocketmine\block\utils\StaticSupportTrait;
+use pocketmine\math\Facing;
 use pocketmine\data\runtime\RuntimeDataDescriber;
 
 class MangrovePropagule extends Flowable{
+	use StaticSupportTrait;
+
 	protected bool $hanging = false;
 	protected int $stage = 0;
 
@@ -51,5 +55,13 @@ class MangrovePropagule extends Flowable{
 		}
 		$this->stage = $stage;
 		return $this;
+	}
+
+	private function canBeSupportedAt(Block $block) : bool{
+		if($this->hanging){
+			return $block->getSide(Facing::UP)->getTypeId() === BlockTypeIds::MANGROVE_LEAVES;
+		}
+		$below = $block->getSide(Facing::DOWN);
+		return $below->hasTypeTag(BlockTypeTags::DIRT) || $below->hasTypeTag(BlockTypeTags::MUD) || $below->getTypeId() === BlockTypeIds::CLAY;
 	}
 }

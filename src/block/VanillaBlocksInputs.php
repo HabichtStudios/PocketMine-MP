@@ -1309,7 +1309,6 @@ final class VanillaBlocksInputs extends RegistrySource{
 		self::register("crimson_shelf", fn(BID $id) => new Shelf($id, "Crimson Shelf", new Info(new BreakInfo(2.0, ToolType::AXE, 0, 3.0 * 5))));
 		self::register("warped_shelf", fn(BID $id) => new Shelf($id, "Warped Shelf", new Info(new BreakInfo(2.0, ToolType::AXE, 0, 3.0 * 5))));
 		self::register("bamboo_shelf", fn(BID $id) => new Shelf($id, "Bamboo Shelf", new Info(new BreakInfo(2.0, ToolType::AXE, 0, 3.0 * 5))));
-		self::register("powder_snow_cauldron", fn(BID $id) => new PowderSnowCauldron($id, "Powder Snow Cauldron", new Info(new BreakInfo(2.0, ToolType::PICKAXE, ToolTier::WOOD->getHarvestLevel(), 2.0 * 5))));
 		self::register("border_block", fn(BID $id) => new BorderBlock($id, "Border Block", new Info(new BreakInfo(0.2, ToolType::NONE, 0, 3600.0 * 5))));
 		self::register("leaf_litter", fn(BID $id) => new LeafLitter($id, "Leaf Litter", new Info(new BreakInfo(0.0, ToolType::NONE, 0, 0.0 * 5))));
 		self::register("wildflowers", fn(BID $id) => new Wildflowers($id, "Wildflowers", new Info(new BreakInfo(0.0, ToolType::NONE, 0, 0.0 * 5))));
@@ -1324,5 +1323,6 @@ final class VanillaBlocksInputs extends RegistrySource{
 		self::register("water_cauldron", fn(BID $id) => new WaterCauldron($id, "Water Cauldron", $cauldronBreakInfo), TileCauldron::class);
 		self::register("lava_cauldron", fn(BID $id) => new LavaCauldron($id, "Lava Cauldron", $cauldronBreakInfo), TileCauldron::class);
 		self::register("potion_cauldron", fn(BID $id) => new PotionCauldron($id, "Potion Cauldron", $cauldronBreakInfo), TileCauldron::class);
+		self::register("powder_snow_cauldron", fn(BID $id) => new PowderSnowCauldron($id, "Powder Snow Cauldron", $cauldronBreakInfo), TileCauldron::class);
 	}
 }
