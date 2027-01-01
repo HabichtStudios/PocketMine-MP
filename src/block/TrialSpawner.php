@@ -23,6 +23,7 @@ declare(strict_types=1);
 
 namespace pocketmine\block;
 
+use pocketmine\item\Item;
 use pocketmine\data\runtime\RuntimeDataDescriber;
 
 class TrialSpawner extends Transparent{
@@ -51,5 +52,9 @@ class TrialSpawner extends Transparent{
 		}
 		$this->spawnerState = $spawnerState;
 		return $this;
+	}
+
+	public function getDropsForCompatibleTool(Item $item) : array{
+		return [];
 	}
 }

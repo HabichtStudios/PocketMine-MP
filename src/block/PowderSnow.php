@@ -23,6 +23,7 @@ declare(strict_types=1);
 
 namespace pocketmine\block;
 
+use pocketmine\entity\Entity;
 use pocketmine\item\Item;
 use pocketmine\item\ItemTypeIds;
 use pocketmine\item\VanillaItems;
@@ -55,5 +56,17 @@ class PowderSnow extends Transparent{
 
 	public function isAffectedBySilkTouch() : bool{
 		return false;
+	}
+
+	public function hasEntityCollision() : bool{
+		return true;
+	}
+
+	public function onEntityInside(Entity $entity) : bool{
+		$entity->resetFallDistance();
+		if($entity->isOnFire()){
+			$entity->extinguish();
+		}
+		return true;
 	}
 }

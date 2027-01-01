@@ -23,6 +23,12 @@ declare(strict_types=1);
 
 namespace pocketmine\block;
 
+use function mt_rand;
+use pocketmine\entity\Living;
+use pocketmine\entity\Entity;
+use pocketmine\math\Facing;
+use pocketmine\math\AxisAlignedBB;
+use pocketmine\block\utils\SupportType;
 use pocketmine\world\BlockTransaction;
 use pocketmine\player\Player;
 use pocketmine\math\Vector3;
@@ -94,5 +100,31 @@ class TurtleEgg extends Transparent{
 
 	public function getSilkTouchDrops(Item $item) : array{
 		return [$this->asItem()->setCount($this->getEggAmount())];
+	}
+
+	protected function recalculateCollisionBoxes() : array{
+		return [AxisAlignedBB::one()->contract(3 / 16, 0, 3 / 16)->trim(Facing::UP, 9 / 16)];
+	}
+
+	public function getSupportType(int $facing) : SupportType{
+		return SupportType::NONE;
+	}
+
+	public function onEntityLand(Entity $entity) : ?float{
+		//jumping on eggs breaks one of them at a time
+		if($entity instanceof Living && mt_rand(1, 3) === 1){
+			$world = $this->position->getWorld();
+			if($this->eggCount === TurtleEggCount::ONE_EGG){
+				$world->setBlock($this->position, VanillaBlocks::AIR());
+			}else{
+				$this->eggCount = match($this->eggCount){
+					TurtleEggCount::FOUR_EGG => TurtleEggCount::THREE_EGG,
+					TurtleEggCount::THREE_EGG => TurtleEggCount::TWO_EGG,
+					default => TurtleEggCount::ONE_EGG,
+				};
+				$world->setBlock($this->position, $this);
+			}
+		}
+		return null;
 	}
 }

@@ -23,6 +23,9 @@ declare(strict_types=1);
 
 namespace pocketmine\block;
 
+use pocketmine\item\Item;
+use pocketmine\math\Facing;
+use pocketmine\math\AxisAlignedBB;
 use pocketmine\data\runtime\RuntimeDataDescriber;
 
 class SculkSensor extends Transparent{
@@ -41,5 +44,21 @@ class SculkSensor extends Transparent{
 		}
 		$this->phase = $phase;
 		return $this;
+	}
+
+	protected function recalculateCollisionBoxes() : array{
+		return [AxisAlignedBB::one()->trim(Facing::UP, 0.5)];
+	}
+
+	public function getDropsForCompatibleTool(Item $item) : array{
+		return [];
+	}
+
+	public function isAffectedBySilkTouch() : bool{
+		return true;
+	}
+
+	protected function getXpDropAmount() : int{
+		return 5;
 	}
 }

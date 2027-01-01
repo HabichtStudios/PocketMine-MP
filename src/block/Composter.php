@@ -132,4 +132,8 @@ class Composter extends Transparent{
 			default => 0
 		};
 	}
+
+	public function getFuelTime() : int{
+		return 300;
+	}
 }

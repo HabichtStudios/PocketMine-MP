@@ -23,6 +23,7 @@ declare(strict_types=1);
 
 namespace pocketmine\block;
 
+use pocketmine\item\Item;
 use pocketmine\data\runtime\RuntimeDataDescriber;
 
 class BubbleColumn extends Flowable{
@@ -38,5 +39,9 @@ class BubbleColumn extends Flowable{
 	public function setDragDown(bool $dragDown) : self{
 		$this->dragDown = $dragDown;
 		return $this;
+	}
+
+	public function getDropsForCompatibleTool(Item $item) : array{
+		return [];
 	}
 }

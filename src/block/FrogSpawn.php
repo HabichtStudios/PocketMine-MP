@@ -23,5 +23,19 @@ declare(strict_types=1);
 
 namespace pocketmine\block;
 
+use pocketmine\item\Item;
+use pocketmine\block\utils\SupportType;
 class FrogSpawn extends Flowable{
+
+	protected function recalculateCollisionBoxes() : array{
+		return [];
+	}
+
+	public function getSupportType(int $facing) : SupportType{
+		return SupportType::NONE;
+	}
+
+	public function getDropsForCompatibleTool(Item $item) : array{
+		return [];
+	}
 }

@@ -23,6 +23,7 @@ declare(strict_types=1);
 
 namespace pocketmine\block;
 
+use pocketmine\item\Item;
 use pocketmine\block\utils\MossCarpetSide;
 use pocketmine\data\runtime\RuntimeDataDescriber;
 
@@ -87,5 +88,9 @@ class PaleMossCarpet extends Flowable{
 
 	public function getFlammability() : int{
 		return 100;
+	}
+
+	public function getDropsForCompatibleTool(Item $item) : array{
+		return $this->upper ? [] : parent::getDropsForCompatibleTool($item);
 	}
 }

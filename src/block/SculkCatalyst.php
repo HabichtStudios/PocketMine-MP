@@ -23,6 +23,7 @@ declare(strict_types=1);
 
 namespace pocketmine\block;
 
+use pocketmine\item\Item;
 use pocketmine\data\runtime\RuntimeDataDescriber;
 
 class SculkCatalyst extends Opaque{
@@ -38,5 +39,21 @@ class SculkCatalyst extends Opaque{
 	public function setBloom(bool $bloom) : self{
 		$this->bloom = $bloom;
 		return $this;
+	}
+
+	public function getLightLevel() : int{
+		return 6;
+	}
+
+	public function getDropsForCompatibleTool(Item $item) : array{
+		return [];
+	}
+
+	public function isAffectedBySilkTouch() : bool{
+		return true;
+	}
+
+	protected function getXpDropAmount() : int{
+		return 5;
 	}
 }

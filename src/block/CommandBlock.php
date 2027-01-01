@@ -23,6 +23,12 @@ declare(strict_types=1);
 
 namespace pocketmine\block;
 
+use function abs;
+use pocketmine\math\Facing;
+use pocketmine\world\BlockTransaction;
+use pocketmine\player\Player;
+use pocketmine\math\Vector3;
+use pocketmine\item\Item;
 use pocketmine\block\utils\AnyFacing;
 use pocketmine\block\utils\AnyFacingTrait;
 use pocketmine\data\runtime\RuntimeDataDescriber;
@@ -45,5 +51,13 @@ class CommandBlock extends Opaque implements AnyFacing{
 	public function setConditional(bool $conditional) : self{
 		$this->conditional = $conditional;
 		return $this;
+	}
+
+	public function place(BlockTransaction $tx, Item $item, Block $blockReplace, Block $blockClicked, int $face, Vector3 $clickVector, ?Player $player = null) : bool{
+		if($player !== null){
+			$pitch = $player->getLocation()->pitch;
+			$this->facing = abs($pitch) > 45 ? ($pitch > 0 ? Facing::UP : Facing::DOWN) : Facing::opposite($player->getHorizontalFacing());
+		}
+		return parent::place($tx, $item, $blockReplace, $blockClicked, $face, $clickVector, $player);
 	}
 }

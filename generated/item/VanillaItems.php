@@ -39,7 +39,7 @@ use function mb_strtoupper;
  */
 final class VanillaItems{
 	private static Boat $_mACACIA_BOAT;
-	private static LimitedStackItem $_mACACIA_CHEST_BOAT;
+	private static UnplaceableBoat $_mACACIA_CHEST_BOAT;
 	private static HangingSign $_mACACIA_HANGING_SIGN;
 	private static ItemBlockWallOrFloor $_mACACIA_SIGN;
 	private static Item $_mAGENT_SPAWN_EGG;
@@ -59,9 +59,9 @@ final class VanillaItems{
 	private static BakedPotato $_mBAKED_POTATO;
 	private static Item $_mBALLOON;
 	private static Bamboo $_mBAMBOO;
-	private static LimitedStackItem $_mBAMBOO_CHEST_RAFT;
+	private static UnplaceableBoat $_mBAMBOO_CHEST_RAFT;
 	private static HangingSign $_mBAMBOO_HANGING_SIGN;
-	private static LimitedStackItem $_mBAMBOO_RAFT;
+	private static UnplaceableBoat $_mBAMBOO_RAFT;
 	private static ItemBlockWallOrFloor $_mBAMBOO_SIGN;
 	private static Banner $_mBANNER;
 	private static Item $_mBAT_SPAWN_EGG;
@@ -70,7 +70,7 @@ final class VanillaItems{
 	private static BeetrootSoup $_mBEETROOT_SOUP;
 	private static Item $_mBEE_SPAWN_EGG;
 	private static Boat $_mBIRCH_BOAT;
-	private static LimitedStackItem $_mBIRCH_CHEST_BOAT;
+	private static UnplaceableBoat $_mBIRCH_CHEST_BOAT;
 	private static HangingSign $_mBIRCH_HANGING_SIGN;
 	private static ItemBlockWallOrFloor $_mBIRCH_SIGN;
 	private static LimitedStackItem $_mBLACK_BUNDLE;
@@ -103,14 +103,14 @@ final class VanillaItems{
 	private static Item $_mBROWN_CUSHION;
 	private static Egg $_mBROWN_EGG;
 	private static LimitedStackItem $_mBROWN_HARNESS;
-	private static LimitedStackItem $_mBRUSH;
+	private static SimpleDurableItem $_mBRUSH;
 	private static Bucket $_mBUCKET;
 	private static LimitedStackItem $_mBUNDLE;
 	private static Item $_mBURN_POTTERY_SHERD;
 	private static Item $_mCAMEL_HUSK_SPAWN_EGG;
 	private static Item $_mCAMEL_SPAWN_EGG;
 	private static Carrot $_mCARROT;
-	private static LimitedStackItem $_mCARROT_ON_A_STICK;
+	private static SimpleDurableItem $_mCARROT_ON_A_STICK;
 	private static Item $_mCAT_SPAWN_EGG;
 	private static Item $_mCAVE_SPIDER_SPAWN_EGG;
 	private static Armor $_mCHAINMAIL_BOOTS;
@@ -156,8 +156,8 @@ final class VanillaItems{
 	private static Item $_mCHEMICAL_SULPHATE;
 	private static Item $_mCHEMICAL_TUNGSTEN_CHLORIDE;
 	private static Item $_mCHEMICAL_WATER;
-	private static LimitedStackItem $_mCHERRY_BOAT;
-	private static LimitedStackItem $_mCHERRY_CHEST_BOAT;
+	private static UnplaceableBoat $_mCHERRY_BOAT;
+	private static UnplaceableBoat $_mCHERRY_CHEST_BOAT;
 	private static HangingSign $_mCHERRY_HANGING_SIGN;
 	private static ItemBlockWallOrFloor $_mCHERRY_SIGN;
 	private static LimitedStackItem $_mCHEST_MINECART;
@@ -193,7 +193,7 @@ final class VanillaItems{
 	private static Item $_mCOPPER_NUGGET;
 	private static Pickaxe $_mCOPPER_PICKAXE;
 	private static Shovel $_mCOPPER_SHOVEL;
-	private static LimitedStackItem $_mCOPPER_SPEAR;
+	private static Spear $_mCOPPER_SPEAR;
 	private static Sword $_mCOPPER_SWORD;
 	private static CoralFan $_mCORAL_FAN;
 	private static Item $_mCOW_SPAWN_EGG;
@@ -202,13 +202,13 @@ final class VanillaItems{
 	private static Item $_mCREEPER_SPAWN_EGG;
 	private static HangingSign $_mCRIMSON_HANGING_SIGN;
 	private static ItemBlockWallOrFloor $_mCRIMSON_SIGN;
-	private static LimitedStackItem $_mCROSSBOW;
+	private static SimpleDurableItem $_mCROSSBOW;
 	private static LimitedStackItem $_mCYAN_BUNDLE;
 	private static Item $_mCYAN_CUSHION;
 	private static LimitedStackItem $_mCYAN_HARNESS;
 	private static Item $_mDANGER_POTTERY_SHERD;
 	private static Boat $_mDARK_OAK_BOAT;
-	private static LimitedStackItem $_mDARK_OAK_CHEST_BOAT;
+	private static UnplaceableBoat $_mDARK_OAK_CHEST_BOAT;
 	private static HangingSign $_mDARK_OAK_HANGING_SIGN;
 	private static ItemBlockWallOrFloor $_mDARK_OAK_SIGN;
 	private static Item $_mDIAMOND;
@@ -222,7 +222,7 @@ final class VanillaItems{
 	private static LimitedStackItem $_mDIAMOND_NAUTILUS_ARMOR;
 	private static Pickaxe $_mDIAMOND_PICKAXE;
 	private static Shovel $_mDIAMOND_SHOVEL;
-	private static LimitedStackItem $_mDIAMOND_SPEAR;
+	private static Spear $_mDIAMOND_SPEAR;
 	private static Sword $_mDIAMOND_SWORD;
 	private static Item $_mDISC_FRAGMENT_5;
 	private static Item $_mDOLPHIN_SPAWN_EGG;
@@ -235,7 +235,7 @@ final class VanillaItems{
 	private static Item $_mECHO_SHARD;
 	private static Egg $_mEGG;
 	private static Item $_mELDER_GUARDIAN_SPAWN_EGG;
-	private static LimitedStackItem $_mELYTRA;
+	private static Elytra $_mELYTRA;
 	private static Item $_mEMERALD;
 	private static Item $_mEMPTY_MAP;
 	private static EnchantedBook $_mENCHANTED_BOOK;
@@ -292,7 +292,7 @@ final class VanillaItems{
 	private static LimitedStackItem $_mGOLDEN_NAUTILUS_ARMOR;
 	private static Pickaxe $_mGOLDEN_PICKAXE;
 	private static Shovel $_mGOLDEN_SHOVEL;
-	private static LimitedStackItem $_mGOLDEN_SPEAR;
+	private static Spear $_mGOLDEN_SPEAR;
 	private static Sword $_mGOLDEN_SWORD;
 	private static Item $_mGOLD_INGOT;
 	private static Item $_mGOLD_NUGGET;
@@ -334,10 +334,10 @@ final class VanillaItems{
 	private static Item $_mIRON_NUGGET;
 	private static Pickaxe $_mIRON_PICKAXE;
 	private static Shovel $_mIRON_SHOVEL;
-	private static LimitedStackItem $_mIRON_SPEAR;
+	private static Spear $_mIRON_SPEAR;
 	private static Sword $_mIRON_SWORD;
 	private static Boat $_mJUNGLE_BOAT;
-	private static LimitedStackItem $_mJUNGLE_CHEST_BOAT;
+	private static UnplaceableBoat $_mJUNGLE_CHEST_BOAT;
 	private static HangingSign $_mJUNGLE_HANGING_SIGN;
 	private static ItemBlockWallOrFloor $_mJUNGLE_SIGN;
 	private static Item $_mLAPIS_LAZULI;
@@ -361,14 +361,14 @@ final class VanillaItems{
 	private static SplashPotion $_mLINGERING_POTION;
 	private static Item $_mLLAMA_SPAWN_EGG;
 	private static LimitedStackItem $_mLODESTONE_COMPASS;
-	private static LimitedStackItem $_mMACE;
+	private static Mace $_mMACE;
 	private static LimitedStackItem $_mMAGENTA_BUNDLE;
 	private static Item $_mMAGENTA_CUSHION;
 	private static LimitedStackItem $_mMAGENTA_HARNESS;
 	private static Item $_mMAGMA_CREAM;
 	private static Item $_mMAGMA_CUBE_SPAWN_EGG;
 	private static Boat $_mMANGROVE_BOAT;
-	private static LimitedStackItem $_mMANGROVE_CHEST_BOAT;
+	private static UnplaceableBoat $_mMANGROVE_CHEST_BOAT;
 	private static HangingSign $_mMANGROVE_HANGING_SIGN;
 	private static ItemBlockWallOrFloor $_mMANGROVE_SIGN;
 	private static Medicine $_mMEDICINE;
@@ -400,7 +400,7 @@ final class VanillaItems{
 	private static Pickaxe $_mNETHERITE_PICKAXE;
 	private static Item $_mNETHERITE_SCRAP;
 	private static Shovel $_mNETHERITE_SHOVEL;
-	private static LimitedStackItem $_mNETHERITE_SPEAR;
+	private static Spear $_mNETHERITE_SPEAR;
 	private static Sword $_mNETHERITE_SWORD;
 	private static Item $_mNETHERITE_UPGRADE_SMITHING_TEMPLATE;
 	private static Item $_mNETHER_BRICK;
@@ -408,7 +408,7 @@ final class VanillaItems{
 	private static Item $_mNETHER_STAR;
 	private static Item $_mNPC_SPAWN_EGG;
 	private static Boat $_mOAK_BOAT;
-	private static LimitedStackItem $_mOAK_CHEST_BOAT;
+	private static UnplaceableBoat $_mOAK_CHEST_BOAT;
 	private static HangingSign $_mOAK_HANGING_SIGN;
 	private static ItemBlockWallOrFloor $_mOAK_SIGN;
 	private static Item $_mOCELOT_SPAWN_EGG;
@@ -419,8 +419,8 @@ final class VanillaItems{
 	private static Item $_mORANGE_CUSHION;
 	private static LimitedStackItem $_mORANGE_HARNESS;
 	private static PaintingItem $_mPAINTING;
-	private static LimitedStackItem $_mPALE_OAK_BOAT;
-	private static LimitedStackItem $_mPALE_OAK_CHEST_BOAT;
+	private static UnplaceableBoat $_mPALE_OAK_BOAT;
+	private static UnplaceableBoat $_mPALE_OAK_CHEST_BOAT;
 	private static HangingSign $_mPALE_OAK_HANGING_SIGN;
 	private static ItemBlockWallOrFloor $_mPALE_OAK_SIGN;
 	private static Item $_mPANDA_SPAWN_EGG;
@@ -442,8 +442,8 @@ final class VanillaItems{
 	private static Item $_mPLENTY_POTTERY_SHERD;
 	private static PoisonousPotato $_mPOISONOUS_POTATO;
 	private static Item $_mPOLAR_BEAR_SPAWN_EGG;
-	private static LimitedStackItem $_mPOPLAR_BOAT;
-	private static LimitedStackItem $_mPOPLAR_CHEST_BOAT;
+	private static UnplaceableBoat $_mPOPLAR_BOAT;
+	private static UnplaceableBoat $_mPOPLAR_CHEST_BOAT;
 	private static HangingSign $_mPOPLAR_HANGING_SIGN;
 	private static ItemBlockWallOrFloor $_mPOPLAR_SIGN;
 	private static Item $_mPOPPED_CHORUS_FRUIT;
@@ -518,7 +518,7 @@ final class VanillaItems{
 	private static Shears $_mSHEARS;
 	private static Item $_mSHEEP_SPAWN_EGG;
 	private static Item $_mSHELTER_POTTERY_SHERD;
-	private static LimitedStackItem $_mSHIELD;
+	private static SimpleDurableItem $_mSHIELD;
 	private static Item $_mSHULKER_SHELL;
 	private static Item $_mSHULKER_SPAWN_EGG;
 	private static Item $_mSILENCE_ARMOR_TRIM_SMITHING_TEMPLATE;
@@ -540,7 +540,7 @@ final class VanillaItems{
 	private static Item $_mSPIRE_ARMOR_TRIM_SMITHING_TEMPLATE;
 	private static SplashPotion $_mSPLASH_POTION;
 	private static Boat $_mSPRUCE_BOAT;
-	private static LimitedStackItem $_mSPRUCE_CHEST_BOAT;
+	private static UnplaceableBoat $_mSPRUCE_CHEST_BOAT;
 	private static HangingSign $_mSPRUCE_HANGING_SIGN;
 	private static ItemBlockWallOrFloor $_mSPRUCE_SIGN;
 	private static Spyglass $_mSPYGLASS;
@@ -551,7 +551,7 @@ final class VanillaItems{
 	private static Hoe $_mSTONE_HOE;
 	private static Pickaxe $_mSTONE_PICKAXE;
 	private static Shovel $_mSTONE_SHOVEL;
-	private static LimitedStackItem $_mSTONE_SPEAR;
+	private static Spear $_mSTONE_SPEAR;
 	private static Sword $_mSTONE_SWORD;
 	private static Item $_mSTRAY_SPAWN_EGG;
 	private static Item $_mSTRIDER_SPAWN_EGG;
@@ -581,7 +581,7 @@ final class VanillaItems{
 	private static Item $_mWANDERING_TRADER_SPAWN_EGG;
 	private static Item $_mWARDEN_SPAWN_EGG;
 	private static Item $_mWARD_ARMOR_TRIM_SMITHING_TEMPLATE;
-	private static LimitedStackItem $_mWARPED_FUNGUS_ON_A_STICK;
+	private static SimpleDurableItem $_mWARPED_FUNGUS_ON_A_STICK;
 	private static HangingSign $_mWARPED_HANGING_SIGN;
 	private static ItemBlockWallOrFloor $_mWARPED_SIGN;
 	private static LiquidBucket $_mWATER_BUCKET;
@@ -602,7 +602,7 @@ final class VanillaItems{
 	private static Hoe $_mWOODEN_HOE;
 	private static Pickaxe $_mWOODEN_PICKAXE;
 	private static Shovel $_mWOODEN_SHOVEL;
-	private static LimitedStackItem $_mWOODEN_SPEAR;
+	private static Spear $_mWOODEN_SPEAR;
 	private static Sword $_mWOODEN_SWORD;
 	private static WritableBook $_mWRITABLE_BOOK;
 	private static WrittenBook $_mWRITTEN_BOOK;
@@ -650,7 +650,7 @@ final class VanillaItems{
 	private static function getInitAssigners() : array{
 		return [
 			"acacia_boat" => fn(Boat $v) => self::$_mACACIA_BOAT = $v,
-			"acacia_chest_boat" => fn(LimitedStackItem $v) => self::$_mACACIA_CHEST_BOAT = $v,
+			"acacia_chest_boat" => fn(UnplaceableBoat $v) => self::$_mACACIA_CHEST_BOAT = $v,
 			"acacia_hanging_sign" => fn(HangingSign $v) => self::$_mACACIA_HANGING_SIGN = $v,
 			"acacia_sign" => fn(ItemBlockWallOrFloor $v) => self::$_mACACIA_SIGN = $v,
 			"agent_spawn_egg" => fn(Item $v) => self::$_mAGENT_SPAWN_EGG = $v,
@@ -670,9 +670,9 @@ final class VanillaItems{
 			"baked_potato" => fn(BakedPotato $v) => self::$_mBAKED_POTATO = $v,
 			"balloon" => fn(Item $v) => self::$_mBALLOON = $v,
 			"bamboo" => fn(Bamboo $v) => self::$_mBAMBOO = $v,
-			"bamboo_chest_raft" => fn(LimitedStackItem $v) => self::$_mBAMBOO_CHEST_RAFT = $v,
+			"bamboo_chest_raft" => fn(UnplaceableBoat $v) => self::$_mBAMBOO_CHEST_RAFT = $v,
 			"bamboo_hanging_sign" => fn(HangingSign $v) => self::$_mBAMBOO_HANGING_SIGN = $v,
-			"bamboo_raft" => fn(LimitedStackItem $v) => self::$_mBAMBOO_RAFT = $v,
+			"bamboo_raft" => fn(UnplaceableBoat $v) => self::$_mBAMBOO_RAFT = $v,
 			"bamboo_sign" => fn(ItemBlockWallOrFloor $v) => self::$_mBAMBOO_SIGN = $v,
 			"banner" => fn(Banner $v) => self::$_mBANNER = $v,
 			"bat_spawn_egg" => fn(Item $v) => self::$_mBAT_SPAWN_EGG = $v,
@@ -681,7 +681,7 @@ final class VanillaItems{
 			"beetroot_soup" => fn(BeetrootSoup $v) => self::$_mBEETROOT_SOUP = $v,
 			"bee_spawn_egg" => fn(Item $v) => self::$_mBEE_SPAWN_EGG = $v,
 			"birch_boat" => fn(Boat $v) => self::$_mBIRCH_BOAT = $v,
-			"birch_chest_boat" => fn(LimitedStackItem $v) => self::$_mBIRCH_CHEST_BOAT = $v,
+			"birch_chest_boat" => fn(UnplaceableBoat $v) => self::$_mBIRCH_CHEST_BOAT = $v,
 			"birch_hanging_sign" => fn(HangingSign $v) => self::$_mBIRCH_HANGING_SIGN = $v,
 			"birch_sign" => fn(ItemBlockWallOrFloor $v) => self::$_mBIRCH_SIGN = $v,
 			"black_bundle" => fn(LimitedStackItem $v) => self::$_mBLACK_BUNDLE = $v,
@@ -714,14 +714,14 @@ final class VanillaItems{
 			"brown_cushion" => fn(Item $v) => self::$_mBROWN_CUSHION = $v,
 			"brown_egg" => fn(Egg $v) => self::$_mBROWN_EGG = $v,
 			"brown_harness" => fn(LimitedStackItem $v) => self::$_mBROWN_HARNESS = $v,
-			"brush" => fn(LimitedStackItem $v) => self::$_mBRUSH = $v,
+			"brush" => fn(SimpleDurableItem $v) => self::$_mBRUSH = $v,
 			"bucket" => fn(Bucket $v) => self::$_mBUCKET = $v,
 			"bundle" => fn(LimitedStackItem $v) => self::$_mBUNDLE = $v,
 			"burn_pottery_sherd" => fn(Item $v) => self::$_mBURN_POTTERY_SHERD = $v,
 			"camel_husk_spawn_egg" => fn(Item $v) => self::$_mCAMEL_HUSK_SPAWN_EGG = $v,
 			"camel_spawn_egg" => fn(Item $v) => self::$_mCAMEL_SPAWN_EGG = $v,
 			"carrot" => fn(Carrot $v) => self::$_mCARROT = $v,
-			"carrot_on_a_stick" => fn(LimitedStackItem $v) => self::$_mCARROT_ON_A_STICK = $v,
+			"carrot_on_a_stick" => fn(SimpleDurableItem $v) => self::$_mCARROT_ON_A_STICK = $v,
 			"cat_spawn_egg" => fn(Item $v) => self::$_mCAT_SPAWN_EGG = $v,
 			"cave_spider_spawn_egg" => fn(Item $v) => self::$_mCAVE_SPIDER_SPAWN_EGG = $v,
 			"chainmail_boots" => fn(Armor $v) => self::$_mCHAINMAIL_BOOTS = $v,
@@ -767,8 +767,8 @@ final class VanillaItems{
 			"chemical_sulphate" => fn(Item $v) => self::$_mCHEMICAL_SULPHATE = $v,
 			"chemical_tungsten_chloride" => fn(Item $v) => self::$_mCHEMICAL_TUNGSTEN_CHLORIDE = $v,
 			"chemical_water" => fn(Item $v) => self::$_mCHEMICAL_WATER = $v,
-			"cherry_boat" => fn(LimitedStackItem $v) => self::$_mCHERRY_BOAT = $v,
-			"cherry_chest_boat" => fn(LimitedStackItem $v) => self::$_mCHERRY_CHEST_BOAT = $v,
+			"cherry_boat" => fn(UnplaceableBoat $v) => self::$_mCHERRY_BOAT = $v,
+			"cherry_chest_boat" => fn(UnplaceableBoat $v) => self::$_mCHERRY_CHEST_BOAT = $v,
 			"cherry_hanging_sign" => fn(HangingSign $v) => self::$_mCHERRY_HANGING_SIGN = $v,
 			"cherry_sign" => fn(ItemBlockWallOrFloor $v) => self::$_mCHERRY_SIGN = $v,
 			"chest_minecart" => fn(LimitedStackItem $v) => self::$_mCHEST_MINECART = $v,
@@ -804,7 +804,7 @@ final class VanillaItems{
 			"copper_nugget" => fn(Item $v) => self::$_mCOPPER_NUGGET = $v,
 			"copper_pickaxe" => fn(Pickaxe $v) => self::$_mCOPPER_PICKAXE = $v,
 			"copper_shovel" => fn(Shovel $v) => self::$_mCOPPER_SHOVEL = $v,
-			"copper_spear" => fn(LimitedStackItem $v) => self::$_mCOPPER_SPEAR = $v,
+			"copper_spear" => fn(Spear $v) => self::$_mCOPPER_SPEAR = $v,
 			"copper_sword" => fn(Sword $v) => self::$_mCOPPER_SWORD = $v,
 			"coral_fan" => fn(CoralFan $v) => self::$_mCORAL_FAN = $v,
 			"cow_spawn_egg" => fn(Item $v) => self::$_mCOW_SPAWN_EGG = $v,
@@ -813,13 +813,13 @@ final class VanillaItems{
 			"creeper_spawn_egg" => fn(Item $v) => self::$_mCREEPER_SPAWN_EGG = $v,
 			"crimson_hanging_sign" => fn(HangingSign $v) => self::$_mCRIMSON_HANGING_SIGN = $v,
 			"crimson_sign" => fn(ItemBlockWallOrFloor $v) => self::$_mCRIMSON_SIGN = $v,
-			"crossbow" => fn(LimitedStackItem $v) => self::$_mCROSSBOW = $v,
+			"crossbow" => fn(SimpleDurableItem $v) => self::$_mCROSSBOW = $v,
 			"cyan_bundle" => fn(LimitedStackItem $v) => self::$_mCYAN_BUNDLE = $v,
 			"cyan_cushion" => fn(Item $v) => self::$_mCYAN_CUSHION = $v,
 			"cyan_harness" => fn(LimitedStackItem $v) => self::$_mCYAN_HARNESS = $v,
 			"danger_pottery_sherd" => fn(Item $v) => self::$_mDANGER_POTTERY_SHERD = $v,
 			"dark_oak_boat" => fn(Boat $v) => self::$_mDARK_OAK_BOAT = $v,
-			"dark_oak_chest_boat" => fn(LimitedStackItem $v) => self::$_mDARK_OAK_CHEST_BOAT = $v,
+			"dark_oak_chest_boat" => fn(UnplaceableBoat $v) => self::$_mDARK_OAK_CHEST_BOAT = $v,
 			"dark_oak_hanging_sign" => fn(HangingSign $v) => self::$_mDARK_OAK_HANGING_SIGN = $v,
 			"dark_oak_sign" => fn(ItemBlockWallOrFloor $v) => self::$_mDARK_OAK_SIGN = $v,
 			"diamond" => fn(Item $v) => self::$_mDIAMOND = $v,
@@ -833,7 +833,7 @@ final class VanillaItems{
 			"diamond_nautilus_armor" => fn(LimitedStackItem $v) => self::$_mDIAMOND_NAUTILUS_ARMOR = $v,
 			"diamond_pickaxe" => fn(Pickaxe $v) => self::$_mDIAMOND_PICKAXE = $v,
 			"diamond_shovel" => fn(Shovel $v) => self::$_mDIAMOND_SHOVEL = $v,
-			"diamond_spear" => fn(LimitedStackItem $v) => self::$_mDIAMOND_SPEAR = $v,
+			"diamond_spear" => fn(Spear $v) => self::$_mDIAMOND_SPEAR = $v,
 			"diamond_sword" => fn(Sword $v) => self::$_mDIAMOND_SWORD = $v,
 			"disc_fragment_5" => fn(Item $v) => self::$_mDISC_FRAGMENT_5 = $v,
 			"dolphin_spawn_egg" => fn(Item $v) => self::$_mDOLPHIN_SPAWN_EGG = $v,
@@ -846,7 +846,7 @@ final class VanillaItems{
 			"echo_shard" => fn(Item $v) => self::$_mECHO_SHARD = $v,
 			"egg" => fn(Egg $v) => self::$_mEGG = $v,
 			"elder_guardian_spawn_egg" => fn(Item $v) => self::$_mELDER_GUARDIAN_SPAWN_EGG = $v,
-			"elytra" => fn(LimitedStackItem $v) => self::$_mELYTRA = $v,
+			"elytra" => fn(Elytra $v) => self::$_mELYTRA = $v,
 			"emerald" => fn(Item $v) => self::$_mEMERALD = $v,
 			"empty_map" => fn(Item $v) => self::$_mEMPTY_MAP = $v,
 			"enchanted_book" => fn(EnchantedBook $v) => self::$_mENCHANTED_BOOK = $v,
@@ -903,7 +903,7 @@ final class VanillaItems{
 			"golden_nautilus_armor" => fn(LimitedStackItem $v) => self::$_mGOLDEN_NAUTILUS_ARMOR = $v,
 			"golden_pickaxe" => fn(Pickaxe $v) => self::$_mGOLDEN_PICKAXE = $v,
 			"golden_shovel" => fn(Shovel $v) => self::$_mGOLDEN_SHOVEL = $v,
-			"golden_spear" => fn(LimitedStackItem $v) => self::$_mGOLDEN_SPEAR = $v,
+			"golden_spear" => fn(Spear $v) => self::$_mGOLDEN_SPEAR = $v,
 			"golden_sword" => fn(Sword $v) => self::$_mGOLDEN_SWORD = $v,
 			"gold_ingot" => fn(Item $v) => self::$_mGOLD_INGOT = $v,
 			"gold_nugget" => fn(Item $v) => self::$_mGOLD_NUGGET = $v,
@@ -945,10 +945,10 @@ final class VanillaItems{
 			"iron_nugget" => fn(Item $v) => self::$_mIRON_NUGGET = $v,
 			"iron_pickaxe" => fn(Pickaxe $v) => self::$_mIRON_PICKAXE = $v,
 			"iron_shovel" => fn(Shovel $v) => self::$_mIRON_SHOVEL = $v,
-			"iron_spear" => fn(LimitedStackItem $v) => self::$_mIRON_SPEAR = $v,
+			"iron_spear" => fn(Spear $v) => self::$_mIRON_SPEAR = $v,
 			"iron_sword" => fn(Sword $v) => self::$_mIRON_SWORD = $v,
 			"jungle_boat" => fn(Boat $v) => self::$_mJUNGLE_BOAT = $v,
-			"jungle_chest_boat" => fn(LimitedStackItem $v) => self::$_mJUNGLE_CHEST_BOAT = $v,
+			"jungle_chest_boat" => fn(UnplaceableBoat $v) => self::$_mJUNGLE_CHEST_BOAT = $v,
 			"jungle_hanging_sign" => fn(HangingSign $v) => self::$_mJUNGLE_HANGING_SIGN = $v,
 			"jungle_sign" => fn(ItemBlockWallOrFloor $v) => self::$_mJUNGLE_SIGN = $v,
 			"lapis_lazuli" => fn(Item $v) => self::$_mLAPIS_LAZULI = $v,
@@ -972,14 +972,14 @@ final class VanillaItems{
 			"lingering_potion" => fn(SplashPotion $v) => self::$_mLINGERING_POTION = $v,
 			"llama_spawn_egg" => fn(Item $v) => self::$_mLLAMA_SPAWN_EGG = $v,
 			"lodestone_compass" => fn(LimitedStackItem $v) => self::$_mLODESTONE_COMPASS = $v,
-			"mace" => fn(LimitedStackItem $v) => self::$_mMACE = $v,
+			"mace" => fn(Mace $v) => self::$_mMACE = $v,
 			"magenta_bundle" => fn(LimitedStackItem $v) => self::$_mMAGENTA_BUNDLE = $v,
 			"magenta_cushion" => fn(Item $v) => self::$_mMAGENTA_CUSHION = $v,
 			"magenta_harness" => fn(LimitedStackItem $v) => self::$_mMAGENTA_HARNESS = $v,
 			"magma_cream" => fn(Item $v) => self::$_mMAGMA_CREAM = $v,
 			"magma_cube_spawn_egg" => fn(Item $v) => self::$_mMAGMA_CUBE_SPAWN_EGG = $v,
 			"mangrove_boat" => fn(Boat $v) => self::$_mMANGROVE_BOAT = $v,
-			"mangrove_chest_boat" => fn(LimitedStackItem $v) => self::$_mMANGROVE_CHEST_BOAT = $v,
+			"mangrove_chest_boat" => fn(UnplaceableBoat $v) => self::$_mMANGROVE_CHEST_BOAT = $v,
 			"mangrove_hanging_sign" => fn(HangingSign $v) => self::$_mMANGROVE_HANGING_SIGN = $v,
 			"mangrove_sign" => fn(ItemBlockWallOrFloor $v) => self::$_mMANGROVE_SIGN = $v,
 			"medicine" => fn(Medicine $v) => self::$_mMEDICINE = $v,
@@ -1011,7 +1011,7 @@ final class VanillaItems{
 			"netherite_pickaxe" => fn(Pickaxe $v) => self::$_mNETHERITE_PICKAXE = $v,
 			"netherite_scrap" => fn(Item $v) => self::$_mNETHERITE_SCRAP = $v,
 			"netherite_shovel" => fn(Shovel $v) => self::$_mNETHERITE_SHOVEL = $v,
-			"netherite_spear" => fn(LimitedStackItem $v) => self::$_mNETHERITE_SPEAR = $v,
+			"netherite_spear" => fn(Spear $v) => self::$_mNETHERITE_SPEAR = $v,
 			"netherite_sword" => fn(Sword $v) => self::$_mNETHERITE_SWORD = $v,
 			"netherite_upgrade_smithing_template" => fn(Item $v) => self::$_mNETHERITE_UPGRADE_SMITHING_TEMPLATE = $v,
 			"nether_brick" => fn(Item $v) => self::$_mNETHER_BRICK = $v,
@@ -1019,7 +1019,7 @@ final class VanillaItems{
 			"nether_star" => fn(Item $v) => self::$_mNETHER_STAR = $v,
 			"npc_spawn_egg" => fn(Item $v) => self::$_mNPC_SPAWN_EGG = $v,
 			"oak_boat" => fn(Boat $v) => self::$_mOAK_BOAT = $v,
-			"oak_chest_boat" => fn(LimitedStackItem $v) => self::$_mOAK_CHEST_BOAT = $v,
+			"oak_chest_boat" => fn(UnplaceableBoat $v) => self::$_mOAK_CHEST_BOAT = $v,
 			"oak_hanging_sign" => fn(HangingSign $v) => self::$_mOAK_HANGING_SIGN = $v,
 			"oak_sign" => fn(ItemBlockWallOrFloor $v) => self::$_mOAK_SIGN = $v,
 			"ocelot_spawn_egg" => fn(Item $v) => self::$_mOCELOT_SPAWN_EGG = $v,
@@ -1030,8 +1030,8 @@ final class VanillaItems{
 			"orange_cushion" => fn(Item $v) => self::$_mORANGE_CUSHION = $v,
 			"orange_harness" => fn(LimitedStackItem $v) => self::$_mORANGE_HARNESS = $v,
 			"painting" => fn(PaintingItem $v) => self::$_mPAINTING = $v,
-			"pale_oak_boat" => fn(LimitedStackItem $v) => self::$_mPALE_OAK_BOAT = $v,
-			"pale_oak_chest_boat" => fn(LimitedStackItem $v) => self::$_mPALE_OAK_CHEST_BOAT = $v,
+			"pale_oak_boat" => fn(UnplaceableBoat $v) => self::$_mPALE_OAK_BOAT = $v,
+			"pale_oak_chest_boat" => fn(UnplaceableBoat $v) => self::$_mPALE_OAK_CHEST_BOAT = $v,
 			"pale_oak_hanging_sign" => fn(HangingSign $v) => self::$_mPALE_OAK_HANGING_SIGN = $v,
 			"pale_oak_sign" => fn(ItemBlockWallOrFloor $v) => self::$_mPALE_OAK_SIGN = $v,
 			"panda_spawn_egg" => fn(Item $v) => self::$_mPANDA_SPAWN_EGG = $v,
@@ -1053,8 +1053,8 @@ final class VanillaItems{
 			"plenty_pottery_sherd" => fn(Item $v) => self::$_mPLENTY_POTTERY_SHERD = $v,
 			"poisonous_potato" => fn(PoisonousPotato $v) => self::$_mPOISONOUS_POTATO = $v,
 			"polar_bear_spawn_egg" => fn(Item $v) => self::$_mPOLAR_BEAR_SPAWN_EGG = $v,
-			"poplar_boat" => fn(LimitedStackItem $v) => self::$_mPOPLAR_BOAT = $v,
-			"poplar_chest_boat" => fn(LimitedStackItem $v) => self::$_mPOPLAR_CHEST_BOAT = $v,
+			"poplar_boat" => fn(UnplaceableBoat $v) => self::$_mPOPLAR_BOAT = $v,
+			"poplar_chest_boat" => fn(UnplaceableBoat $v) => self::$_mPOPLAR_CHEST_BOAT = $v,
 			"poplar_hanging_sign" => fn(HangingSign $v) => self::$_mPOPLAR_HANGING_SIGN = $v,
 			"poplar_sign" => fn(ItemBlockWallOrFloor $v) => self::$_mPOPLAR_SIGN = $v,
 			"popped_chorus_fruit" => fn(Item $v) => self::$_mPOPPED_CHORUS_FRUIT = $v,
@@ -1129,7 +1129,7 @@ final class VanillaItems{
 			"shears" => fn(Shears $v) => self::$_mSHEARS = $v,
 			"sheep_spawn_egg" => fn(Item $v) => self::$_mSHEEP_SPAWN_EGG = $v,
 			"shelter_pottery_sherd" => fn(Item $v) => self::$_mSHELTER_POTTERY_SHERD = $v,
-			"shield" => fn(LimitedStackItem $v) => self::$_mSHIELD = $v,
+			"shield" => fn(SimpleDurableItem $v) => self::$_mSHIELD = $v,
 			"shulker_shell" => fn(Item $v) => self::$_mSHULKER_SHELL = $v,
 			"shulker_spawn_egg" => fn(Item $v) => self::$_mSHULKER_SPAWN_EGG = $v,
 			"silence_armor_trim_smithing_template" => fn(Item $v) => self::$_mSILENCE_ARMOR_TRIM_SMITHING_TEMPLATE = $v,
@@ -1151,7 +1151,7 @@ final class VanillaItems{
 			"spire_armor_trim_smithing_template" => fn(Item $v) => self::$_mSPIRE_ARMOR_TRIM_SMITHING_TEMPLATE = $v,
 			"splash_potion" => fn(SplashPotion $v) => self::$_mSPLASH_POTION = $v,
 			"spruce_boat" => fn(Boat $v) => self::$_mSPRUCE_BOAT = $v,
-			"spruce_chest_boat" => fn(LimitedStackItem $v) => self::$_mSPRUCE_CHEST_BOAT = $v,
+			"spruce_chest_boat" => fn(UnplaceableBoat $v) => self::$_mSPRUCE_CHEST_BOAT = $v,
 			"spruce_hanging_sign" => fn(HangingSign $v) => self::$_mSPRUCE_HANGING_SIGN = $v,
 			"spruce_sign" => fn(ItemBlockWallOrFloor $v) => self::$_mSPRUCE_SIGN = $v,
 			"spyglass" => fn(Spyglass $v) => self::$_mSPYGLASS = $v,
@@ -1162,7 +1162,7 @@ final class VanillaItems{
 			"stone_hoe" => fn(Hoe $v) => self::$_mSTONE_HOE = $v,
 			"stone_pickaxe" => fn(Pickaxe $v) => self::$_mSTONE_PICKAXE = $v,
 			"stone_shovel" => fn(Shovel $v) => self::$_mSTONE_SHOVEL = $v,
-			"stone_spear" => fn(LimitedStackItem $v) => self::$_mSTONE_SPEAR = $v,
+			"stone_spear" => fn(Spear $v) => self::$_mSTONE_SPEAR = $v,
 			"stone_sword" => fn(Sword $v) => self::$_mSTONE_SWORD = $v,
 			"stray_spawn_egg" => fn(Item $v) => self::$_mSTRAY_SPAWN_EGG = $v,
 			"strider_spawn_egg" => fn(Item $v) => self::$_mSTRIDER_SPAWN_EGG = $v,
@@ -1192,7 +1192,7 @@ final class VanillaItems{
 			"wandering_trader_spawn_egg" => fn(Item $v) => self::$_mWANDERING_TRADER_SPAWN_EGG = $v,
 			"warden_spawn_egg" => fn(Item $v) => self::$_mWARDEN_SPAWN_EGG = $v,
 			"ward_armor_trim_smithing_template" => fn(Item $v) => self::$_mWARD_ARMOR_TRIM_SMITHING_TEMPLATE = $v,
-			"warped_fungus_on_a_stick" => fn(LimitedStackItem $v) => self::$_mWARPED_FUNGUS_ON_A_STICK = $v,
+			"warped_fungus_on_a_stick" => fn(SimpleDurableItem $v) => self::$_mWARPED_FUNGUS_ON_A_STICK = $v,
 			"warped_hanging_sign" => fn(HangingSign $v) => self::$_mWARPED_HANGING_SIGN = $v,
 			"warped_sign" => fn(ItemBlockWallOrFloor $v) => self::$_mWARPED_SIGN = $v,
 			"water_bucket" => fn(LiquidBucket $v) => self::$_mWATER_BUCKET = $v,
@@ -1213,7 +1213,7 @@ final class VanillaItems{
 			"wooden_hoe" => fn(Hoe $v) => self::$_mWOODEN_HOE = $v,
 			"wooden_pickaxe" => fn(Pickaxe $v) => self::$_mWOODEN_PICKAXE = $v,
 			"wooden_shovel" => fn(Shovel $v) => self::$_mWOODEN_SHOVEL = $v,
-			"wooden_spear" => fn(LimitedStackItem $v) => self::$_mWOODEN_SPEAR = $v,
+			"wooden_spear" => fn(Spear $v) => self::$_mWOODEN_SPEAR = $v,
 			"wooden_sword" => fn(Sword $v) => self::$_mWOODEN_SWORD = $v,
 			"writable_book" => fn(WritableBook $v) => self::$_mWRITABLE_BOOK = $v,
 			"written_book" => fn(WrittenBook $v) => self::$_mWRITTEN_BOOK = $v,
@@ -1269,7 +1269,7 @@ final class VanillaItems{
 		return clone self::$_mACACIA_BOAT;
 	}
 
-	public static function ACACIA_CHEST_BOAT() : LimitedStackItem{
+	public static function ACACIA_CHEST_BOAT() : UnplaceableBoat{
 		if(!isset(self::$_mACACIA_CHEST_BOAT)){ self::init(); }
 		return clone self::$_mACACIA_CHEST_BOAT;
 	}
@@ -1369,7 +1369,7 @@ final class VanillaItems{
 		return clone self::$_mBAMBOO;
 	}
 
-	public static function BAMBOO_CHEST_RAFT() : LimitedStackItem{
+	public static function BAMBOO_CHEST_RAFT() : UnplaceableBoat{
 		if(!isset(self::$_mBAMBOO_CHEST_RAFT)){ self::init(); }
 		return clone self::$_mBAMBOO_CHEST_RAFT;
 	}
@@ -1379,7 +1379,7 @@ final class VanillaItems{
 		return clone self::$_mBAMBOO_HANGING_SIGN;
 	}
 
-	public static function BAMBOO_RAFT() : LimitedStackItem{
+	public static function BAMBOO_RAFT() : UnplaceableBoat{
 		if(!isset(self::$_mBAMBOO_RAFT)){ self::init(); }
 		return clone self::$_mBAMBOO_RAFT;
 	}
@@ -1424,7 +1424,7 @@ final class VanillaItems{
 		return clone self::$_mBIRCH_BOAT;
 	}
 
-	public static function BIRCH_CHEST_BOAT() : LimitedStackItem{
+	public static function BIRCH_CHEST_BOAT() : UnplaceableBoat{
 		if(!isset(self::$_mBIRCH_CHEST_BOAT)){ self::init(); }
 		return clone self::$_mBIRCH_CHEST_BOAT;
 	}
@@ -1589,7 +1589,7 @@ final class VanillaItems{
 		return clone self::$_mBROWN_HARNESS;
 	}
 
-	public static function BRUSH() : LimitedStackItem{
+	public static function BRUSH() : SimpleDurableItem{
 		if(!isset(self::$_mBRUSH)){ self::init(); }
 		return clone self::$_mBRUSH;
 	}
@@ -1624,7 +1624,7 @@ final class VanillaItems{
 		return clone self::$_mCARROT;
 	}
 
-	public static function CARROT_ON_A_STICK() : LimitedStackItem{
+	public static function CARROT_ON_A_STICK() : SimpleDurableItem{
 		if(!isset(self::$_mCARROT_ON_A_STICK)){ self::init(); }
 		return clone self::$_mCARROT_ON_A_STICK;
 	}
@@ -1854,12 +1854,12 @@ final class VanillaItems{
 		return clone self::$_mCHEMICAL_WATER;
 	}
 
-	public static function CHERRY_BOAT() : LimitedStackItem{
+	public static function CHERRY_BOAT() : UnplaceableBoat{
 		if(!isset(self::$_mCHERRY_BOAT)){ self::init(); }
 		return clone self::$_mCHERRY_BOAT;
 	}
 
-	public static function CHERRY_CHEST_BOAT() : LimitedStackItem{
+	public static function CHERRY_CHEST_BOAT() : UnplaceableBoat{
 		if(!isset(self::$_mCHERRY_CHEST_BOAT)){ self::init(); }
 		return clone self::$_mCHERRY_CHEST_BOAT;
 	}
@@ -2039,7 +2039,7 @@ final class VanillaItems{
 		return clone self::$_mCOPPER_SHOVEL;
 	}
 
-	public static function COPPER_SPEAR() : LimitedStackItem{
+	public static function COPPER_SPEAR() : Spear{
 		if(!isset(self::$_mCOPPER_SPEAR)){ self::init(); }
 		return clone self::$_mCOPPER_SPEAR;
 	}
@@ -2084,7 +2084,7 @@ final class VanillaItems{
 		return clone self::$_mCRIMSON_SIGN;
 	}
 
-	public static function CROSSBOW() : LimitedStackItem{
+	public static function CROSSBOW() : SimpleDurableItem{
 		if(!isset(self::$_mCROSSBOW)){ self::init(); }
 		return clone self::$_mCROSSBOW;
 	}
@@ -2114,7 +2114,7 @@ final class VanillaItems{
 		return clone self::$_mDARK_OAK_BOAT;
 	}
 
-	public static function DARK_OAK_CHEST_BOAT() : LimitedStackItem{
+	public static function DARK_OAK_CHEST_BOAT() : UnplaceableBoat{
 		if(!isset(self::$_mDARK_OAK_CHEST_BOAT)){ self::init(); }
 		return clone self::$_mDARK_OAK_CHEST_BOAT;
 	}
@@ -2184,7 +2184,7 @@ final class VanillaItems{
 		return clone self::$_mDIAMOND_SHOVEL;
 	}
 
-	public static function DIAMOND_SPEAR() : LimitedStackItem{
+	public static function DIAMOND_SPEAR() : Spear{
 		if(!isset(self::$_mDIAMOND_SPEAR)){ self::init(); }
 		return clone self::$_mDIAMOND_SPEAR;
 	}
@@ -2249,7 +2249,7 @@ final class VanillaItems{
 		return clone self::$_mELDER_GUARDIAN_SPAWN_EGG;
 	}
 
-	public static function ELYTRA() : LimitedStackItem{
+	public static function ELYTRA() : Elytra{
 		if(!isset(self::$_mELYTRA)){ self::init(); }
 		return clone self::$_mELYTRA;
 	}
@@ -2534,7 +2534,7 @@ final class VanillaItems{
 		return clone self::$_mGOLDEN_SHOVEL;
 	}
 
-	public static function GOLDEN_SPEAR() : LimitedStackItem{
+	public static function GOLDEN_SPEAR() : Spear{
 		if(!isset(self::$_mGOLDEN_SPEAR)){ self::init(); }
 		return clone self::$_mGOLDEN_SPEAR;
 	}
@@ -2744,7 +2744,7 @@ final class VanillaItems{
 		return clone self::$_mIRON_SHOVEL;
 	}
 
-	public static function IRON_SPEAR() : LimitedStackItem{
+	public static function IRON_SPEAR() : Spear{
 		if(!isset(self::$_mIRON_SPEAR)){ self::init(); }
 		return clone self::$_mIRON_SPEAR;
 	}
@@ -2759,7 +2759,7 @@ final class VanillaItems{
 		return clone self::$_mJUNGLE_BOAT;
 	}
 
-	public static function JUNGLE_CHEST_BOAT() : LimitedStackItem{
+	public static function JUNGLE_CHEST_BOAT() : UnplaceableBoat{
 		if(!isset(self::$_mJUNGLE_CHEST_BOAT)){ self::init(); }
 		return clone self::$_mJUNGLE_CHEST_BOAT;
 	}
@@ -2879,7 +2879,7 @@ final class VanillaItems{
 		return clone self::$_mLODESTONE_COMPASS;
 	}
 
-	public static function MACE() : LimitedStackItem{
+	public static function MACE() : Mace{
 		if(!isset(self::$_mMACE)){ self::init(); }
 		return clone self::$_mMACE;
 	}
@@ -2914,7 +2914,7 @@ final class VanillaItems{
 		return clone self::$_mMANGROVE_BOAT;
 	}
 
-	public static function MANGROVE_CHEST_BOAT() : LimitedStackItem{
+	public static function MANGROVE_CHEST_BOAT() : UnplaceableBoat{
 		if(!isset(self::$_mMANGROVE_CHEST_BOAT)){ self::init(); }
 		return clone self::$_mMANGROVE_CHEST_BOAT;
 	}
@@ -3074,7 +3074,7 @@ final class VanillaItems{
 		return clone self::$_mNETHERITE_SHOVEL;
 	}
 
-	public static function NETHERITE_SPEAR() : LimitedStackItem{
+	public static function NETHERITE_SPEAR() : Spear{
 		if(!isset(self::$_mNETHERITE_SPEAR)){ self::init(); }
 		return clone self::$_mNETHERITE_SPEAR;
 	}
@@ -3114,7 +3114,7 @@ final class VanillaItems{
 		return clone self::$_mOAK_BOAT;
 	}
 
-	public static function OAK_CHEST_BOAT() : LimitedStackItem{
+	public static function OAK_CHEST_BOAT() : UnplaceableBoat{
 		if(!isset(self::$_mOAK_CHEST_BOAT)){ self::init(); }
 		return clone self::$_mOAK_CHEST_BOAT;
 	}
@@ -3169,12 +3169,12 @@ final class VanillaItems{
 		return clone self::$_mPAINTING;
 	}
 
-	public static function PALE_OAK_BOAT() : LimitedStackItem{
+	public static function PALE_OAK_BOAT() : UnplaceableBoat{
 		if(!isset(self::$_mPALE_OAK_BOAT)){ self::init(); }
 		return clone self::$_mPALE_OAK_BOAT;
 	}
 
-	public static function PALE_OAK_CHEST_BOAT() : LimitedStackItem{
+	public static function PALE_OAK_CHEST_BOAT() : UnplaceableBoat{
 		if(!isset(self::$_mPALE_OAK_CHEST_BOAT)){ self::init(); }
 		return clone self::$_mPALE_OAK_CHEST_BOAT;
 	}
@@ -3284,12 +3284,12 @@ final class VanillaItems{
 		return clone self::$_mPOLAR_BEAR_SPAWN_EGG;
 	}
 
-	public static function POPLAR_BOAT() : LimitedStackItem{
+	public static function POPLAR_BOAT() : UnplaceableBoat{
 		if(!isset(self::$_mPOPLAR_BOAT)){ self::init(); }
 		return clone self::$_mPOPLAR_BOAT;
 	}
 
-	public static function POPLAR_CHEST_BOAT() : LimitedStackItem{
+	public static function POPLAR_CHEST_BOAT() : UnplaceableBoat{
 		if(!isset(self::$_mPOPLAR_CHEST_BOAT)){ self::init(); }
 		return clone self::$_mPOPLAR_CHEST_BOAT;
 	}
@@ -3664,7 +3664,7 @@ final class VanillaItems{
 		return clone self::$_mSHELTER_POTTERY_SHERD;
 	}
 
-	public static function SHIELD() : LimitedStackItem{
+	public static function SHIELD() : SimpleDurableItem{
 		if(!isset(self::$_mSHIELD)){ self::init(); }
 		return clone self::$_mSHIELD;
 	}
@@ -3774,7 +3774,7 @@ final class VanillaItems{
 		return clone self::$_mSPRUCE_BOAT;
 	}
 
-	public static function SPRUCE_CHEST_BOAT() : LimitedStackItem{
+	public static function SPRUCE_CHEST_BOAT() : UnplaceableBoat{
 		if(!isset(self::$_mSPRUCE_CHEST_BOAT)){ self::init(); }
 		return clone self::$_mSPRUCE_CHEST_BOAT;
 	}
@@ -3829,7 +3829,7 @@ final class VanillaItems{
 		return clone self::$_mSTONE_SHOVEL;
 	}
 
-	public static function STONE_SPEAR() : LimitedStackItem{
+	public static function STONE_SPEAR() : Spear{
 		if(!isset(self::$_mSTONE_SPEAR)){ self::init(); }
 		return clone self::$_mSTONE_SPEAR;
 	}
@@ -3979,7 +3979,7 @@ final class VanillaItems{
 		return clone self::$_mWARD_ARMOR_TRIM_SMITHING_TEMPLATE;
 	}
 
-	public static function WARPED_FUNGUS_ON_A_STICK() : LimitedStackItem{
+	public static function WARPED_FUNGUS_ON_A_STICK() : SimpleDurableItem{
 		if(!isset(self::$_mWARPED_FUNGUS_ON_A_STICK)){ self::init(); }
 		return clone self::$_mWARPED_FUNGUS_ON_A_STICK;
 	}
@@ -4084,7 +4084,7 @@ final class VanillaItems{
 		return clone self::$_mWOODEN_SHOVEL;
 	}
 
-	public static function WOODEN_SPEAR() : LimitedStackItem{
+	public static function WOODEN_SPEAR() : Spear{
 		if(!isset(self::$_mWOODEN_SPEAR)){ self::init(); }
 		return clone self::$_mWOODEN_SPEAR;
 	}

@@ -90,4 +90,13 @@ class Beehive extends Opaque implements HorizontalFacing{
 		$world->setBlock($this->position, $this->setHoneyLevel(0));
 		return true;
 	}
+
+	public function getDropsForCompatibleTool(Item $item) : array{
+		//bee nests are only obtainable with silk touch, crafted beehives always drop
+		return $this->getTypeId() === BlockTypeIds::BEE_NEST ? [] : parent::getDropsForCompatibleTool($item);
+	}
+
+	public function isAffectedBySilkTouch() : bool{
+		return true;
+	}
 }

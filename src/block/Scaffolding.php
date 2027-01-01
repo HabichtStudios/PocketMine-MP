@@ -140,6 +140,18 @@ class Scaffolding extends Transparent implements Fallable{
 	}
 
 	public function place(BlockTransaction $tx, Item $item, Block $blockReplace, Block $blockClicked, int $face, Vector3 $clickVector, ?Player $player = null) : bool{
+		if($blockClicked instanceof Scaffolding && $face !== Facing::DOWN){
+			$world = $blockClicked->position->getWorld();
+			$top = $blockClicked->position->asVector3();
+			while($world->isInWorld($top->getFloorX(), $top->getFloorY() + 1, $top->getFloorZ()) && $world->getBlock($top->up()) instanceof Scaffolding){
+				$top = $top->up();
+			}
+			$target = $world->getBlock($top->up());
+			if(!$world->isInWorld($target->position->getFloorX(), $target->position->getFloorY(), $target->position->getFloorZ()) || !$target->canBeReplaced()){
+				return false;
+			}
+			$blockReplace = $target;
+		}
 		$this->position = $blockReplace->position;
 		$this->updateStability();
 		return parent::place($tx, $item, $blockReplace, $blockClicked, $face, $clickVector, $player);
@@ -152,5 +164,9 @@ class Scaffolding extends Transparent implements Fallable{
 		}elseif($changed){
 			$this->position->getWorld()->setBlock($this->position, $this);
 		}
+	}
+
+	public function getFuelTime() : int{
+		return 50;
 	}
 }

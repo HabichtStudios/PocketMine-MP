@@ -23,6 +23,10 @@ declare(strict_types=1);
 
 namespace pocketmine\block;
 
+use pocketmine\event\entity\EntityDamageEvent;
+use pocketmine\event\entity\EntityDamageByBlockEvent;
+use pocketmine\entity\Living;
+use pocketmine\entity\Entity;
 use pocketmine\math\Facing;
 use pocketmine\math\AxisAlignedBB;
 use pocketmine\entity\object\FallingBlock;
@@ -140,5 +144,15 @@ class PointedDripstone extends Transparent implements Fallable{
 
 	public function getSupportType(int $facing) : SupportType{
 		return SupportType::NONE;
+	}
+
+	public function onEntityLand(Entity $entity) : ?float{
+		if($entity instanceof Living && !$this->hanging && $this->thickness === DripstoneThickness::TIP){
+			$damage = $entity->getFallDistance() * 2 - 2;
+			if($damage > 0){
+				$entity->attack(new EntityDamageByBlockEvent($this, $entity, EntityDamageEvent::CAUSE_FALL, $damage));
+			}
+		}
+		return null;
 	}
 }

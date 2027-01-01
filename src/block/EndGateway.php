@@ -24,4 +24,8 @@ declare(strict_types=1);
 namespace pocketmine\block;
 
 class EndGateway extends Transparent{
+
+	public function getLightLevel() : int{
+		return 15;
+	}
 }

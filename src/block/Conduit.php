@@ -23,5 +23,19 @@ declare(strict_types=1);
 
 namespace pocketmine\block;
 
+use pocketmine\math\AxisAlignedBB;
+use pocketmine\block\utils\SupportType;
 class Conduit extends Transparent{
+
+	public function getLightLevel() : int{
+		return 15;
+	}
+
+	protected function recalculateCollisionBoxes() : array{
+		return [AxisAlignedBB::one()->contract(5 / 16, 5 / 16, 5 / 16)];
+	}
+
+	public function getSupportType(int $facing) : SupportType{
+		return SupportType::NONE;
+	}
 }

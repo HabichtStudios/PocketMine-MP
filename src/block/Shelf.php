@@ -73,10 +73,19 @@ class Shelf extends Transparent implements HorizontalFacing{
 	}
 
 	public function getFlameEncouragement() : int{
-		return 30;
+		return $this->isNetherWood() ? 0 : 30;
 	}
 
 	public function getFlammability() : int{
-		return 20;
+		return $this->isNetherWood() ? 0 : 20;
+	}
+
+	private function isNetherWood() : bool{
+		$typeId = $this->getTypeId();
+		return $typeId === BlockTypeIds::CRIMSON_SHELF || $typeId === BlockTypeIds::WARPED_SHELF;
+	}
+
+	public function getFuelTime() : int{
+		return $this->isNetherWood() ? 0 : 300;
 	}
 }

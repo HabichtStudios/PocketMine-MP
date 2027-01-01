@@ -46,4 +46,18 @@ class HoneyBlock extends Transparent{
 		}
 		return null;
 	}
+
+	public function getFrictionFactor() : float{
+		return 0.8;
+	}
+
+	public function hasEntityCollision() : bool{
+		return true;
+	}
+
+	public function onEntityInside(Entity $entity) : bool{
+		//sliding down the side of a honey block doesn't cause fall damage
+		$entity->resetFallDistance();
+		return true;
+	}
 }

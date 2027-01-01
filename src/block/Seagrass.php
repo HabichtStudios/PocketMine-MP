@@ -23,6 +23,7 @@ declare(strict_types=1);
 
 namespace pocketmine\block;
 
+use pocketmine\item\Item;
 use pocketmine\block\utils\SeagrassType;
 use pocketmine\data\runtime\RuntimeDataDescriber;
 
@@ -39,5 +40,9 @@ class Seagrass extends Flowable{
 	public function setSeaGrassType(SeagrassType $seaGrassType) : self{
 		$this->seaGrassType = $seaGrassType;
 		return $this;
+	}
+
+	public function getDrops(Item $item) : array{
+		return ($item->getBlockToolType() & BlockToolType::SHEARS) !== 0 ? $this->getDropsForCompatibleTool($item) : [];
 	}
 }

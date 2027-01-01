@@ -23,6 +23,8 @@ declare(strict_types=1);
 
 namespace pocketmine\block;
 
+use pocketmine\math\AxisAlignedBB;
+use pocketmine\block\utils\SupportType;
 use pocketmine\block\utils\EggCrackState;
 use pocketmine\data\runtime\RuntimeDataDescriber;
 
@@ -39,5 +41,13 @@ class SnifferEgg extends Transparent{
 	public function setCrackedState(EggCrackState $crackedState) : self{
 		$this->crackedState = $crackedState;
 		return $this;
+	}
+
+	protected function recalculateCollisionBoxes() : array{
+		return [AxisAlignedBB::one()->contract(1 / 16, 0, 2 / 16)];
+	}
+
+	public function getSupportType(int $facing) : SupportType{
+		return SupportType::NONE;
 	}
 }

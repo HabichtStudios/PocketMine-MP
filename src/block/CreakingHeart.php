@@ -23,6 +23,8 @@ declare(strict_types=1);
 
 namespace pocketmine\block;
 
+use function mt_rand;
+use pocketmine\item\Item;
 use pocketmine\block\utils\CreakingHeartState;
 use pocketmine\block\utils\PillarRotation;
 use pocketmine\block\utils\PillarRotationTrait;
@@ -56,5 +58,17 @@ class CreakingHeart extends Opaque implements PillarRotation{
 	public function setNatural(bool $natural) : self{
 		$this->natural = $natural;
 		return $this;
+	}
+
+	public function getDropsForCompatibleTool(Item $item) : array{
+		return [VanillaBlocks::RESIN_CLUMP()->asItem()->setCount(mt_rand(1, 3))];
+	}
+
+	public function isAffectedBySilkTouch() : bool{
+		return true;
+	}
+
+	protected function getXpDropAmount() : int{
+		return $this->natural ? mt_rand(20, 24) : 0;
 	}
 }

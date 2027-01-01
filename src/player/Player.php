@@ -102,6 +102,7 @@ use pocketmine\item\Durable;
 use pocketmine\item\enchantment\EnchantmentInstance;
 use pocketmine\item\enchantment\MeleeWeaponEnchantment;
 use pocketmine\item\Item;
+use pocketmine\item\Mace;
 use pocketmine\item\ItemUseResult;
 use pocketmine\item\Releasable;
 use pocketmine\lang\KnownTranslationFactory;
@@ -1995,7 +1996,14 @@ class Player extends Human implements CommandSender, ChunkListener, IPlayer, Nev
 		$heldItem = $this->inventory->getItemInHand();
 		$oldItem = clone $heldItem;
 
-		$ev = new EntityDamageByEntityEvent($this, $entity, EntityDamageEvent::CAUSE_ENTITY_ATTACK, $heldItem->getAttackPoints());
+		$baseDamage = $heldItem->getAttackPoints();
+		$smashing = false;
+		if($heldItem instanceof Mace && !$this->isFlying()){
+			$smashBonus = $heldItem->getSmashBonus($this->getFallDistance());
+			$smashing = $smashBonus > 0;
+			$baseDamage += $smashBonus;
+		}
+		$ev = new EntityDamageByEntityEvent($this, $entity, EntityDamageEvent::CAUSE_ENTITY_ATTACK, $baseDamage);
 		if(!$this->canInteract($entity->getLocation(), self::MAX_REACH_DISTANCE_ENTITY_INTERACTION)){
 			$this->logger->debug("Cancelled attack of entity " . $entity->getId() . " due to not currently being interactable");
 			$ev->cancel();
@@ -2028,6 +2036,10 @@ class Player extends Human implements CommandSender, ChunkListener, IPlayer, Nev
 			return false;
 		}
 		$this->getWorld()->addSound($soundPos, new EntityAttackSound());
+		if($smashing){
+			//a smash attack cancels the fall damage of the attacker
+			$this->resetFallDistance();
+		}
 
 		if($ev->getModifier(EntityDamageEvent::MODIFIER_CRITICAL) > 0 && $entity instanceof Living){
 			$entity->broadcastAnimation(new CriticalHitAnimation($entity));

@@ -69,4 +69,12 @@ class Vault extends Transparent implements HorizontalFacing{
 		}
 		return parent::place($tx, $item, $blockReplace, $blockClicked, $face, $clickVector, $player);
 	}
+
+	public function getLightLevel() : int{
+		return $this->vaultState === VaultState::INACTIVE ? 6 : 12;
+	}
+
+	public function getDropsForCompatibleTool(Item $item) : array{
+		return [];
+	}
 }

@@ -23,6 +23,7 @@ declare(strict_types=1);
 
 namespace pocketmine\block;
 
+use pocketmine\item\Item;
 use pocketmine\data\runtime\RuntimeDataDescriber;
 
 class BrittleIce extends Transparent{
@@ -41,5 +42,13 @@ class BrittleIce extends Transparent{
 		}
 		$this->age = $age;
 		return $this;
+	}
+
+	public function getFrictionFactor() : float{
+		return 0.98;
+	}
+
+	public function getDropsForCompatibleTool(Item $item) : array{
+		return [];
 	}
 }

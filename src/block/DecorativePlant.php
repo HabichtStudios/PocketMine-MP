@@ -23,6 +23,11 @@ declare(strict_types=1);
 
 namespace pocketmine\block;
 
+use pocketmine\block\utils\BlockEventHelper;
+use pocketmine\item\Fertilizer;
+use pocketmine\player\Player;
+use pocketmine\math\Vector3;
+use pocketmine\item\Item;
 use pocketmine\block\utils\StaticSupportTrait;
 use pocketmine\math\Facing;
 
@@ -49,5 +54,29 @@ class DecorativePlant extends Flowable{
 				$below->getTypeId() === BlockTypeIds::STAINED_CLAY,
 			default => $onSoil
 		};
+	}
+
+	public function getLightLevel() : int{
+		return $this->getTypeId() === BlockTypeIds::FIREFLY_BUSH ? 2 : 0;
+	}
+
+	public function getDrops(Item $item) : array{
+		if(($item->getBlockToolType() & BlockToolType::SHEARS) !== 0){
+			return $this->getDropsForCompatibleTool($item);
+		}
+		return match($this->getTypeId()){
+			BlockTypeIds::SHORT_DRY_GRASS, BlockTypeIds::TALL_DRY_GRASS, BlockTypeIds::BUSH => [],
+			default => parent::getDrops($item)
+		};
+	}
+
+	public function onInteract(Item $item, int $face, Vector3 $clickVector, ?Player $player = null, array &$returnedItems = []) : bool{
+		if(!$item instanceof Fertilizer || $this->getTypeId() !== BlockTypeIds::SHORT_DRY_GRASS){
+			return false;
+		}
+		if(BlockEventHelper::grow($this, VanillaBlocks::TALL_DRY_GRASS(), $player)){
+			$item->pop();
+		}
+		return true;
 	}
 }

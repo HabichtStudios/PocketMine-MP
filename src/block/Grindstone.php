@@ -54,8 +54,14 @@ class Grindstone extends Transparent implements HorizontalFacing{
 	}
 
 	public function place(BlockTransaction $tx, Item $item, Block $blockReplace, Block $blockClicked, int $face, Vector3 $clickVector, ?Player $player = null) : bool{
-		if($player !== null){
-			$this->facing = Facing::opposite($player->getHorizontalFacing());
+		if($face === Facing::UP || $face === Facing::DOWN){
+			$this->attachment = $face === Facing::UP ? GrindstoneAttachment::STANDING : GrindstoneAttachment::HANGING;
+			if($player !== null){
+				$this->facing = Facing::opposite($player->getHorizontalFacing());
+			}
+		}else{
+			$this->attachment = GrindstoneAttachment::SIDE;
+			$this->facing = $face;
 		}
 		return parent::place($tx, $item, $blockReplace, $blockClicked, $face, $clickVector, $player);
 	}

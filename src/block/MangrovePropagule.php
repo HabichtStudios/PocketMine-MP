@@ -23,6 +23,11 @@ declare(strict_types=1);
 
 namespace pocketmine\block;
 
+use pocketmine\block\utils\BlockEventHelper;
+use pocketmine\item\Fertilizer;
+use pocketmine\player\Player;
+use pocketmine\math\Vector3;
+use pocketmine\item\Item;
 use pocketmine\block\utils\StaticSupportTrait;
 use pocketmine\math\Facing;
 use pocketmine\data\runtime\RuntimeDataDescriber;
@@ -63,5 +68,15 @@ class MangrovePropagule extends Flowable{
 		}
 		$below = $block->getSide(Facing::DOWN);
 		return $below->hasTypeTag(BlockTypeTags::DIRT) || $below->hasTypeTag(BlockTypeTags::MUD) || $below->getTypeId() === BlockTypeIds::CLAY;
+	}
+
+	public function onInteract(Item $item, int $face, Vector3 $clickVector, ?Player $player = null, array &$returnedItems = []) : bool{
+		if(!$item instanceof Fertilizer || !$this->hanging || $this->stage >= 4){
+			return false;
+		}
+		if(BlockEventHelper::grow($this, (clone $this)->setStage($this->stage + 1), $player)){
+			$item->pop();
+		}
+		return true;
 	}
 }

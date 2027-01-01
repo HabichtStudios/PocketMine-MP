@@ -1056,6 +1056,7 @@
         "POPLAR_WALL_SIGN": "pocketmine\\block\\tile\\Sign",
         "POTENT_SULFUR": "pocketmine\\block\\tile\\PotentSulfur",
         "POTION_CAULDRON": "pocketmine\\block\\tile\\Cauldron",
+        "POWDER_SNOW_CAULDRON": "pocketmine\\block\\tile\\Cauldron",
         "REDSTONE_COMPARATOR": "pocketmine\\block\\tile\\Comparator",
         "SHULKER_BOX": "pocketmine\\block\\tile\\ShulkerBox",
         "SMOKER": "pocketmine\\block\\tile\\Smoker",
