@@ -907,7 +907,35 @@ final class BlockTypeIds{
 	public const RED_POPLAR_LEAVES = 10875;
 	public const YELLOW_POPLAR_LEAVES = 10876;
 
-	public const FIRST_UNUSED_BLOCK_ID = 10877;
+	public const CALCITE_SLAB = 10877;
+	public const CALCITE_STAIRS = 10878;
+	public const CALCITE_WALL = 10879;
+	public const POLISHED_CALCITE = 10880;
+	public const POLISHED_CALCITE_SLAB = 10881;
+	public const POLISHED_CALCITE_STAIRS = 10882;
+	public const POLISHED_CALCITE_WALL = 10883;
+	public const POLISHED_CALCITE_BRICKS = 10884;
+	public const POLISHED_CALCITE_BRICK_SLAB = 10885;
+	public const POLISHED_CALCITE_BRICK_STAIRS = 10886;
+	public const POLISHED_CALCITE_BRICK_WALL = 10887;
+	public const CALCITE_PILLAR = 10888;
+	public const SNOW_BRICKS = 10889;
+	public const SNOW_BRICK_SLAB = 10890;
+	public const SNOW_BRICK_STAIRS = 10891;
+	public const SNOW_BRICK_WALL = 10892;
+	public const PACKED_ICE_BRICKS = 10893;
+	public const PACKED_ICE_BRICK_SLAB = 10894;
+	public const PACKED_ICE_BRICK_STAIRS = 10895;
+	public const PACKED_ICE_BRICK_WALL = 10896;
+	public const CHISELED_PACKED_ICE = 10897;
+	public const DRIPSTONE_BLOCK = 10898;
+	public const MOSS_BLOCK = 10899;
+	public const CONCRETE_SLAB = 10900;
+	public const CONCRETE_STAIRS = 10901;
+	public const WOOL_SLAB = 10902;
+	public const WOOL_STAIRS = 10903;
+
+	public const FIRST_UNUSED_BLOCK_ID = 10904;
 
 	private static int $nextDynamicId = self::FIRST_UNUSED_BLOCK_ID;
 

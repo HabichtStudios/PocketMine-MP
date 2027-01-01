@@ -451,6 +451,13 @@ final class VanillaBlockMappings{
 		$reg->mapSimple(Blocks::TORCHFLOWER(), Ids::TORCHFLOWER);
 		$reg->mapSimple(Blocks::TUFF(), Ids::TUFF);
 		$reg->mapSimple(Blocks::TUFF_BRICKS(), Ids::TUFF_BRICKS);
+		$reg->mapSimple(Blocks::POLISHED_CALCITE(), Ids::POLISHED_CALCITE);
+		$reg->mapSimple(Blocks::POLISHED_CALCITE_BRICKS(), Ids::POLISHED_CALCITE_BRICKS);
+		$reg->mapSimple(Blocks::SNOW_BRICKS(), Ids::SNOW_BRICKS);
+		$reg->mapSimple(Blocks::PACKED_ICE_BRICKS(), Ids::PACKED_ICE_BRICKS);
+		$reg->mapSimple(Blocks::CHISELED_PACKED_ICE(), Ids::CHISELED_PACKED_ICE);
+		$reg->mapSimple(Blocks::DRIPSTONE_BLOCK(), Ids::DRIPSTONE_BLOCK);
+		$reg->mapSimple(Blocks::MOSS_BLOCK(), Ids::MOSS_BLOCK);
 		$reg->mapSimple(Blocks::WARPED_WART_BLOCK(), Ids::WARPED_WART_BLOCK);
 		$reg->mapSimple(Blocks::WARPED_ROOTS(), Ids::WARPED_ROOTS);
 		$reg->mapSimple(Blocks::WITHER_ROSE(), Ids::WITHER_ROSE);
@@ -485,6 +492,8 @@ final class VanillaBlockMappings{
 	}
 
 	private static function registerColoredMappings(BlockSerializerDeserializerRegistrar $reg, CommonProperties $commonProperties) : void{
+		$reg->mapModel(Model::create(Blocks::CALCITE_PILLAR(), Ids::CALCITE_PILLAR)->properties([$commonProperties->pillarAxis]));
+
 		$reg->mapColored(Blocks::STAINED_HARDENED_GLASS(), "minecraft:hard_", "_stained_glass");
 		$reg->mapColoredHorizontalConnections(Blocks::STAINED_HARDENED_GLASS_PANE(), "minecraft:hard_", "_stained_glass_pane");
 
@@ -496,6 +505,24 @@ final class VanillaBlockMappings{
 		$reg->mapColored(Blocks::STAINED_GLASS(), "minecraft:", "_stained_glass");
 		$reg->mapColoredHorizontalConnections(Blocks::STAINED_GLASS_PANE(), "minecraft:", "_stained_glass_pane");
 		$reg->mapColored(Blocks::WOOL(), "minecraft:", "_wool");
+
+		$reg->mapFlattenedId(FlattenedIdModel::create(Blocks::CONCRETE_SLAB())
+			->idComponents(["minecraft:", $commonProperties->dyeColorIdInfix, "_concrete_", $commonProperties->slabIdInfix, "slab"])
+			->properties([$commonProperties->slabPositionProperty])
+		);
+		$reg->mapFlattenedId(FlattenedIdModel::create(Blocks::CONCRETE_STAIRS())
+			->idComponents(["minecraft:", $commonProperties->dyeColorIdInfix, "_concrete_stairs"])
+			->properties($commonProperties->stairProperties)
+		);
+
+		$reg->mapFlattenedId(FlattenedIdModel::create(Blocks::WOOL_SLAB())
+			->idComponents(["minecraft:", $commonProperties->dyeColorIdInfix, "_wool_", $commonProperties->slabIdInfix, "slab"])
+			->properties([$commonProperties->slabPositionProperty])
+		);
+		$reg->mapFlattenedId(FlattenedIdModel::create(Blocks::WOOL_STAIRS())
+			->idComponents(["minecraft:", $commonProperties->dyeColorIdInfix, "_wool_stairs"])
+			->properties($commonProperties->stairProperties)
+		);
 
 		$reg->mapFlattenedId(FlattenedIdModel::create(Blocks::GLAZED_TERRACOTTA())
 			->idComponents([
@@ -939,6 +966,11 @@ final class VanillaBlockMappings{
 		$reg->mapSlab(Blocks::SULFUR_SLAB(), "sulfur");
 		$reg->mapSlab(Blocks::TUFF_BRICK_SLAB(), "tuff_brick");
 		$reg->mapSlab(Blocks::TUFF_SLAB(), "tuff");
+		$reg->mapSlab(Blocks::CALCITE_SLAB(), "calcite");
+		$reg->mapSlab(Blocks::POLISHED_CALCITE_SLAB(), "polished_calcite");
+		$reg->mapSlab(Blocks::POLISHED_CALCITE_BRICK_SLAB(), "polished_calcite_brick");
+		$reg->mapSlab(Blocks::SNOW_BRICK_SLAB(), "snow_brick");
+		$reg->mapSlab(Blocks::PACKED_ICE_BRICK_SLAB(), "packed_ice_brick");
 	}
 
 	private static function registerStoneLikeStairMappings(BlockSerializerDeserializerRegistrar $reg) : void{
@@ -985,6 +1017,11 @@ final class VanillaBlockMappings{
 		$reg->mapStairs(Blocks::SULFUR_STAIRS(), Ids::SULFUR_STAIRS);
 		$reg->mapStairs(Blocks::TUFF_BRICK_STAIRS(), Ids::TUFF_BRICK_STAIRS);
 		$reg->mapStairs(Blocks::TUFF_STAIRS(), Ids::TUFF_STAIRS);
+		$reg->mapStairs(Blocks::CALCITE_STAIRS(), Ids::CALCITE_STAIRS);
+		$reg->mapStairs(Blocks::POLISHED_CALCITE_STAIRS(), Ids::POLISHED_CALCITE_STAIRS);
+		$reg->mapStairs(Blocks::POLISHED_CALCITE_BRICK_STAIRS(), Ids::POLISHED_CALCITE_BRICK_STAIRS);
+		$reg->mapStairs(Blocks::SNOW_BRICK_STAIRS(), Ids::SNOW_BRICK_STAIRS);
+		$reg->mapStairs(Blocks::PACKED_ICE_BRICK_STAIRS(), Ids::PACKED_ICE_BRICK_STAIRS);
 	}
 
 	private static function registerStoneLikeWallMappings(BlockSerializerDeserializerRegistrar $reg, CommonProperties $commonProperties) : void{
@@ -1020,7 +1057,12 @@ final class VanillaBlockMappings{
 			Ids::SULFUR_BRICK_WALL => Blocks::SULFUR_BRICK_WALL(),
 			Ids::SULFUR_WALL => Blocks::SULFUR_WALL(),
 			Ids::TUFF_BRICK_WALL => Blocks::TUFF_BRICK_WALL(),
-			Ids::TUFF_WALL => Blocks::TUFF_WALL()
+			Ids::TUFF_WALL => Blocks::TUFF_WALL(),
+			Ids::CALCITE_WALL => Blocks::CALCITE_WALL(),
+			Ids::POLISHED_CALCITE_WALL => Blocks::POLISHED_CALCITE_WALL(),
+			Ids::POLISHED_CALCITE_BRICK_WALL => Blocks::POLISHED_CALCITE_BRICK_WALL(),
+			Ids::SNOW_BRICK_WALL => Blocks::SNOW_BRICK_WALL(),
+			Ids::PACKED_ICE_BRICK_WALL => Blocks::PACKED_ICE_BRICK_WALL()
 		] as $id => $block){
 			$reg->mapModel(Model::create($block, $id)->properties($commonProperties->wallProperties));
 		}

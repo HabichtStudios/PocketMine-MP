@@ -667,6 +667,7 @@ final class VanillaBlocksInputs extends RegistrySource{
 		self::registerMudBlocks();
 		self::registerResinBlocks();
 		self::registerTuffBlocks();
+		self::registerBuildingBlockFamilies();
 
 		self::registerCraftingTables();
 		self::registerChorusBlocks();
@@ -1173,6 +1174,53 @@ final class VanillaBlocksInputs extends RegistrySource{
 		self::register("polished_tuff_slab", fn(BID $id) => new Slab($id, "Polished Tuff", $tuffBreakInfo));
 		self::register("polished_tuff_stairs", fn(BID $id) => new Stair($id, "Polished Tuff Stairs", $tuffBreakInfo));
 		self::register("polished_tuff_wall", fn(BID $id) => new Wall($id, "Polished Tuff Wall", $tuffBreakInfo));
+	}
+
+	private function registerBuildingBlockFamilies() : void{
+		$calciteInfo = new Info(BreakInfo::pickaxe(0.75, ToolTier::WOOD));
+		$snowInfo = new Info(BreakInfo::pickaxe(0.5, ToolTier::WOOD));
+		$iceInfo = new Info(BreakInfo::pickaxe(0.5));
+
+		self::register("calcite_slab", fn(BID $id) => new Slab($id, "Calcite", $calciteInfo));
+		self::register("calcite_stairs", fn(BID $id) => new Stair($id, "Calcite Stairs", $calciteInfo));
+		self::register("calcite_wall", fn(BID $id) => new Wall($id, "Calcite Wall", $calciteInfo));
+		self::register("polished_calcite", fn(BID $id) => new Opaque($id, "Polished Calcite", $calciteInfo));
+		self::register("polished_calcite_slab", fn(BID $id) => new Slab($id, "Polished Calcite", $calciteInfo));
+		self::register("polished_calcite_stairs", fn(BID $id) => new Stair($id, "Polished Calcite Stairs", $calciteInfo));
+		self::register("polished_calcite_wall", fn(BID $id) => new Wall($id, "Polished Calcite Wall", $calciteInfo));
+		self::register("polished_calcite_bricks", fn(BID $id) => new Opaque($id, "Polished Calcite Bricks", $calciteInfo));
+		self::register("polished_calcite_brick_slab", fn(BID $id) => new Slab($id, "Polished Calcite Brick", $calciteInfo));
+		self::register("polished_calcite_brick_stairs", fn(BID $id) => new Stair($id, "Polished Calcite Brick Stairs", $calciteInfo));
+		self::register("polished_calcite_brick_wall", fn(BID $id) => new Wall($id, "Polished Calcite Brick Wall", $calciteInfo));
+		self::register("calcite_pillar", fn(BID $id) => new SimplePillar($id, "Calcite Pillar", $calciteInfo));
+		self::register("snow_bricks", fn(BID $id) => new Opaque($id, "Snow Bricks", $snowInfo));
+		self::register("snow_brick_slab", fn(BID $id) => new Slab($id, "Snow Brick", $snowInfo));
+		self::register("snow_brick_stairs", fn(BID $id) => new Stair($id, "Snow Brick Stairs", $snowInfo));
+		self::register("snow_brick_wall", fn(BID $id) => new Wall($id, "Snow Brick Wall", $snowInfo));
+		self::register("packed_ice_bricks", fn(BID $id) => new Opaque($id, "Packed Ice Bricks", $iceInfo));
+		self::register("packed_ice_brick_slab", fn(BID $id) => new Slab($id, "Packed Ice Brick", $iceInfo));
+		self::register("packed_ice_brick_stairs", fn(BID $id) => new Stair($id, "Packed Ice Brick Stairs", $iceInfo));
+		self::register("packed_ice_brick_wall", fn(BID $id) => new Wall($id, "Packed Ice Brick Wall", $iceInfo));
+		self::register("chiseled_packed_ice", fn(BID $id) => new Opaque($id, "Chiseled Packed Ice", $iceInfo));
+		self::register("dripstone_block", fn(BID $id) => new Opaque($id, "Dripstone Block", new Info(BreakInfo::pickaxe(1.5, ToolTier::WOOD, 5.0))));
+		self::register("moss_block", fn(BID $id) => new Opaque($id, "Moss Block", new Info(new BreakInfo(0.1, ToolType::HOE))));
+
+		$concreteInfo = new Info(BreakInfo::pickaxe(1.8, ToolTier::WOOD, 0.36 * 5));
+		self::register("concrete_slab", fn(BID $id) => new ConcreteSlab($id, "Concrete", $concreteInfo));
+		self::register("concrete_stairs", fn(BID $id) => new ConcreteStairs($id, "Concrete Stairs", $concreteInfo));
+
+		$woolInfo = new Info(new class(0.8, ToolType::SHEARS, 0, 0.8) extends BreakInfo{
+			public function getBreakTime(Item $item) : float{
+				$time = parent::getBreakTime($item);
+				if($item->getBlockToolType() === ToolType::SHEARS){
+					$time *= 3; //shears break compatible blocks 15x faster, but wool 5x
+				}
+
+				return $time;
+			}
+		});
+		self::register("wool_slab", fn(BID $id) => new WoolSlab($id, "Wool", $woolInfo));
+		self::register("wool_stairs", fn(BID $id) => new WoolStairs($id, "Wool Stairs", $woolInfo));
 	}
 
 	private function registerCauldronBlocks() : void{

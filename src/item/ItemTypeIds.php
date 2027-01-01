@@ -365,7 +365,37 @@ final class ItemTypeIds{
 	public const POPLAR_HANGING_SIGN = 20326;
 	public const POPLAR_SIGN = 20327;
 
-	public const FIRST_UNUSED_ITEM_ID = 20328;
+	public const ANGLER_POTTERY_SHERD = 20328;
+	public const ARCHER_POTTERY_SHERD = 20329;
+	public const ARMS_UP_POTTERY_SHERD = 20330;
+	public const BLADE_POTTERY_SHERD = 20331;
+	public const BREWER_POTTERY_SHERD = 20332;
+	public const BURN_POTTERY_SHERD = 20333;
+	public const DANGER_POTTERY_SHERD = 20334;
+	public const EXPLORER_POTTERY_SHERD = 20335;
+	public const FLOW_POTTERY_SHERD = 20336;
+	public const FRIEND_POTTERY_SHERD = 20337;
+	public const GUSTER_POTTERY_SHERD = 20338;
+	public const HEART_POTTERY_SHERD = 20339;
+	public const HEARTBREAK_POTTERY_SHERD = 20340;
+	public const HOWL_POTTERY_SHERD = 20341;
+	public const MINER_POTTERY_SHERD = 20342;
+	public const MOURNER_POTTERY_SHERD = 20343;
+	public const PLENTY_POTTERY_SHERD = 20344;
+	public const PRIZE_POTTERY_SHERD = 20345;
+	public const SCRAPE_POTTERY_SHERD = 20346;
+	public const SHEAF_POTTERY_SHERD = 20347;
+	public const SHELTER_POTTERY_SHERD = 20348;
+	public const SKULL_POTTERY_SHERD = 20349;
+	public const SNORT_POTTERY_SHERD = 20350;
+	public const ARMADILLO_SCUTE = 20351;
+	public const BREEZE_ROD = 20352;
+	public const TRIAL_KEY = 20353;
+	public const OMINOUS_TRIAL_KEY = 20354;
+	public const BOLT_ARMOR_TRIM_SMITHING_TEMPLATE = 20355;
+	public const FLOW_ARMOR_TRIM_SMITHING_TEMPLATE = 20356;
+
+	public const FIRST_UNUSED_ITEM_ID = 20357;
 
 	private static int $nextDynamicId = self::FIRST_UNUSED_ITEM_ID;
 
