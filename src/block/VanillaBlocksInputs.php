@@ -33,6 +33,7 @@ use pocketmine\block\tile\Barrel as TileBarrel;
 use pocketmine\block\tile\Beacon as TileBeacon;
 use pocketmine\block\tile\BrushableBlock as TileBrushableBlock;
 use pocketmine\block\tile\Shelf as TileShelf;
+use pocketmine\block\tile\Vault as TileVault;
 use pocketmine\block\tile\Bed as TileBed;
 use pocketmine\block\tile\Bell as TileBell;
 use pocketmine\block\tile\BlastFurnace as TileBlastFurnace;
@@ -1277,7 +1278,7 @@ final class VanillaBlocksInputs extends RegistrySource{
 		self::register("bubble_column", fn(BID $id) => new BubbleColumn($id, "Bubble Column", new Info(new BreakInfo(0.0, ToolType::NONE, 0, 0.0 * 5))));
 		self::register("pale_hanging_moss", fn(BID $id) => new PaleHangingMoss($id, "Pale Hanging Moss", new Info(new BreakInfo(0.0, ToolType::NONE, 0, 0.0 * 5))));
 		self::register("pale_moss_carpet", fn(BID $id) => new PaleMossCarpet($id, "Pale Moss Carpet", new Info(new BreakInfo(0.1, ToolType::HOE, 0, 0.1 * 5))));
-		self::register("vault", fn(BID $id) => new Vault($id, "Vault", new Info(new BreakInfo(50.0, ToolType::PICKAXE, 0, 50.0 * 5))));
+		self::register("vault", fn(BID $id) => new Vault($id, "Vault", new Info(new BreakInfo(50.0, ToolType::PICKAXE, 0, 50.0 * 5))), TileVault::class);
 		self::register("structure_block", fn(BID $id) => new StructureBlock($id, "Structure Block", new Info(BreakInfo::indestructible(3600000.0 * 5))));
 		self::register("chain_command_block", fn(BID $id) => new CommandBlock($id, "Chain Command Block", new Info(BreakInfo::indestructible(3600000.0 * 5))));
 		self::register("repeating_command_block", fn(BID $id) => new CommandBlock($id, "Repeating Command Block", new Info(BreakInfo::indestructible(3600000.0 * 5))));

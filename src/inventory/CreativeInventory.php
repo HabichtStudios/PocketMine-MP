@@ -26,7 +26,9 @@ namespace pocketmine\inventory;
 use pocketmine\crafting\CraftingManagerFromDataHelper;
 use pocketmine\data\bedrock\BedrockDataFiles;
 use pocketmine\inventory\json\CreativeGroupData;
+use pocketmine\item\FireworkRocket;
 use pocketmine\item\Item;
+use function count;
 use pocketmine\lang\Translatable;
 use pocketmine\utils\DestructorCallbackTrait;
 use pocketmine\utils\ObjectSet;
@@ -74,6 +76,11 @@ final class CreativeInventory{
 
 				foreach($items as $item){
 					$this->add($item, $categoryEnum, $group);
+					//the data only contains the plain rocket with flight time 1
+					if($item instanceof FireworkRocket && $item->getFlightTimeMultiplier() === 1 && count($item->getExplosions()) === 0){
+						$this->add((clone $item)->setFlightTimeMultiplier(2), $categoryEnum, $group);
+						$this->add((clone $item)->setFlightTimeMultiplier(3), $categoryEnum, $group);
+					}
 				}
 			}
 		}

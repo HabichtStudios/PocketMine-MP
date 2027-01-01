@@ -480,8 +480,11 @@ class InGamePacketHandler extends PacketHandler{
 
 				$blockPos = $data->getBlockPosition();
 				$vBlockPos = new Vector3($blockPos->getX(), $blockPos->getY(), $blockPos->getZ());
+				$clicked = $this->player->getWorld()->getBlock($vBlockPos);
+				$opensBook = $clicked instanceof Lectern && $clicked->getBook() !== null && !$this->player->isSneaking();
 				$this->player->interactBlock($vBlockPos, $data->getFace(), $clickPos);
-				if($data->getClientInteractPrediction() === PredictedResult::SUCCESS){
+				//resending a lectern right after the click closes the book screen the client just opened
+				if(!$opensBook && $data->getClientInteractPrediction() === PredictedResult::SUCCESS){
 					//If the item has an associated blockstate ID, this means it will only place one block.
 					//We can avoid syncing the adjacent blocks of the place position in this case, since that's only
 					//necessary if there might be multiple blocks around the placement location affected.

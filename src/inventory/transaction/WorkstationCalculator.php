@@ -16,6 +16,7 @@ use pocketmine\block\utils\BannerPatternType;
 use pocketmine\crafting\SmithingRecipeList;
 use pocketmine\data\bedrock\BannerPatternTypeIdMap;
 use pocketmine\item\Armor;
+use pocketmine\item\ArmorTrim;
 use pocketmine\item\Banner;
 use pocketmine\item\Durable;
 use pocketmine\item\Dye;
@@ -306,6 +307,20 @@ final class WorkstationCalculator{
 					(clone $template)->setCount(1)
 				]);
 			}
+		}
+
+		$pattern = ArmorTrim::getPattern($template);
+		$trimMaterial = ArmorTrim::getMaterial($material);
+		if($input instanceof Armor && $pattern !== null && $trimMaterial !== null){
+			$output = ArmorTrim::apply($input, $pattern, $trimMaterial);
+			if($output->equalsExact((clone $input)->setCount(1))){
+				return null; //already has this trim
+			}
+			return new WorkstationResult($output, [
+				(clone $input)->setCount(1),
+				(clone $material)->setCount(1),
+				(clone $template)->setCount(1)
+			]);
 		}
 		return null;
 	}

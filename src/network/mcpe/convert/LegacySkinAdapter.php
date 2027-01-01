@@ -27,6 +27,8 @@ use pocketmine\entity\InvalidSkinException;
 use pocketmine\entity\Skin;
 use pocketmine\network\mcpe\protocol\types\skin\SkinData;
 use pocketmine\network\mcpe\protocol\types\skin\SkinImage;
+use function md5;
+use function strlen;
 use function is_array;
 use function is_string;
 use function json_decode;
@@ -55,16 +57,20 @@ class LegacySkinAdapter implements SkinAdapter{
 			SkinImage::fromLegacy($skin->getSkinData()),
 			[],
 			$capeImage,
-			$geometryData
+			$geometryData,
+			capeId: $capeData === "" ? "" : md5($capeData) //the client ignores capes without an ID
 		);
 	}
 
 	public function fromSkinData(SkinData $data) : Skin{
-		if($data->isPersona()){
-			return new Skin("Standard_Custom", str_repeat(random_bytes(3) . "\xff", 4096));
+		$capeData = $data->getCapeImage()->getData();
+		if(strlen($capeData) !== 8192){
+			$capeData = "";
 		}
 
-		$capeData = $data->isPersonaCapeOnClassic() ? "" : $data->getCapeImage()->getData();
+		if($data->isPersona()){
+			return new Skin("Standard_Custom", str_repeat(random_bytes(3) . "\xff", 4096), $capeData);
+		}
 
 		$resourcePatch = json_decode($data->getResourcePatch(), true);
 		if(is_array($resourcePatch) && isset($resourcePatch["geometry"]["default"]) && is_string($resourcePatch["geometry"]["default"])){

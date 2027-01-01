@@ -42,6 +42,9 @@ use pocketmine\network\mcpe\protocol\types\recipe\ShapedRecipe as ProtocolShaped
 use pocketmine\network\mcpe\protocol\types\recipe\ShapelessRecipe as ProtocolShapelessRecipe;
 use pocketmine\network\mcpe\protocol\types\recipe\StringIdMetaItemDescriptor;
 use pocketmine\network\mcpe\protocol\types\recipe\SmithingTransformRecipe as ProtocolSmithingTransformRecipe;
+use pocketmine\network\mcpe\protocol\types\recipe\RecipeIngredient as ProtocolRecipeIngredient;
+use pocketmine\network\mcpe\protocol\types\recipe\SmithingTrimRecipe as ProtocolSmithingTrimRecipe;
+use pocketmine\network\mcpe\protocol\types\recipe\TagItemDescriptor;
 use pocketmine\timings\Timings;
 use pocketmine\utils\AssumptionFailedError;
 use pocketmine\utils\SingletonTrait;
@@ -209,6 +212,15 @@ final class CraftingDataCache{
 			);
 		}
 
+		$trimRecipes = [new ProtocolSmithingTrimRecipe(
+			"minecraft:smithing_armor_trim",
+			new ProtocolRecipeIngredient(new TagItemDescriptor("minecraft:trim_templates"), 1),
+			new ProtocolRecipeIngredient(new TagItemDescriptor("minecraft:trimmable_armors"), 1),
+			new ProtocolRecipeIngredient(new TagItemDescriptor("minecraft:trim_materials"), 1),
+			CraftingRecipeBlockName::SMITHING_TABLE,
+			self::SMITHING_RECIPE_ID_OFFSET - 1
+		)];
+
 		Timings::$craftingDataCacheRebuild->stopTiming();
 		return CraftingDataPacket::create(
 			$shapedRecipes,
@@ -218,7 +230,7 @@ final class CraftingDataCache{
 			[],
 			[],
 			$smithingRecipes,
-			[],
+			$trimRecipes,
 			$potionTypeRecipes,
 			$potionContainerChangeRecipes,
 			[],

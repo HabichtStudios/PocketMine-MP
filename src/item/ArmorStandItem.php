@@ -15,7 +15,7 @@ use function round;
 
 class ArmorStandItem extends Item{
 
-	public function getMaxStackSize() : int{ return 16; }
+	public function getMaxStackSize() : int{ return 64; }
 
 	public function onInteractBlock(Player $player, Block $blockReplace, Block $blockClicked, int $face, Vector3 $clickVector, array &$returnedItems) : ItemUseResult{
 		if($face !== Facing::UP || $blockReplace->isSolid() || $blockReplace->getSide(Facing::UP)->isSolid()){

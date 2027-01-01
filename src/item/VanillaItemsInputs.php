@@ -399,7 +399,7 @@ final class VanillaItemsInputs extends RegistrySource{
 		self::register("white_bundle", fn(IID $id) => new LimitedStackItem($id, "White Bundle", 1));
 		self::register("white_cushion", fn(IID $id) => new CushionItem($id, "White Cushion", DyeColor::WHITE));
 		self::register("white_harness", fn(IID $id) => new LimitedStackItem($id, "White Harness", 1));
-		self::register("wind_charge", fn(IID $id) => new LimitedStackItem($id, "Wind Charge", 16));
+		self::register("wind_charge", fn(IID $id) => new WindChargeItem($id, "Wind Charge"));
 		self::register("witch_spawn_egg", fn(IID $id) => new Item($id, "Witch Spawn Egg"));
 		self::register("wither_skeleton_spawn_egg", fn(IID $id) => new Item($id, "Wither Skeleton Spawn Egg"));
 		self::register("wither_spawn_egg", fn(IID $id) => new Item($id, "Wither Spawn Egg"));

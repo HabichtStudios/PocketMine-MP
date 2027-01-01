@@ -1081,6 +1081,7 @@
         "SUSPICIOUS_GRAVEL": "pocketmine\\block\\tile\\BrushableBlock",
         "SUSPICIOUS_SAND": "pocketmine\\block\\tile\\BrushableBlock",
         "TRAPPED_CHEST": "pocketmine\\block\\tile\\Chest",
+        "VAULT": "pocketmine\\block\\tile\\Vault",
         "WALL_BANNER": "pocketmine\\block\\tile\\Banner",
         "WARPED_CEILING_CENTER_HANGING_SIGN": "pocketmine\\block\\tile\\HangingSign",
         "WARPED_CEILING_EDGES_HANGING_SIGN": "pocketmine\\block\\tile\\HangingSign",

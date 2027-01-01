@@ -23,6 +23,10 @@ declare(strict_types=1);
 
 namespace pocketmine\network\mcpe\handler;
 
+use pocketmine\item\ArmorTrim;
+use pocketmine\network\mcpe\protocol\TrimDataPacket;
+use pocketmine\network\mcpe\protocol\types\TrimMaterial;
+use pocketmine\network\mcpe\protocol\types\TrimPattern;
 use pocketmine\nbt\tag\CompoundTag;
 use pocketmine\network\mcpe\cache\CraftingDataCache;
 use pocketmine\network\mcpe\cache\StaticPacketCache;
@@ -159,6 +163,16 @@ class PreSpawnPacketHandler extends PacketHandler{
 
 			$this->session->getLogger()->debug("Sending creative inventory data");
 			$this->inventoryManager->syncCreative();
+
+			$trimPatterns = [];
+			foreach(ArmorTrim::PATTERNS as $pattern){
+				$trimPatterns[] = new TrimPattern("minecraft:{$pattern}_armor_trim_smithing_template", $pattern);
+			}
+			$trimMaterials = [];
+			foreach(ArmorTrim::MATERIALS as $material => [$itemName, $color]){
+				$trimMaterials[] = new TrimMaterial($material, $color, "minecraft:$itemName");
+			}
+			$this->session->sendDataPacket(TrimDataPacket::create($trimPatterns, $trimMaterials));
 
 			$this->session->getLogger()->debug("Sending crafting data");
 			$this->session->sendDataPacket(CraftingDataCache::getInstance()->getCache($this->server->getCraftingManager()));

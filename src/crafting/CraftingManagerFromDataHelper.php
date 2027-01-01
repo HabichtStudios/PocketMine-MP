@@ -37,6 +37,7 @@ use pocketmine\data\bedrock\item\SavedItemStackData;
 use pocketmine\data\SavedDataLoadingException;
 use pocketmine\errorhandler\ErrorToExceptionHandler;
 use pocketmine\item\Item;
+use pocketmine\item\VanillaItems;
 use pocketmine\nbt\LittleEndianNbtSerializer;
 use pocketmine\utils\Filesystem;
 use pocketmine\utils\Utils;
@@ -322,6 +323,19 @@ final class CraftingManagerFromDataHelper{
 				$inputId,
 				$ingredient,
 				$outputId
+			));
+		}
+
+		//plain rockets with a longer flight time are missing from the data
+		foreach([2, 3] as $flight){
+			$inputs = [new ExactRecipeIngredient(VanillaItems::PAPER())];
+			for($i = 0; $i < $flight; $i++){
+				$inputs[] = new ExactRecipeIngredient(VanillaItems::GUNPOWDER());
+			}
+			$result->registerShapelessRecipe(new ShapelessRecipe(
+				$inputs,
+				[VanillaItems::FIREWORK_ROCKET()->setFlightTimeMultiplier($flight)->setCount(3)],
+				ShapelessRecipeType::CRAFTING
 			));
 		}
 
