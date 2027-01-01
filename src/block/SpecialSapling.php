@@ -23,6 +23,7 @@ declare(strict_types=1);
 
 namespace pocketmine\block;
 
+use pocketmine\block\utils\SaplingSquareTrait;
 use pocketmine\block\utils\StaticSupportTrait;
 use pocketmine\data\runtime\RuntimeDataDescriber;
 use pocketmine\event\block\StructureGrowEvent;
@@ -41,6 +42,7 @@ use function mt_rand;
  * Saplings which grow trees that aren't part of {@link \pocketmine\world\generator\object\TreeType}.
  */
 class SpecialSapling extends Flowable{
+	use SaplingSquareTrait;
 	use StaticSupportTrait;
 
 	protected bool $ready = false;
@@ -85,25 +87,6 @@ class SpecialSapling extends Flowable{
 				$world->setBlock($this->position, $this);
 			}
 		}
-	}
-
-	/**
-	 * Returns the north-west corner of the 2x2 square of saplings this sapling is part of, or null if there is none.
-	 */
-	private function findSquare() : ?Vector3{
-		$world = $this->position->getWorld();
-		foreach([0, -1] as $dx){
-			foreach([0, -1] as $dz){
-				$corner = $this->position->add($dx, 0, $dz);
-				foreach([[0, 0], [1, 0], [0, 1], [1, 1]] as [$x, $z]){
-					if(!$world->getBlock($corner->add($x, 0, $z))->hasSameTypeId($this)){
-						continue 2;
-					}
-				}
-				return $corner;
-			}
-		}
-		return null;
 	}
 
 	private function grow(?Player $player) : bool{

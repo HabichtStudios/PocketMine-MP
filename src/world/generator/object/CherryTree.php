@@ -24,14 +24,53 @@ declare(strict_types=1);
 namespace pocketmine\world\generator\object;
 
 use pocketmine\block\VanillaBlocks;
+use pocketmine\math\Facing;
+use pocketmine\math\Vector3;
+use pocketmine\utils\Random;
+use pocketmine\world\BlockTransaction;
 
-class CherryTree extends RoundCanopyTree{
+class CherryTree extends ShapedTree{
 
 	public function __construct(){
-		parent::__construct(VanillaBlocks::CHERRY_LOG(), VanillaBlocks::CHERRY_LEAVES(), 6, 2);
+		parent::__construct(VanillaBlocks::CHERRY_LOG(), VanillaBlocks::CHERRY_LEAVES());
 	}
 
-	protected function getCanopyLayers() : array{
-		return [-2 => 3, -1 => 4, 0 => 3, 1 => 2];
+	protected function pickHeight(Random $random) : int{
+		return $random->nextRange(6, 8);
+	}
+
+	protected function shape(Vector3 $base, int $height, Random $random) : void{
+		//one to three crowns: either side branches, the trunk itself, or both
+		$crowns = $random->nextRange(1, 3);
+		$middle = $crowns !== 2;
+		$trunkHeight = $middle ? $height : $height - 3;
+		$this->addTrunk($base, 0, $trunkHeight);
+		if($middle){
+			$this->addCrown($base->add(0, $trunkHeight - 1, 0), $random);
+		}
+
+		$facing = $this->randomFacing($random);
+		$branches = $crowns === 1 ? 0 : $crowns - ($middle ? 1 : 0);
+		for($i = 0; $i < $branches; ++$i){
+			$start = $base->add(0, $trunkHeight - 1 - $random->nextRange(0, 1), 0);
+			$end = $this->addBranch($start, $i === 0 ? $facing : Facing::opposite($facing), $random->nextRange(2, 4), $random->nextRange(2, 4));
+			$this->addCrown($end, $random);
+		}
+	}
+
+	private function addCrown(Vector3 $top, Random $random) : void{
+		$this->addLeaves($top->add(0, -1, 0), 3, $random);
+		$this->addLeaves($top, 4, $random);
+		$this->addLeaves($top->add(0, 1, 0), 4, $random);
+		$this->addLeaves($top->add(0, 2, 0), 3, $random);
+		$this->addLeaves($top->add(0, 3, 0), 1, $random);
+		//a few leaves hang below the crown
+		for($i = 0; $i < 10; ++$i){
+			$this->addLeaves($top->add($random->nextRange(-3, 3), -2, $random->nextRange(-3, 3)), 0, $random);
+		}
+	}
+
+	protected function decorate(Vector3 $base, int $height, Random $random, BlockTransaction $transaction) : void{
+		$this->placeDirt($base, $transaction);
 	}
 }

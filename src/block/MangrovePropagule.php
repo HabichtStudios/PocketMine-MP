@@ -23,6 +23,10 @@ declare(strict_types=1);
 
 namespace pocketmine\block;
 
+use function mt_rand;
+use pocketmine\world\generator\object\MangroveTree;
+use pocketmine\utils\Random;
+use pocketmine\event\block\StructureGrowEvent;
 use pocketmine\block\utils\BlockEventHelper;
 use pocketmine\item\Fertilizer;
 use pocketmine\player\Player;
@@ -71,12 +75,43 @@ class MangrovePropagule extends Flowable{
 	}
 
 	public function onInteract(Item $item, int $face, Vector3 $clickVector, ?Player $player = null, array &$returnedItems = []) : bool{
-		if(!$item instanceof Fertilizer || !$this->hanging || $this->stage >= 4){
+		if(!$item instanceof Fertilizer){
 			return false;
 		}
-		if(BlockEventHelper::grow($this, (clone $this)->setStage($this->stage + 1), $player)){
+		if($this->stage < 4){
+			if(BlockEventHelper::grow($this, (clone $this)->setStage($this->stage + 1), $player)){
+				$item->pop();
+			}
+		}elseif(!$this->hanging && $this->growTree($player)){
 			$item->pop();
 		}
 		return true;
+	}
+
+	public function ticksRandomly() : bool{
+		return !$this->hanging || $this->stage < 4;
+	}
+
+	public function onRandomTick() : void{
+		if(mt_rand(1, 7) !== 1){
+			return;
+		}
+		if($this->stage < 4){
+			BlockEventHelper::grow($this, (clone $this)->setStage($this->stage + 1), null);
+		}elseif(!$this->hanging){
+			$this->growTree(null);
+		}
+	}
+
+	private function growTree(?Player $player) : bool{
+		$random = new Random(mt_rand());
+		$position = $this->position;
+		$transaction = (new MangroveTree())->getBlockTransaction($position->getWorld(), $position->getFloorX(), $position->getFloorY(), $position->getFloorZ(), $random);
+		if($transaction === null){
+			return false;
+		}
+		$ev = new StructureGrowEvent($this, $transaction, $player);
+		$ev->call();
+		return !$ev->isCancelled() && $transaction->apply();
 	}
 }

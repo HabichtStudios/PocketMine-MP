@@ -23,32 +23,36 @@ declare(strict_types=1);
 
 namespace pocketmine\world\generator\object;
 
+use pocketmine\block\BlockTypeIds;
 use pocketmine\block\VanillaBlocks;
+use pocketmine\math\Vector3;
 use pocketmine\utils\Random;
 use pocketmine\world\BlockTransaction;
 
-class PaleOakTree extends RoundCanopyTree{
+class PaleOakTree extends CanopyOakTree{
 
 	public function __construct(){
-		parent::__construct(VanillaBlocks::PALE_OAK_LOG(), VanillaBlocks::PALE_OAK_LEAVES(), 6, 2);
-		$this->trunkWidth = 2;
+		parent::__construct(VanillaBlocks::PALE_OAK_LOG(), VanillaBlocks::PALE_OAK_LEAVES());
 	}
 
-	protected function getCanopyLayers() : array{
-		return [-2 => 3, -1 => 3, 0 => 2, 1 => 1];
-	}
+	protected function decorate(Vector3 $base, int $height, Random $random, BlockTransaction $transaction) : void{
+		parent::decorate($base, $height, $random, $transaction);
 
-	protected function decorate(int $x, int $topY, int $z, Random $random, BlockTransaction $transaction) : void{
-		for($xx = $x - 3; $xx <= $x + 4; ++$xx){
-			for($zz = $z - 3; $zz <= $z + 4; ++$zz){
-				//hanging moss grows below some of the lowest leaves
-				if(
-					$random->nextBoundedInt(6) === 0 &&
-					$transaction->fetchBlockAt($xx, $topY - 2, $zz)->hasSameTypeId($this->leafBlock) &&
-					$transaction->fetchBlockAt($xx, $topY - 3, $zz)->canBeReplaced()
-				){
-					$transaction->addBlockAt($xx, $topY - 3, $zz, VanillaBlocks::PALE_HANGING_MOSS()->setTip(true));
-				}
+		//strands of hanging moss below the crown
+		$leaves = [];
+		foreach($transaction->getBlocks() as [$x, $y, $z, $block]){
+			if($block->getTypeId() === BlockTypeIds::PALE_OAK_LEAVES){
+				$leaves[] = [$x, $y, $z];
+			}
+		}
+		foreach($leaves as [$x, $y, $z]){
+			if($random->nextBoundedInt(7) !== 0){
+				continue;
+			}
+			$length = $random->nextRange(1, 3);
+			for($i = 1; $i <= $length && $transaction->fetchBlockAt($x, $y - $i, $z)->getTypeId() === BlockTypeIds::AIR; ++$i){
+				$tip = $i === $length || $transaction->fetchBlockAt($x, $y - $i - 1, $z)->getTypeId() !== BlockTypeIds::AIR;
+				$transaction->addBlockAt($x, $y - $i, $z, VanillaBlocks::PALE_HANGING_MOSS()->setTip($tip));
 			}
 		}
 	}

@@ -35,6 +35,7 @@ use pocketmine\math\Vector3;
 use pocketmine\player\Player;
 use pocketmine\world\BlockTransaction;
 use pocketmine\world\World;
+use function count;
 use function mt_rand;
 
 class Leaves extends Transparent{
@@ -77,28 +78,32 @@ class Leaves extends Transparent{
 	}
 
 	/**
-	 * @param true[] $visited reference parameter
-	 * @phpstan-param array<int, true> $visited
-	 * @phpstan-param-out array<int, true> $visited
+	 * Breadth-first search for a log connected through leaves, so that the shortest path is always the one measured.
 	 */
-	protected function findLog(Vector3 $pos, array &$visited = [], int $distance = 0) : bool{
-		$index = World::blockHash($pos->x, $pos->y, $pos->z);
-		if(isset($visited[$index])){
-			return false;
-		}
-		$visited[$index] = true;
-
-		$block = $this->position->getWorld()->getBlock($pos);
-		if($block instanceof Wood){ //type doesn't matter
-			return true;
-		}
-
-		if($block instanceof Leaves && $distance <= self::MAX_LOG_DISTANCE){
-			foreach(Facing::ALL as $side){
-				if($this->findLog($pos->getSide($side), $visited, $distance + 1)){
+	protected function findLog(Vector3 $pos) : bool{
+		$world = $this->position->getWorld();
+		$visited = [World::blockHash($pos->getFloorX(), $pos->getFloorY(), $pos->getFloorZ()) => true];
+		$current = [$pos];
+		for($distance = 0; $distance <= self::MAX_LOG_DISTANCE + 1 && count($current) > 0; ++$distance){
+			$next = [];
+			foreach($current as $currentPos){
+				$block = $world->getBlock($currentPos);
+				if($block instanceof Wood){ //type doesn't matter
 					return true;
 				}
+				if(!$block instanceof Leaves || $distance > self::MAX_LOG_DISTANCE){
+					continue;
+				}
+				foreach(Facing::ALL as $side){
+					$neighbour = $currentPos->getSide($side);
+					$hash = World::blockHash($neighbour->getFloorX(), $neighbour->getFloorY(), $neighbour->getFloorZ());
+					if(!isset($visited[$hash])){
+						$visited[$hash] = true;
+						$next[] = $neighbour;
+					}
+				}
 			}
+			$current = $next;
 		}
 
 		return false;

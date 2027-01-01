@@ -23,6 +23,7 @@ declare(strict_types=1);
 
 namespace pocketmine\block;
 
+use pocketmine\block\utils\SaplingSquareTrait;
 use pocketmine\block\utils\SaplingType;
 use pocketmine\block\utils\StaticSupportTrait;
 use pocketmine\data\runtime\RuntimeDataDescriber;
@@ -33,10 +34,14 @@ use pocketmine\math\Facing;
 use pocketmine\math\Vector3;
 use pocketmine\player\Player;
 use pocketmine\utils\Random;
+use pocketmine\world\generator\object\DarkOakTree;
+use pocketmine\world\generator\object\MegaJungleTree;
+use pocketmine\world\generator\object\MegaSpruceTree;
 use pocketmine\world\generator\object\TreeFactory;
 use function mt_rand;
 
 class Sapling extends Flowable{
+	use SaplingSquareTrait;
 	use StaticSupportTrait;
 
 	protected bool $ready = false;
@@ -93,8 +98,23 @@ class Sapling extends Flowable{
 
 	private function grow(?Player $player) : bool{
 		$random = new Random(mt_rand());
-		$tree = TreeFactory::get($random, $this->saplingType->getTreeType());
-		$transaction = $tree?->getBlockTransaction($this->position->getWorld(), $this->position->getFloorX(), $this->position->getFloorY(), $this->position->getFloorZ(), $random);
+		$origin = $this->position->asVector3();
+		$tree = null;
+		$square = match($this->saplingType){
+			SaplingType::SPRUCE, SaplingType::JUNGLE, SaplingType::DARK_OAK => $this->findSquare(),
+			default => null
+		};
+		if($square !== null){
+			$origin = $square;
+			$tree = match($this->saplingType){
+				SaplingType::SPRUCE => new MegaSpruceTree(),
+				SaplingType::JUNGLE => new MegaJungleTree(),
+				default => new DarkOakTree()
+			};
+		}elseif($this->saplingType !== SaplingType::DARK_OAK){ //dark oak only grows from four saplings
+			$tree = TreeFactory::get($random, $this->saplingType->getTreeType());
+		}
+		$transaction = $tree?->getBlockTransaction($this->position->getWorld(), $origin->getFloorX(), $origin->getFloorY(), $origin->getFloorZ(), $random);
 		if($transaction === null){
 			return false;
 		}

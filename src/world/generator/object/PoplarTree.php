@@ -25,14 +25,36 @@ namespace pocketmine\world\generator\object;
 
 use pocketmine\block\Leaves;
 use pocketmine\block\VanillaBlocks;
+use pocketmine\math\Vector3;
+use pocketmine\utils\Random;
+use pocketmine\world\BlockTransaction;
 
-class PoplarTree extends RoundCanopyTree{
+class PoplarTree extends ShapedTree{
 
 	public function __construct(Leaves $leaves){
-		parent::__construct(VanillaBlocks::POPLAR_LOG(), $leaves, 7, 2);
+		parent::__construct(VanillaBlocks::POPLAR_LOG(), $leaves);
 	}
 
-	protected function getCanopyLayers() : array{
-		return [-4 => 1, -3 => 2, -2 => 2, -1 => 1, 0 => 1, 1 => 0];
+	protected function pickHeight(Random $random) : int{
+		return $random->nextRange(7, 11);
+	}
+
+	protected function shape(Vector3 $base, int $height, Random $random) : void{
+		$this->addTrunk($base, 0, $height);
+		//tall and narrow crown, starting at a random height
+		$start = $random->nextRange(2, 3);
+		for($y = $start; $y <= $height; ++$y){
+			$radius = match(true){
+				$y >= $height - 1 => 1,
+				$y === $start => 1,
+				default => $random->nextRange(1, 2)
+			};
+			$this->addLeaves($base->add(0, $y, 0), $radius, $random);
+		}
+		$this->addLeaves($base->add(0, $height + 1, 0), 0, $random);
+	}
+
+	protected function decorate(Vector3 $base, int $height, Random $random, BlockTransaction $transaction) : void{
+		$this->placeDirt($base, $transaction);
 	}
 }
