@@ -23,6 +23,55 @@ declare(strict_types=1);
 
 namespace pocketmine\data\bedrock\block\convert;
 
+use pocketmine\block\utils\AnyFacing;
+use pocketmine\block\Beehive;
+use pocketmine\block\utils\BlockOrientation;
+use pocketmine\block\BrittleIce;
+use pocketmine\block\BubbleColumn;
+use pocketmine\block\CalibratedSculkSensor;
+use pocketmine\block\Chalkboard;
+use pocketmine\block\CommandBlock;
+use pocketmine\block\Composter;
+use pocketmine\block\Crafter;
+use pocketmine\block\CreakingHeart;
+use pocketmine\block\utils\CreakingHeartState;
+use pocketmine\block\Dispenser;
+use pocketmine\block\DriedGhast;
+use pocketmine\block\utils\DripstoneThickness;
+use pocketmine\block\utils\EggCrackState;
+use pocketmine\block\Grindstone;
+use pocketmine\block\utils\GrindstoneAttachment;
+use pocketmine\block\Icicle;
+use pocketmine\block\Jigsaw;
+use pocketmine\block\Kelp;
+use pocketmine\block\LeafLitter;
+use pocketmine\block\MangrovePropagule;
+use pocketmine\block\utils\MossCarpetSide;
+use pocketmine\block\Observer;
+use pocketmine\block\PaleHangingMoss;
+use pocketmine\block\PaleMossCarpet;
+use pocketmine\block\PointedDripstone;
+use pocketmine\block\PowderSnowCauldron;
+use pocketmine\block\Scaffolding;
+use pocketmine\block\SculkCatalyst;
+use pocketmine\block\SculkSensor;
+use pocketmine\block\SculkShrieker;
+use pocketmine\block\Seagrass;
+use pocketmine\block\utils\SeagrassType;
+use pocketmine\block\Shelf;
+use pocketmine\block\ShelfMushroom;
+use pocketmine\block\SnifferEgg;
+use pocketmine\block\StrawBed;
+use pocketmine\block\StructureBlock;
+use pocketmine\block\utils\StructureBlockMode;
+use pocketmine\block\SuspiciousBlock;
+use pocketmine\block\TrialSpawner;
+use pocketmine\block\TurtleEgg;
+use pocketmine\block\utils\TurtleEggCount;
+use pocketmine\block\UngrowableSapling;
+use pocketmine\block\Vault;
+use pocketmine\block\utils\VaultState;
+use pocketmine\block\Wildflowers;
 use pocketmine\block\ActivatorRail;
 use pocketmine\block\AmethystCluster;
 use pocketmine\block\Anvil;
@@ -141,6 +190,7 @@ final class VanillaBlockMappings{
 		$commonProperties = CommonProperties::getInstance();
 		self::registerSimpleIdOnlyMappings($reg);
 		self::registerColoredMappings($reg, $commonProperties);
+		self::registerRemainingVanillaMappings($reg, $commonProperties);
 		self::registerCandleMappings($reg, $commonProperties);
 		self::registerLeavesMappings($reg);
 		self::registerSaplingMappings($reg);
@@ -489,6 +539,110 @@ final class VanillaBlockMappings{
 		$reg->mapSimple(Blocks::POLISHED_CINNABAR(), Ids::POLISHED_CINNABAR);
 		$reg->mapSimple(Blocks::CINNABAR_BRICKS(), Ids::CINNABAR_BRICKS);
 		$reg->mapSimple(Blocks::CHISELED_CINNABAR(), Ids::CHISELED_CINNABAR);
+	}
+
+	private static function registerRemainingVanillaMappings(BlockSerializerDeserializerRegistrar $reg, CommonProperties $commonProperties) : void{
+		$reg->mapSimple(Blocks::POWDER_SNOW(), Ids::POWDER_SNOW);
+		$reg->mapSimple(Blocks::END_GATEWAY(), Ids::END_GATEWAY);
+		$reg->mapSimple(Blocks::END_PORTAL(), Ids::END_PORTAL);
+		$reg->mapSimple(Blocks::CHISELED_SOULSHALE(), Ids::CHISELED_SOULSHALE);
+		$reg->mapSimple(Blocks::FIREFLY_BUSH(), Ids::FIREFLY_BUSH);
+		$reg->mapSimple(Blocks::GOLDEN_DANDELION(), Ids::GOLDEN_DANDELION);
+		$reg->mapSimple(Blocks::OPEN_EYEBLOSSOM(), Ids::OPEN_EYEBLOSSOM);
+		$reg->mapSimple(Blocks::CLOSED_EYEBLOSSOM(), Ids::CLOSED_EYEBLOSSOM);
+		$reg->mapSimple(Blocks::TALL_DRY_GRASS(), Ids::TALL_DRY_GRASS);
+		$reg->mapSimple(Blocks::SHORT_DRY_GRASS(), Ids::SHORT_DRY_GRASS);
+		$reg->mapSimple(Blocks::RED_SHRUB(), Ids::RED_SHRUB);
+		$reg->mapSimple(Blocks::BUSH(), Ids::BUSH);
+		$reg->mapSimple(Blocks::MOSS_CARPET(), Ids::MOSS_CARPET);
+		$reg->mapSimple(Blocks::HONEY_BLOCK(), Ids::HONEY_BLOCK);
+		$reg->mapSimple(Blocks::CONDUIT(), Ids::CONDUIT);
+		$reg->mapSimple(Blocks::FROG_SPAWN(), Ids::FROG_SPAWN);
+		$reg->mapSimple(Blocks::PALE_MOSS_BLOCK(), Ids::PALE_MOSS_BLOCK);
+		$reg->mapSimple(Blocks::DENY(), Ids::DENY);
+		$reg->mapSimple(Blocks::ALLOW(), Ids::ALLOW);
+		$reg->mapSimple(Blocks::TARGET(), Ids::TARGET);
+		$reg->mapSimple(Blocks::CAMERA(), Ids::CAMERA);
+		$reg->mapSimple(Blocks::LODESTONE(), Ids::LODESTONE);
+		$reg->mapModel(Model::create(Blocks::SCULK_SHRIEKER(), Ids::SCULK_SHRIEKER)->properties([new BoolProperty(StateNames::ACTIVE, fn(SculkShrieker $b) => $b->isActive(), fn(SculkShrieker $b, bool $v) => $b->setActive($v)), new BoolProperty(StateNames::CAN_SUMMON, fn(SculkShrieker $b) => $b->isCanSummon(), fn(SculkShrieker $b, bool $v) => $b->setCanSummon($v))]));
+		$reg->mapModel(Model::create(Blocks::SEAGRASS(), Ids::SEAGRASS)->properties([new ValueFromStringProperty(StateNames::SEA_GRASS_TYPE, EnumFromRawStateMap::string(SeagrassType::class, fn(SeagrassType $c) => match($c){ SeagrassType::DEFAULT => "default", SeagrassType::DOUBLE_TOP => "double_top", SeagrassType::DOUBLE_BOT => "double_bot" }), fn(Seagrass $b) => $b->getSeaGrassType(), fn(Seagrass $b, SeagrassType $v) => $b->setSeaGrassType($v))]));
+		$reg->mapModel(Model::create(Blocks::SULFUR_SPIKE(), Ids::SULFUR_SPIKE)->properties([new ValueFromStringProperty(StateNames::DRIPSTONE_THICKNESS, EnumFromRawStateMap::string(DripstoneThickness::class, fn(DripstoneThickness $c) => match($c){ DripstoneThickness::TIP => "tip", DripstoneThickness::FRUSTUM => "frustum", DripstoneThickness::MIDDLE => "middle", DripstoneThickness::BASE => "base", DripstoneThickness::MERGE => "merge" }), fn(PointedDripstone $b) => $b->getThickness(), fn(PointedDripstone $b, DripstoneThickness $v) => $b->setThickness($v)), new BoolProperty(StateNames::HANGING, fn(PointedDripstone $b) => $b->isHanging(), fn(PointedDripstone $b, bool $v) => $b->setHanging($v))]));
+		$reg->mapModel(Model::create(Blocks::POINTED_DRIPSTONE(), Ids::POINTED_DRIPSTONE)->properties([new ValueFromStringProperty(StateNames::DRIPSTONE_THICKNESS, EnumFromRawStateMap::string(DripstoneThickness::class, fn(DripstoneThickness $c) => match($c){ DripstoneThickness::TIP => "tip", DripstoneThickness::FRUSTUM => "frustum", DripstoneThickness::MIDDLE => "middle", DripstoneThickness::BASE => "base", DripstoneThickness::MERGE => "merge" }), fn(PointedDripstone $b) => $b->getThickness(), fn(PointedDripstone $b, DripstoneThickness $v) => $b->setThickness($v)), new BoolProperty(StateNames::HANGING, fn(PointedDripstone $b) => $b->isHanging(), fn(PointedDripstone $b, bool $v) => $b->setHanging($v))]));
+		$reg->mapModel(Model::create(Blocks::ICICLE(), Ids::ICICLE)->properties([new BoolProperty(StateNames::ATTACHED_BIT, fn(Icicle $b) => $b->isAttached(), fn(Icicle $b, bool $v) => $b->setAttached($v)), new ValueFromStringProperty(StateNames::DRIPSTONE_THICKNESS, EnumFromRawStateMap::string(DripstoneThickness::class, fn(DripstoneThickness $c) => match($c){ DripstoneThickness::TIP => "tip", DripstoneThickness::FRUSTUM => "frustum", DripstoneThickness::MIDDLE => "middle", DripstoneThickness::BASE => "base", DripstoneThickness::MERGE => "merge" }), fn(Icicle $b) => $b->getThickness(), fn(Icicle $b, DripstoneThickness $v) => $b->setThickness($v)), new BoolProperty(StateNames::HANGING, fn(Icicle $b) => $b->isHanging(), fn(Icicle $b, bool $v) => $b->setHanging($v))]));
+		$reg->mapModel(Model::create(Blocks::PALE_OAK_SAPLING(), Ids::PALE_OAK_SAPLING)->properties([new BoolProperty(StateNames::AGE_BIT, fn(UngrowableSapling $b) => $b->isReady(), fn(UngrowableSapling $b, bool $v) => $b->setReady($v))]));
+		$reg->mapModel(Model::create(Blocks::CHERRY_SAPLING(), Ids::CHERRY_SAPLING)->properties([new BoolProperty(StateNames::AGE_BIT, fn(UngrowableSapling $b) => $b->isReady(), fn(UngrowableSapling $b, bool $v) => $b->setReady($v))]));
+		$reg->mapModel(Model::create(Blocks::POPLAR_SAPLING(), Ids::POPLAR_SAPLING)->properties([new BoolProperty(StateNames::AGE_BIT, fn(UngrowableSapling $b) => $b->isReady(), fn(UngrowableSapling $b, bool $v) => $b->setReady($v))]));
+		$reg->mapModel(Model::create(Blocks::DRIED_GHAST(), Ids::DRIED_GHAST)->properties([$commonProperties->horizontalFacingCardinal, new IntProperty(StateNames::REHYDRATION_LEVEL, 0, 3, fn(DriedGhast $b) => $b->getRehydrationLevel(), fn(DriedGhast $b, int $v) => $b->setRehydrationLevel($v))]));
+		$reg->mapModel(Model::create(Blocks::SUSPICIOUS_SAND(), Ids::SUSPICIOUS_SAND)->properties([new IntProperty(StateNames::BRUSHED_PROGRESS, 0, 3, fn(SuspiciousBlock $b) => $b->getBrushedProgress(), fn(SuspiciousBlock $b, int $v) => $b->setBrushedProgress($v)), new BoolProperty(StateNames::HANGING, fn(SuspiciousBlock $b) => $b->isHanging(), fn(SuspiciousBlock $b, bool $v) => $b->setHanging($v))]));
+		$reg->mapModel(Model::create(Blocks::SUSPICIOUS_GRAVEL(), Ids::SUSPICIOUS_GRAVEL)->properties([new IntProperty(StateNames::BRUSHED_PROGRESS, 0, 3, fn(SuspiciousBlock $b) => $b->getBrushedProgress(), fn(SuspiciousBlock $b, int $v) => $b->setBrushedProgress($v)), new BoolProperty(StateNames::HANGING, fn(SuspiciousBlock $b) => $b->isHanging(), fn(SuspiciousBlock $b, bool $v) => $b->setHanging($v))]));
+		$reg->mapModel(Model::create(Blocks::OBSERVER(), Ids::OBSERVER)->properties([new ValueFromStringProperty(StateNames::MC_FACING_DIRECTION, ValueMappings::getInstance()->blockFace, fn(AnyFacing $b) => $b->getFacing(), fn(AnyFacing $b, int $v) => $b->setFacing($v)), new BoolProperty(StateNames::POWERED_BIT, fn(Observer $b) => $b->isPowered(), fn(Observer $b, bool $v) => $b->setPowered($v))]));
+		$reg->mapModel(Model::create(Blocks::SCAFFOLDING(), Ids::SCAFFOLDING)->properties([new BoolProperty(StateNames::BOTTOM, fn(Scaffolding $b) => $b->isBottom(), fn(Scaffolding $b, bool $v) => $b->setBottom($v)), new IntProperty(StateNames::STABILITY, 0, 7, fn(Scaffolding $b) => $b->getStability(), fn(Scaffolding $b, int $v) => $b->setStability($v)), new BoolProperty(StateNames::STABILITY_CHECK, fn(Scaffolding $b) => $b->isStabilityCheck(), fn(Scaffolding $b, bool $v) => $b->setStabilityCheck($v))]));
+		$reg->mapModel(Model::create(Blocks::SCULK_CATALYST(), Ids::SCULK_CATALYST)->properties([new BoolProperty(StateNames::BLOOM, fn(SculkCatalyst $b) => $b->isBloom(), fn(SculkCatalyst $b, bool $v) => $b->setBloom($v))]));
+		$reg->mapModel(Model::create(Blocks::CHALKBOARD(), Ids::CHALKBOARD)->properties([new IntProperty(StateNames::DIRECTION, 0, 15, fn(Chalkboard $b) => $b->getRotation(), fn(Chalkboard $b, int $v) => $b->setRotation($v))]));
+		$reg->mapModel(Model::create(Blocks::ICE_CRYSTAL(), Ids::ICE_CRYSTAL)->properties([$commonProperties->blockFace]));
+		$reg->mapModel(Model::create(Blocks::SCULK_SENSOR(), Ids::SCULK_SENSOR)->properties([new IntProperty(StateNames::SCULK_SENSOR_PHASE, 0, 2, fn(SculkSensor $b) => $b->getPhase(), fn(SculkSensor $b, int $v) => $b->setPhase($v))]));
+		$reg->mapModel(Model::create(Blocks::CALIBRATED_SCULK_SENSOR(), Ids::CALIBRATED_SCULK_SENSOR)->properties([$commonProperties->horizontalFacingCardinal, new IntProperty(StateNames::SCULK_SENSOR_PHASE, 0, 2, fn(CalibratedSculkSensor $b) => $b->getPhase(), fn(CalibratedSculkSensor $b, int $v) => $b->setPhase($v))]));
+		$reg->mapModel(Model::create(Blocks::BRITTLE_ICE(), Ids::BRITTLE_ICE)->properties([new IntProperty(StateNames::AGE, 0, 3, fn(BrittleIce $b) => $b->getAge(), fn(BrittleIce $b, int $v) => $b->setAge($v))]));
+		$reg->mapModel(Model::create(Blocks::JIGSAW(), Ids::JIGSAW)->properties([$commonProperties->anyFacingClassic, new IntProperty(StateNames::ROTATION, 0, 3, fn(Jigsaw $b) => $b->getRotation(), fn(Jigsaw $b, int $v) => $b->setRotation($v))]));
+		$reg->mapModel(Model::create(Blocks::COMPOSTER(), Ids::COMPOSTER)->properties([new IntProperty(StateNames::COMPOSTER_FILL_LEVEL, 0, 8, fn(Composter $b) => $b->getFillLevel(), fn(Composter $b, int $v) => $b->setFillLevel($v))]));
+		$reg->mapModel(Model::create(Blocks::KELP(), Ids::KELP)->properties([new IntProperty(StateNames::KELP_AGE, 0, 25, fn(Kelp $b) => $b->getAge(), fn(Kelp $b, int $v) => $b->setAge($v))]));
+		$reg->mapModel(Model::create(Blocks::BEE_NEST(), Ids::BEE_NEST)->properties([$commonProperties->horizontalFacingSWNE, new IntProperty(StateNames::HONEY_LEVEL, 0, 5, fn(Beehive $b) => $b->getHoneyLevel(), fn(Beehive $b, int $v) => $b->setHoneyLevel($v))]));
+		$reg->mapModel(Model::create(Blocks::BEEHIVE(), Ids::BEEHIVE)->properties([$commonProperties->horizontalFacingSWNE, new IntProperty(StateNames::HONEY_LEVEL, 0, 5, fn(Beehive $b) => $b->getHoneyLevel(), fn(Beehive $b, int $v) => $b->setHoneyLevel($v))]));
+		$reg->mapModel(Model::create(Blocks::SHELF_MUSHROOM(), Ids::SHELF_MUSHROOM)->properties([new IntProperty(StateNames::GROWTH, 0, 1, fn(ShelfMushroom $b) => $b->getGrowth(), fn(ShelfMushroom $b, int $v) => $b->setGrowth($v)), $commonProperties->horizontalFacingCardinal]));
+		$reg->mapModel(Model::create(Blocks::BUBBLE_COLUMN(), Ids::BUBBLE_COLUMN)->properties([new BoolProperty(StateNames::DRAG_DOWN, fn(BubbleColumn $b) => $b->isDragDown(), fn(BubbleColumn $b, bool $v) => $b->setDragDown($v))]));
+		$reg->mapModel(Model::create(Blocks::PALE_HANGING_MOSS(), Ids::PALE_HANGING_MOSS)->properties([new BoolProperty(StateNames::TIP, fn(PaleHangingMoss $b) => $b->isTip(), fn(PaleHangingMoss $b, bool $v) => $b->setTip($v))]));
+		$reg->mapModel(Model::create(Blocks::PALE_MOSS_CARPET(), Ids::PALE_MOSS_CARPET)->properties([new ValueFromStringProperty(StateNames::PALE_MOSS_CARPET_SIDE_EAST, EnumFromRawStateMap::string(MossCarpetSide::class, fn(MossCarpetSide $c) => match($c){ MossCarpetSide::NONE => "none", MossCarpetSide::SHORT => "short", MossCarpetSide::TALL => "tall" }), fn(PaleMossCarpet $b) => $b->getEastSide(), fn(PaleMossCarpet $b, MossCarpetSide $v) => $b->setEastSide($v)), new ValueFromStringProperty(StateNames::PALE_MOSS_CARPET_SIDE_NORTH, EnumFromRawStateMap::string(MossCarpetSide::class, fn(MossCarpetSide $c) => match($c){ MossCarpetSide::NONE => "none", MossCarpetSide::SHORT => "short", MossCarpetSide::TALL => "tall" }), fn(PaleMossCarpet $b) => $b->getNorthSide(), fn(PaleMossCarpet $b, MossCarpetSide $v) => $b->setNorthSide($v)), new ValueFromStringProperty(StateNames::PALE_MOSS_CARPET_SIDE_SOUTH, EnumFromRawStateMap::string(MossCarpetSide::class, fn(MossCarpetSide $c) => match($c){ MossCarpetSide::NONE => "none", MossCarpetSide::SHORT => "short", MossCarpetSide::TALL => "tall" }), fn(PaleMossCarpet $b) => $b->getSouthSide(), fn(PaleMossCarpet $b, MossCarpetSide $v) => $b->setSouthSide($v)), new ValueFromStringProperty(StateNames::PALE_MOSS_CARPET_SIDE_WEST, EnumFromRawStateMap::string(MossCarpetSide::class, fn(MossCarpetSide $c) => match($c){ MossCarpetSide::NONE => "none", MossCarpetSide::SHORT => "short", MossCarpetSide::TALL => "tall" }), fn(PaleMossCarpet $b) => $b->getWestSide(), fn(PaleMossCarpet $b, MossCarpetSide $v) => $b->setWestSide($v)), new BoolProperty(StateNames::UPPER_BLOCK_BIT, fn(PaleMossCarpet $b) => $b->isUpper(), fn(PaleMossCarpet $b, bool $v) => $b->setUpper($v))]));
+		$reg->mapModel(Model::create(Blocks::VAULT(), Ids::VAULT)->properties([$commonProperties->horizontalFacingCardinal, new BoolProperty(StateNames::OMINOUS, fn(Vault $b) => $b->isOminous(), fn(Vault $b, bool $v) => $b->setOminous($v)), new ValueFromStringProperty(StateNames::VAULT_STATE, EnumFromRawStateMap::string(VaultState::class, fn(VaultState $c) => match($c){ VaultState::INACTIVE => "inactive", VaultState::ACTIVE => "active", VaultState::UNLOCKING => "unlocking", VaultState::EJECTING => "ejecting" }), fn(Vault $b) => $b->getVaultState(), fn(Vault $b, VaultState $v) => $b->setVaultState($v))]));
+		$reg->mapModel(Model::create(Blocks::STRUCTURE_BLOCK(), Ids::STRUCTURE_BLOCK)->properties([new ValueFromStringProperty(StateNames::STRUCTURE_BLOCK_TYPE, EnumFromRawStateMap::string(StructureBlockMode::class, fn(StructureBlockMode $c) => match($c){ StructureBlockMode::DATA => "data", StructureBlockMode::SAVE => "save", StructureBlockMode::LOAD => "load", StructureBlockMode::CORNER => "corner", StructureBlockMode::INVALID => "invalid", StructureBlockMode::EXPORT => "export" }), fn(StructureBlock $b) => $b->getMode(), fn(StructureBlock $b, StructureBlockMode $v) => $b->setMode($v))]));
+		$reg->mapModel(Model::create(Blocks::CHAIN_COMMAND_BLOCK(), Ids::CHAIN_COMMAND_BLOCK)->properties([new BoolProperty(StateNames::CONDITIONAL_BIT, fn(CommandBlock $b) => $b->isConditional(), fn(CommandBlock $b, bool $v) => $b->setConditional($v)), $commonProperties->anyFacingClassic]));
+		$reg->mapModel(Model::create(Blocks::REPEATING_COMMAND_BLOCK(), Ids::REPEATING_COMMAND_BLOCK)->properties([new BoolProperty(StateNames::CONDITIONAL_BIT, fn(CommandBlock $b) => $b->isConditional(), fn(CommandBlock $b, bool $v) => $b->setConditional($v)), $commonProperties->anyFacingClassic]));
+		$reg->mapModel(Model::create(Blocks::COMMAND_BLOCK(), Ids::COMMAND_BLOCK)->properties([new BoolProperty(StateNames::CONDITIONAL_BIT, fn(CommandBlock $b) => $b->isConditional(), fn(CommandBlock $b, bool $v) => $b->setConditional($v)), $commonProperties->anyFacingClassic]));
+		$reg->mapModel(Model::create(Blocks::STRAW_BED(), Ids::STRAW_BED)->properties([new BoolProperty(StateNames::HEAD_PIECE_BIT, fn(StrawBed $b) => $b->isHeadPiece(), fn(StrawBed $b, bool $v) => $b->setHeadPiece($v)), $commonProperties->horizontalFacingCardinal, new BoolProperty(StateNames::OCCUPIED_BIT, fn(StrawBed $b) => $b->isOccupied(), fn(StrawBed $b, bool $v) => $b->setOccupied($v))]));
+		$reg->mapModel(Model::create(Blocks::DECORATED_POT(), Ids::DECORATED_POT)->properties([$commonProperties->horizontalFacingSWNE]));
+		$reg->mapModel(Model::create(Blocks::MANGROVE_PROPAGULE(), Ids::MANGROVE_PROPAGULE)->properties([new BoolProperty(StateNames::HANGING, fn(MangrovePropagule $b) => $b->isHanging(), fn(MangrovePropagule $b, bool $v) => $b->setHanging($v)), new IntProperty(StateNames::PROPAGULE_STAGE, 0, 4, fn(MangrovePropagule $b) => $b->getStage(), fn(MangrovePropagule $b, int $v) => $b->setStage($v))]));
+		$reg->mapModel(Model::create(Blocks::SNIFFER_EGG(), Ids::SNIFFER_EGG)->properties([new ValueFromStringProperty(StateNames::CRACKED_STATE, EnumFromRawStateMap::string(EggCrackState::class, fn(EggCrackState $c) => match($c){ EggCrackState::NO_CRACKS => "no_cracks", EggCrackState::CRACKED => "cracked", EggCrackState::MAX_CRACKED => "max_cracked" }), fn(SnifferEgg $b) => $b->getCrackedState(), fn(SnifferEgg $b, EggCrackState $v) => $b->setCrackedState($v))]));
+		$reg->mapModel(Model::create(Blocks::TURTLE_EGG(), Ids::TURTLE_EGG)->properties([new ValueFromStringProperty(StateNames::CRACKED_STATE, EnumFromRawStateMap::string(EggCrackState::class, fn(EggCrackState $c) => match($c){ EggCrackState::NO_CRACKS => "no_cracks", EggCrackState::CRACKED => "cracked", EggCrackState::MAX_CRACKED => "max_cracked" }), fn(TurtleEgg $b) => $b->getCrackedState(), fn(TurtleEgg $b, EggCrackState $v) => $b->setCrackedState($v)), new ValueFromStringProperty(StateNames::TURTLE_EGG_COUNT, EnumFromRawStateMap::string(TurtleEggCount::class, fn(TurtleEggCount $c) => match($c){ TurtleEggCount::ONE_EGG => "one_egg", TurtleEggCount::TWO_EGG => "two_egg", TurtleEggCount::THREE_EGG => "three_egg", TurtleEggCount::FOUR_EGG => "four_egg" }), fn(TurtleEgg $b) => $b->getEggCount(), fn(TurtleEgg $b, TurtleEggCount $v) => $b->setEggCount($v))]));
+		$reg->mapModel(Model::create(Blocks::SCULK_VEIN(), Ids::SCULK_VEIN)->properties([$commonProperties->multiFacingFlags]));
+		$reg->mapModel(Model::create(Blocks::DROPPER(), Ids::DROPPER)->properties([$commonProperties->anyFacingClassic, new BoolProperty(StateNames::TRIGGERED_BIT, fn(Dispenser $b) => $b->isTriggered(), fn(Dispenser $b, bool $v) => $b->setTriggered($v))]));
+		$reg->mapModel(Model::create(Blocks::DISPENSER(), Ids::DISPENSER)->properties([$commonProperties->anyFacingClassic, new BoolProperty(StateNames::TRIGGERED_BIT, fn(Dispenser $b) => $b->isTriggered(), fn(Dispenser $b, bool $v) => $b->setTriggered($v))]));
+		$reg->mapModel(Model::create(Blocks::CREAKING_HEART(), Ids::CREAKING_HEART)->properties([new ValueFromStringProperty(StateNames::CREAKING_HEART_STATE, EnumFromRawStateMap::string(CreakingHeartState::class, fn(CreakingHeartState $c) => match($c){ CreakingHeartState::UPROOTED => "uprooted", CreakingHeartState::DORMANT => "dormant", CreakingHeartState::AWAKE => "awake" }), fn(CreakingHeart $b) => $b->getHeartState(), fn(CreakingHeart $b, CreakingHeartState $v) => $b->setHeartState($v)), new BoolProperty(StateNames::NATURAL, fn(CreakingHeart $b) => $b->isNatural(), fn(CreakingHeart $b, bool $v) => $b->setNatural($v)), $commonProperties->pillarAxis]));
+		$reg->mapModel(Model::create(Blocks::CRAFTER(), Ids::CRAFTER)->properties([new BoolProperty(StateNames::CRAFTING, fn(Crafter $b) => $b->isCrafting(), fn(Crafter $b, bool $v) => $b->setCrafting($v)), new ValueFromStringProperty(StateNames::ORIENTATION, EnumFromRawStateMap::string(BlockOrientation::class, fn(BlockOrientation $c) => match($c){ BlockOrientation::DOWN_EAST => "down_east", BlockOrientation::DOWN_NORTH => "down_north", BlockOrientation::DOWN_SOUTH => "down_south", BlockOrientation::DOWN_WEST => "down_west", BlockOrientation::UP_EAST => "up_east", BlockOrientation::UP_NORTH => "up_north", BlockOrientation::UP_SOUTH => "up_south", BlockOrientation::UP_WEST => "up_west", BlockOrientation::WEST_UP => "west_up", BlockOrientation::EAST_UP => "east_up", BlockOrientation::NORTH_UP => "north_up", BlockOrientation::SOUTH_UP => "south_up" }), fn(Crafter $b) => $b->getOrientation(), fn(Crafter $b, BlockOrientation $v) => $b->setOrientation($v)), new BoolProperty(StateNames::TRIGGERED_BIT, fn(Crafter $b) => $b->isTriggered(), fn(Crafter $b, bool $v) => $b->setTriggered($v))]));
+		$reg->mapModel(Model::create(Blocks::GRINDSTONE(), Ids::GRINDSTONE)->properties([new ValueFromStringProperty(StateNames::ATTACHMENT, EnumFromRawStateMap::string(GrindstoneAttachment::class, fn(GrindstoneAttachment $c) => match($c){ GrindstoneAttachment::STANDING => "standing", GrindstoneAttachment::HANGING => "hanging", GrindstoneAttachment::SIDE => "side", GrindstoneAttachment::MULTIPLE => "multiple" }), fn(Grindstone $b) => $b->getAttachment(), fn(Grindstone $b, GrindstoneAttachment $v) => $b->setAttachment($v)), $commonProperties->horizontalFacingSWNE]));
+		$reg->mapModel(Model::create(Blocks::TRIAL_SPAWNER(), Ids::TRIAL_SPAWNER)->properties([new BoolProperty(StateNames::OMINOUS, fn(TrialSpawner $b) => $b->isOminous(), fn(TrialSpawner $b, bool $v) => $b->setOminous($v)), new IntProperty(StateNames::TRIAL_SPAWNER_STATE, 0, 5, fn(TrialSpawner $b) => $b->getSpawnerState(), fn(TrialSpawner $b, int $v) => $b->setSpawnerState($v))]));
+		$reg->mapModel(Model::create(Blocks::PISTON(), Ids::PISTON)->properties([$commonProperties->anyFacingClassic]));
+		$reg->mapModel(Model::create(Blocks::STICKY_PISTON(), Ids::STICKY_PISTON)->properties([$commonProperties->anyFacingClassic]));
+		$reg->mapModel(Model::create(Blocks::PISTON_ARM_COLLISION(), Ids::PISTON_ARM_COLLISION)->properties([$commonProperties->anyFacingClassic]));
+		$reg->mapModel(Model::create(Blocks::STICKY_PISTON_ARM_COLLISION(), Ids::STICKY_PISTON_ARM_COLLISION)->properties([$commonProperties->anyFacingClassic]));
+		$reg->mapModel(Model::create(Blocks::OAK_SHELF(), Ids::OAK_SHELF)->properties([$commonProperties->horizontalFacingCardinal, new BoolProperty(StateNames::POWERED_BIT, fn(Shelf $b) => $b->isPowered(), fn(Shelf $b, bool $v) => $b->setPowered($v)), new IntProperty(StateNames::POWERED_SHELF_TYPE, 0, 3, fn(Shelf $b) => $b->getPoweredType(), fn(Shelf $b, int $v) => $b->setPoweredType($v))]));
+		$reg->mapModel(Model::create(Blocks::SPRUCE_SHELF(), Ids::SPRUCE_SHELF)->properties([$commonProperties->horizontalFacingCardinal, new BoolProperty(StateNames::POWERED_BIT, fn(Shelf $b) => $b->isPowered(), fn(Shelf $b, bool $v) => $b->setPowered($v)), new IntProperty(StateNames::POWERED_SHELF_TYPE, 0, 3, fn(Shelf $b) => $b->getPoweredType(), fn(Shelf $b, int $v) => $b->setPoweredType($v))]));
+		$reg->mapModel(Model::create(Blocks::BIRCH_SHELF(), Ids::BIRCH_SHELF)->properties([$commonProperties->horizontalFacingCardinal, new BoolProperty(StateNames::POWERED_BIT, fn(Shelf $b) => $b->isPowered(), fn(Shelf $b, bool $v) => $b->setPowered($v)), new IntProperty(StateNames::POWERED_SHELF_TYPE, 0, 3, fn(Shelf $b) => $b->getPoweredType(), fn(Shelf $b, int $v) => $b->setPoweredType($v))]));
+		$reg->mapModel(Model::create(Blocks::JUNGLE_SHELF(), Ids::JUNGLE_SHELF)->properties([$commonProperties->horizontalFacingCardinal, new BoolProperty(StateNames::POWERED_BIT, fn(Shelf $b) => $b->isPowered(), fn(Shelf $b, bool $v) => $b->setPowered($v)), new IntProperty(StateNames::POWERED_SHELF_TYPE, 0, 3, fn(Shelf $b) => $b->getPoweredType(), fn(Shelf $b, int $v) => $b->setPoweredType($v))]));
+		$reg->mapModel(Model::create(Blocks::ACACIA_SHELF(), Ids::ACACIA_SHELF)->properties([$commonProperties->horizontalFacingCardinal, new BoolProperty(StateNames::POWERED_BIT, fn(Shelf $b) => $b->isPowered(), fn(Shelf $b, bool $v) => $b->setPowered($v)), new IntProperty(StateNames::POWERED_SHELF_TYPE, 0, 3, fn(Shelf $b) => $b->getPoweredType(), fn(Shelf $b, int $v) => $b->setPoweredType($v))]));
+		$reg->mapModel(Model::create(Blocks::DARK_OAK_SHELF(), Ids::DARK_OAK_SHELF)->properties([$commonProperties->horizontalFacingCardinal, new BoolProperty(StateNames::POWERED_BIT, fn(Shelf $b) => $b->isPowered(), fn(Shelf $b, bool $v) => $b->setPowered($v)), new IntProperty(StateNames::POWERED_SHELF_TYPE, 0, 3, fn(Shelf $b) => $b->getPoweredType(), fn(Shelf $b, int $v) => $b->setPoweredType($v))]));
+		$reg->mapModel(Model::create(Blocks::MANGROVE_SHELF(), Ids::MANGROVE_SHELF)->properties([$commonProperties->horizontalFacingCardinal, new BoolProperty(StateNames::POWERED_BIT, fn(Shelf $b) => $b->isPowered(), fn(Shelf $b, bool $v) => $b->setPowered($v)), new IntProperty(StateNames::POWERED_SHELF_TYPE, 0, 3, fn(Shelf $b) => $b->getPoweredType(), fn(Shelf $b, int $v) => $b->setPoweredType($v))]));
+		$reg->mapModel(Model::create(Blocks::CHERRY_SHELF(), Ids::CHERRY_SHELF)->properties([$commonProperties->horizontalFacingCardinal, new BoolProperty(StateNames::POWERED_BIT, fn(Shelf $b) => $b->isPowered(), fn(Shelf $b, bool $v) => $b->setPowered($v)), new IntProperty(StateNames::POWERED_SHELF_TYPE, 0, 3, fn(Shelf $b) => $b->getPoweredType(), fn(Shelf $b, int $v) => $b->setPoweredType($v))]));
+		$reg->mapModel(Model::create(Blocks::PALE_OAK_SHELF(), Ids::PALE_OAK_SHELF)->properties([$commonProperties->horizontalFacingCardinal, new BoolProperty(StateNames::POWERED_BIT, fn(Shelf $b) => $b->isPowered(), fn(Shelf $b, bool $v) => $b->setPowered($v)), new IntProperty(StateNames::POWERED_SHELF_TYPE, 0, 3, fn(Shelf $b) => $b->getPoweredType(), fn(Shelf $b, int $v) => $b->setPoweredType($v))]));
+		$reg->mapModel(Model::create(Blocks::POPLAR_SHELF(), Ids::POPLAR_SHELF)->properties([$commonProperties->horizontalFacingCardinal, new BoolProperty(StateNames::POWERED_BIT, fn(Shelf $b) => $b->isPowered(), fn(Shelf $b, bool $v) => $b->setPowered($v)), new IntProperty(StateNames::POWERED_SHELF_TYPE, 0, 3, fn(Shelf $b) => $b->getPoweredType(), fn(Shelf $b, int $v) => $b->setPoweredType($v))]));
+		$reg->mapModel(Model::create(Blocks::CRIMSON_SHELF(), Ids::CRIMSON_SHELF)->properties([$commonProperties->horizontalFacingCardinal, new BoolProperty(StateNames::POWERED_BIT, fn(Shelf $b) => $b->isPowered(), fn(Shelf $b, bool $v) => $b->setPowered($v)), new IntProperty(StateNames::POWERED_SHELF_TYPE, 0, 3, fn(Shelf $b) => $b->getPoweredType(), fn(Shelf $b, int $v) => $b->setPoweredType($v))]));
+		$reg->mapModel(Model::create(Blocks::WARPED_SHELF(), Ids::WARPED_SHELF)->properties([$commonProperties->horizontalFacingCardinal, new BoolProperty(StateNames::POWERED_BIT, fn(Shelf $b) => $b->isPowered(), fn(Shelf $b, bool $v) => $b->setPowered($v)), new IntProperty(StateNames::POWERED_SHELF_TYPE, 0, 3, fn(Shelf $b) => $b->getPoweredType(), fn(Shelf $b, int $v) => $b->setPoweredType($v))]));
+		$reg->mapModel(Model::create(Blocks::BAMBOO_SHELF(), Ids::BAMBOO_SHELF)->properties([$commonProperties->horizontalFacingCardinal, new BoolProperty(StateNames::POWERED_BIT, fn(Shelf $b) => $b->isPowered(), fn(Shelf $b, bool $v) => $b->setPowered($v)), new IntProperty(StateNames::POWERED_SHELF_TYPE, 0, 3, fn(Shelf $b) => $b->getPoweredType(), fn(Shelf $b, int $v) => $b->setPoweredType($v))]));
+		$reg->mapModel(Model::create(Blocks::BORDER_BLOCK(), Ids::BORDER_BLOCK)->properties($commonProperties->wallProperties));
+		$reg->mapModel(Model::create(Blocks::LEAF_LITTER(), Ids::LEAF_LITTER)->properties([
+			new IntProperty(StateNames::GROWTH, 0, 7, fn(LeafLitter $b) => $b->getCount(), fn(LeafLitter $b, int $v) => $b->setCount(min($v, PinkPetals::MAX_COUNT)), offset: 1),
+			$commonProperties->horizontalFacingCardinal
+		]));
+		$reg->mapModel(Model::create(Blocks::WILDFLOWERS(), Ids::WILDFLOWERS)->properties([
+			new IntProperty(StateNames::GROWTH, 0, 7, fn(Wildflowers $b) => $b->getCount(), fn(Wildflowers $b, int $v) => $b->setCount(min($v, PinkPetals::MAX_COUNT)), offset: 1),
+			$commonProperties->horizontalFacingCardinal
+		]));
+		$reg->mapFlattenedId(FlattenedIdModel::create(Blocks::COPPER_CHEST())
+			->idComponents([...$commonProperties->copperIdPrefixes, "copper_chest"])
+			->properties([$commonProperties->horizontalFacingCardinal])
+		);
+		$reg->mapFlattenedId(FlattenedIdModel::create(Blocks::COPPER_GOLEM_STATUE())
+			->idComponents([...$commonProperties->copperIdPrefixes, "copper_golem_statue"])
+			->properties([$commonProperties->horizontalFacingCardinal])
+		);
 	}
 
 	private static function registerColoredMappings(BlockSerializerDeserializerRegistrar $reg, CommonProperties $commonProperties) : void{
@@ -1701,12 +1855,17 @@ final class VanillaBlockMappings{
 		self::mapAsymmetricSerializer($reg, $lavaCauldronModel);
 		self::mapAsymmetricSerializer($reg, $waterCauldronModel);
 		self::mapAsymmetricSerializer($reg, $emptyCauldronModel);
+		$powderSnowCauldronModel = Model::create(Blocks::POWDER_SNOW_CAULDRON(), Ids::CAULDRON)->properties([
+			new IntProperty(StateNames::FILL_LEVEL, 1, 6, fn(PowderSnowCauldron $b) => $b->getFillLevel(), fn(PowderSnowCauldron $b, int $v) => $b->setFillLevel($v)),
+			new DummyProperty(StateNames::CAULDRON_LIQUID, StringValues::CAULDRON_LIQUID_POWDER_SNOW)
+		]);
+		self::mapAsymmetricSerializer($reg, $powderSnowCauldronModel);
 		$reg->deserializer->map(Ids::CAULDRON, fn(Reader $in) => $in->readInt(StateNames::FILL_LEVEL) === 0 ?
 			self::deserializeAsymmetric($emptyCauldronModel, $in) :
 			match ($liquid = $in->readString(StateNames::CAULDRON_LIQUID)) {
 				StringValues::CAULDRON_LIQUID_WATER => self::deserializeAsymmetric($waterCauldronModel, $in),
 				StringValues::CAULDRON_LIQUID_LAVA => self::deserializeAsymmetric($lavaCauldronModel, $in),
-				StringValues::CAULDRON_LIQUID_POWDER_SNOW => throw new UnsupportedBlockStateException("Powder snow is not supported yet"),
+				StringValues::CAULDRON_LIQUID_POWDER_SNOW => self::deserializeAsymmetric($powderSnowCauldronModel, $in),
 				default => throw $in->badValueException(StateNames::CAULDRON_LIQUID, $liquid)
 			}
 		);
