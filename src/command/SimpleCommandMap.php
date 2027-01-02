@@ -23,6 +23,7 @@ declare(strict_types=1);
 
 namespace pocketmine\command;
 
+use pocketmine\command\defaults\WeatherCommand;
 use pocketmine\command\defaults\BanCommand;
 use pocketmine\command\defaults\BanIpCommand;
 use pocketmine\command\defaults\BanListCommand;
@@ -130,6 +131,7 @@ class SimpleCommandMap implements CommandMap{
 			new TeleportCommand(),
 			new TellCommand(),
 			new TimeCommand(),
+			new WeatherCommand(),
 			new TimingsCommand(),
 			new TitleCommand(),
 			new TransferServerCommand(),

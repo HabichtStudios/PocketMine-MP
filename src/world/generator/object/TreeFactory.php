@@ -33,7 +33,7 @@ final class TreeFactory{
 	 */
 	public static function get(Random $random, ?TreeType $type = null) : Tree{
 		return match($type){
-			null, TreeType::OAK => new OakTree(), //TODO: big oak has a 1/10 chance
+			null, TreeType::OAK => $random->nextBoundedInt(10) === 0 ? new BigOakTree() : new OakTree(),
 			TreeType::SPRUCE => new SpruceTree(),
 			TreeType::JUNGLE => new JungleTree(),
 			TreeType::ACACIA => new AcaciaTree(),

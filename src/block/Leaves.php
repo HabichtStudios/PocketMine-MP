@@ -159,14 +159,14 @@ class Leaves extends Transparent{
 				LeavesType::JUNGLE => VanillaBlocks::JUNGLE_SAPLING(),
 				LeavesType::OAK => VanillaBlocks::OAK_SAPLING(),
 				LeavesType::SPRUCE => VanillaBlocks::SPRUCE_SAPLING(),
-				LeavesType::MANGROVE, //TODO: mangrove propagule
 				LeavesType::AZALEA => VanillaBlocks::AZALEA(),
 				LeavesType::FLOWERING_AZALEA => VanillaBlocks::FLOWERING_AZALEA(),
-				LeavesType::CHERRY => null, //TODO: cherry
+				LeavesType::CHERRY => VanillaBlocks::CHERRY_SAPLING(),
+				LeavesType::MANGROVE => null, //propagules grow hanging below the leaves
 				LeavesType::RED_POPLAR => null, //TODO: red poplar
 				LeavesType::ORANGE_POPLAR => null, //TODO: orange poplar
 				LeavesType::YELLOW_POPLAR => null, //TODO: yellow poplar
-				LeavesType::PALE_OAK => null, //TODO: pale oak
+				LeavesType::PALE_OAK => VanillaBlocks::PALE_OAK_SAPLING(),
 			})?->asItem();
 			if($sapling !== null){
 				$drops[] = $sapling;

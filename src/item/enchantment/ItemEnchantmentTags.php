@@ -48,6 +48,7 @@ final class ItemEnchantmentTags{
 	public const SHOVEL = "shovel";
 	public const HOE = "hoe";
 	public const FISHING_ROD = "fishing_rod";
+	public const MACE = "mace";
 	public const CARROT_ON_STICK = "carrot_on_stick";
 	public const COMPASS = "compass";
 	public const MASK = "mask";

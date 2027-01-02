@@ -26,6 +26,18 @@ declare(strict_types=1);
  */
 namespace pocketmine\world;
 
+use pocketmine\world\sound\ThunderSound;
+use pocketmine\event\world\WorldLightningStrikeEvent;
+use pocketmine\event\world\WorldWeatherChangeEvent;
+use pocketmine\event\entity\EntityDamageEvent;
+use pocketmine\entity\object\LightningBolt;
+use pocketmine\block\utils\BlockEventHelper;
+use pocketmine\block\FillableCauldron;
+use pocketmine\block\WaterCauldron;
+use pocketmine\block\Water;
+use pocketmine\block\utils\SupportType;
+use pocketmine\block\utils\CopperOxidation;
+use pocketmine\block\utils\CopperMaterial;
 use pocketmine\block\Air;
 use pocketmine\block\Block;
 use pocketmine\block\BlockTypeIds;
@@ -359,6 +371,12 @@ class World implements ChunkManager{
 
 	private int $sleepTicks = 0;
 
+	private bool $raining = false;
+	private bool $thundering = false;
+	private int $rainTime = 0;
+	private int $lightningTime = 0;
+	private bool $weatherCycle = true;
+
 	private int $chunkTickRadius;
 	private int $tickedBlocksPerSubchunkPerTick = self::DEFAULT_TICKED_BLOCKS_PER_SUBCHUNK_PER_TICK;
 	/**
@@ -546,6 +564,13 @@ class World implements ChunkManager{
 		$this->neighbourBlockUpdateQueue = new \SplQueue();
 
 		$this->time = $this->provider->getWorldData()->getTime();
+
+		$worldData = $this->provider->getWorldData();
+		$this->raining = $worldData->getRainLevel() > 0;
+		$this->thundering = $worldData->getLightningLevel() > 0;
+		$this->rainTime = $worldData->getRainTime() > 0 ? $worldData->getRainTime() : self::randomWeatherDuration(!$this->raining, false);
+		$this->lightningTime = $worldData->getLightningTime() > 0 ? $worldData->getLightningTime() : self::randomWeatherDuration(!$this->thundering, true);
+		$this->weatherCycle = $server->getConfigGroup()->getPropertyBool(YmlServerProperties::LEVEL_SETTINGS_WEATHER_CYCLE, true);
 
 		$cfg = $this->server->getConfigGroup();
 		$this->chunkTickRadius = min($this->server->getViewDistance(), max(0, $cfg->getPropertyInt(YmlServerProperties::CHUNK_TICKING_TICK_RADIUS, 4)));
@@ -939,6 +964,203 @@ class World implements ChunkManager{
 		}
 	}
 
+	private static function randomWeatherDuration(bool $clear, bool $thunder) : int{
+		if($clear){
+			return mt_rand(self::TIME_FULL / 2, self::TIME_FULL * 7);
+		}
+		return $thunder ? mt_rand(3600, 15600) : mt_rand(self::TIME_FULL / 2, self::TIME_FULL);
+	}
+
+	private function tickWeather() : void{
+		$raining = $this->raining;
+		$thundering = $this->thundering;
+		if(--$this->rainTime <= 0){
+			$raining = !$raining;
+		}
+		if(--$this->lightningTime <= 0){
+			$thundering = !$thundering;
+		}
+		if($raining !== $this->raining || $thundering !== $this->thundering){
+			if(!$this->setWeather($raining, $thundering)){
+				//cancelled by a plugin, try again later
+				$this->rainTime = max($this->rainTime, self::TIME_FULL / 2);
+				$this->lightningTime = max($this->lightningTime, self::TIME_FULL / 2);
+			}
+		}
+	}
+
+	/**
+	 * Changes the weather of this world.
+	 *
+	 * @param int|null $duration ticks until the weather changes again, random if not given
+	 *
+	 * @return bool false if the change was cancelled by a plugin
+	 */
+	public function setWeather(bool $raining, bool $thundering, ?int $duration = null) : bool{
+		$ev = new WorldWeatherChangeEvent($this, $raining, $thundering);
+		$ev->call();
+		if($ev->isCancelled()){
+			return false;
+		}
+
+		$rainChanged = $this->raining !== $raining;
+		$thunderChanged = $this->thundering !== $thundering;
+		$wasThundering = $this->isThundering();
+		$wasRaining = $this->raining;
+
+		$this->raining = $raining;
+		$this->thundering = $thundering;
+		if($rainChanged || $duration !== null){
+			$this->rainTime = $duration ?? self::randomWeatherDuration(!$raining, false);
+		}
+		if($thunderChanged || $duration !== null){
+			$this->lightningTime = $duration ?? self::randomWeatherDuration(!$thundering, true);
+		}
+
+		if($wasRaining !== $raining || $wasThundering !== $this->isThundering()){
+			foreach($this->players as $player){
+				$player->getNetworkSession()->syncWorldWeather($raining, $this->isThundering());
+			}
+			$this->skyLightReduction = $this->computeSkyLightReduction();
+		}
+		return true;
+	}
+
+	public function isRaining() : bool{
+		return $this->raining;
+	}
+
+	/**
+	 * Thunderstorms only happen while it is raining.
+	 */
+	public function isThundering() : bool{
+		return $this->raining && $this->thundering;
+	}
+
+	public function getWeatherCycle() : bool{
+		return $this->weatherCycle;
+	}
+
+	public function setWeatherCycle(bool $weatherCycle) : void{
+		$this->weatherCycle = $weatherCycle;
+	}
+
+	/**
+	 * Returns whether rain falls on the given position: it has to be raining, the sky has to be visible and the biome
+	 * must not be dry or snowy.
+	 */
+	public function isRainingAt(Vector3 $pos) : bool{
+		if(!$this->raining || !$this->isInLoadedTerrain($pos)){
+			return false;
+		}
+		$x = $pos->getFloorX();
+		$y = $pos->getFloorY();
+		$z = $pos->getFloorZ();
+		if(!$this->isInWorld($x, $y, $z) || ($this->getHighestBlockAt($x, $z) ?? $y) > $y){
+			return false;
+		}
+		$biome = BiomeRegistry::getInstance()->getBiome($this->getBiomeId($x, $y, $z));
+		return $biome->getRainfall() > 0 && $biome->getTemperature() > 0.15;
+	}
+
+	private function tickPrecipitation(int $chunkX, int $chunkZ) : void{
+		$x = ($chunkX << Chunk::COORD_BIT_SIZE) + mt_rand(0, Chunk::COORD_MASK);
+		$z = ($chunkZ << Chunk::COORD_BIT_SIZE) + mt_rand(0, Chunk::COORD_MASK);
+		$y = $this->getHighestBlockAt($x, $z);
+		if($y === null || !$this->isInWorld($x, $y + 1, $z)){
+			return;
+		}
+		$block = $this->getBlockAt($x, $y, $z);
+		$biome = BiomeRegistry::getInstance()->getBiome($this->getBiomeId($x, $y, $z));
+
+		if($biome->getTemperature() <= 0.15){
+			if($block instanceof Water && $block->isSource()){
+				BlockEventHelper::form($block, VanillaBlocks::ICE(), $block);
+			}elseif($block->getTypeId() !== BlockTypeIds::SNOW_LAYER && $block->getSupportType(Facing::UP) === SupportType::FULL){
+				BlockEventHelper::form($this->getBlockAt($x, $y + 1, $z), VanillaBlocks::SNOW_LAYER(), $block);
+			}
+		}elseif($biome->getRainfall() > 0 && mt_rand(0, 19) === 0){
+			if($block->getTypeId() === BlockTypeIds::CAULDRON){
+				$this->setBlockAt($x, $y, $z, VanillaBlocks::WATER_CAULDRON()->setFillLevel(1));
+			}elseif($block instanceof WaterCauldron && $block->getFillLevel() < FillableCauldron::MAX_FILL_LEVEL){
+				$this->setBlockAt($x, $y, $z, $block->setFillLevel($block->getFillLevel() + 1));
+			}
+		}
+	}
+
+	/**
+	 * Strikes lightning at the given position. Nearby lightning rods attract it.
+	 *
+	 * @return bool false if the strike was cancelled by a plugin or the terrain isn't loaded
+	 */
+	public function strikeLightning(Vector3 $target) : bool{
+		if(!$this->isInLoadedTerrain($target)){
+			return false;
+		}
+		$target = $this->findLightningRod($target) ?? $target;
+
+		$ev = new WorldLightningStrikeEvent($this, $target);
+		$ev->call();
+		if($ev->isCancelled()){
+			return false;
+		}
+		$pos = $ev->getPosition();
+
+		$bolt = new LightningBolt(Location::fromObject($pos, $this));
+		$bolt->spawnToAll();
+		$this->addSound($pos, new ThunderSound());
+
+		$area = new AxisAlignedBB($pos->x - 3, $pos->y - 3, $pos->z - 3, $pos->x + 3, $pos->y + 6, $pos->z + 3);
+		foreach($this->getNearbyEntities($area, $bolt) as $entity){
+			$entity->attack(new EntityDamageEvent($entity, EntityDamageEvent::CAUSE_FIRE, 5));
+			$entity->setOnFire(8);
+		}
+
+		$floor = $pos->floor();
+		$below = $this->getBlock($floor->down());
+		if($below instanceof CopperMaterial){
+			$this->deoxidizeAround($floor->down());
+		}elseif($this->getDifficulty() >= self::DIFFICULTY_NORMAL && $this->getBlock($floor)->getTypeId() === BlockTypeIds::AIR && $below->isSolid()){
+			$this->setBlock($floor, VanillaBlocks::FIRE());
+		}
+		return true;
+	}
+
+	private function findLightningRod(Vector3 $target) : ?Vector3{
+		$centerX = $target->getFloorX();
+		$centerZ = $target->getFloorZ();
+		$best = null;
+		$bestDistance = PHP_INT_MAX;
+		for($x = $centerX - 16; $x <= $centerX + 16; ++$x){
+			for($z = $centerZ - 16; $z <= $centerZ + 16; ++$z){
+				if(!$this->isChunkLoaded($x >> Chunk::COORD_BIT_SIZE, $z >> Chunk::COORD_BIT_SIZE)){
+					continue;
+				}
+				$y = $this->getHighestBlockAt($x, $z);
+				if($y === null || $this->getBlockAt($x, $y, $z)->getTypeId() !== BlockTypeIds::LIGHTNING_ROD){
+					continue;
+				}
+				$distance = ($x - $centerX) ** 2 + ($z - $centerZ) ** 2;
+				if($distance < $bestDistance){
+					$bestDistance = $distance;
+					$best = new Vector3($x + 0.5, $y + 1, $z + 0.5);
+				}
+			}
+		}
+		return $best;
+	}
+
+	/** Lightning removes oxidation from the struck copper block and some of its neighbours. */
+	private function deoxidizeAround(Vector3 $center) : void{
+		for($i = 0; $i < 12; ++$i){
+			$pos = $i === 0 ? $center : $center->add(mt_rand(-2, 2), mt_rand(-1, 1), mt_rand(-2, 2));
+			$block = $this->getBlock($pos);
+			if($block instanceof CopperMaterial && !$block->isWaxed() && $block->getOxidation() !== CopperOxidation::NONE){
+				$this->setBlock($pos, $block->setOxidation($i === 0 ? CopperOxidation::NONE : ($block->getOxidation()->getPrevious() ?? CopperOxidation::NONE)));
+			}
+		}
+	}
+
 	public function isDoingTick() : bool{
 		return $this->doingTick;
 	}
@@ -969,6 +1191,10 @@ class World implements ChunkManager{
 			}else{
 				$this->time++;
 			}
+		}
+
+		if($this->weatherCycle){
+			$this->tickWeather();
 		}
 
 		$this->sunAnglePercentage = $this->computeSunAnglePercentage(); //Sun angle depends on the current time
@@ -1103,8 +1329,14 @@ class World implements ChunkManager{
 		if($resetTime){
 			$time = $this->getTimeOfDay();
 
-			if($time >= World::TIME_NIGHT && $time < World::TIME_SUNRISE){
-				$this->setTime($this->getTime() + World::TIME_FULL - $time);
+			$isNight = $time >= World::TIME_NIGHT && $time < World::TIME_SUNRISE;
+			if($isNight || $this->isThundering()){
+				if($isNight){
+					$this->setTime($this->getTime() + World::TIME_FULL - $time);
+				}
+				if($this->raining){
+					$this->setWeather(false, false);
+				}
 
 				foreach($this->getPlayers() as $p){
 					$p->stopSleep();
@@ -1424,6 +1656,20 @@ class World implements ChunkManager{
 			$entity->onRandomUpdate();
 		}
 
+		if($this->raining){
+			if(mt_rand(0, 15) === 0){
+				$this->tickPrecipitation($chunkX, $chunkZ);
+			}
+			if($this->thundering && mt_rand(0, 99_999) === 0){
+				$x = ($chunkX << Chunk::COORD_BIT_SIZE) + mt_rand(0, Chunk::COORD_MASK);
+				$z = ($chunkZ << Chunk::COORD_BIT_SIZE) + mt_rand(0, Chunk::COORD_MASK);
+				$y = $this->getHighestBlockAt($x, $z);
+				if($y !== null && $this->isRainingAt(new Vector3($x, $y, $z))){
+					$this->strikeLightning(new Vector3($x + 0.5, $y + 1, $z + 0.5));
+				}
+			}
+		}
+
 		$blockFactory = $this->blockStateRegistry;
 		foreach($chunk->getSubChunks() as $Y => $subChunk){
 			if(!$subChunk->isEmptyFast()){
@@ -1469,6 +1715,10 @@ class World implements ChunkManager{
 		$timings->startTiming();
 
 		$this->provider->getWorldData()->setTime($this->time);
+		$this->provider->getWorldData()->setRainLevel($this->raining ? 1.0 : 0.0);
+		$this->provider->getWorldData()->setRainTime($this->rainTime);
+		$this->provider->getWorldData()->setLightningLevel($this->thundering ? 1.0 : 0.0);
+		$this->provider->getWorldData()->setLightningTime($this->lightningTime);
 		$this->saveChunks();
 		$this->provider->getWorldData()->save();
 
@@ -1774,9 +2024,9 @@ class World implements ChunkManager{
 	public function computeSkyLightReduction() : int{
 		$percentage = max(0, min(1, -(cos($this->getSunAngleRadians()) * 2 - 0.5)));
 
-		//TODO: check rain and thunder level
+		$weatherReduction = $this->isThundering() ? 5 : ($this->raining ? 3 : 0);
 
-		return (int) ($percentage * 11);
+		return min(11, (int) ($percentage * 11) + $weatherReduction);
 	}
 
 	/**

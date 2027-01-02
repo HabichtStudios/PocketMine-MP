@@ -23,6 +23,8 @@ declare(strict_types=1);
 
 namespace pocketmine\inventory\transaction\action;
 
+use pocketmine\item\enchantment\VanillaEnchantments;
+use pocketmine\inventory\ArmorInventory;
 use pocketmine\inventory\Inventory;
 use pocketmine\inventory\SlotValidatedInventory;
 use pocketmine\inventory\transaction\TransactionValidationException;
@@ -67,6 +69,14 @@ class SlotChangeAction extends InventoryAction{
 		}
 		if(!$this->inventory->getItem($this->inventorySlot)->equalsExact($this->sourceItem)){
 			throw new TransactionValidationException("Slot does not contain expected original item");
+		}
+		if(
+			$this->inventory instanceof ArmorInventory &&
+			$source->hasFiniteResources() &&
+			$this->sourceItem->hasEnchantment(VanillaEnchantments::BINDING()) &&
+			!$this->targetItem->equalsExact($this->sourceItem)
+		){
+			throw new TransactionValidationException("Item is bound to the wearer by Curse of Binding");
 		}
 		if($this->targetItem->getCount() > $this->targetItem->getMaxStackSize()){
 			throw new TransactionValidationException("Target item exceeds item type max stack size");

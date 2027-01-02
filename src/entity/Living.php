@@ -454,7 +454,12 @@ abstract class Living extends Entity{
 		}
 		if($source->canBeReducedByArmor()){
 			//MCPE uses the same system as PC did pre-1.9
-			$source->setModifier(-$source->getFinalDamage() * $this->getArmorPoints() * 0.04, EntityDamageEvent::MODIFIER_ARMOR);
+			$effectiveness = $this->getArmorPoints() * 0.04;
+			if($source instanceof EntityDamageByEntityEvent && $source->getCause() === EntityDamageEvent::CAUSE_ENTITY_ATTACK && ($damager = $source->getDamager()) instanceof Human){
+				$breach = $damager->getInventory()->getItemInHand()->getEnchantmentLevel(VanillaEnchantments::BREACH());
+				$effectiveness = max(0, $effectiveness - 0.15 * $breach);
+			}
+			$source->setModifier(-$source->getFinalDamage() * $effectiveness, EntityDamageEvent::MODIFIER_ARMOR);
 		}
 
 		$cause = $source->getCause();

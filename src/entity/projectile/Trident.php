@@ -23,6 +23,8 @@ declare(strict_types=1);
 
 namespace pocketmine\entity\projectile;
 
+use pocketmine\item\enchantment\ImpalingEnchantment;
+use pocketmine\item\enchantment\VanillaEnchantments;
 use pocketmine\block\Block;
 use pocketmine\entity\Entity;
 use pocketmine\entity\EntitySizeInfo;
@@ -40,6 +42,7 @@ use pocketmine\network\mcpe\protocol\types\entity\EntityMetadataFlags;
 use pocketmine\player\Player;
 use pocketmine\world\sound\TridentHitBlockSound;
 use pocketmine\world\sound\TridentHitEntitySound;
+use function min;
 
 class Trident extends Projectile{
 
@@ -55,6 +58,9 @@ class Trident extends Projectile{
 	protected bool $canCollide = true;
 
 	protected bool $spawnedInCreative = false;
+
+	/** Set while a trident with Loyalty flies back to its owner */
+	private bool $returning = false;
 
 	public function __construct(
 		Location $location,
@@ -99,9 +105,61 @@ class Trident extends Projectile{
 		if($this->closed){
 			return false;
 		}
-		//TODO: Loyalty enchantment.
+		$hasUpdate = parent::entityBaseTick($tickDiff);
+		if(!$this->isFlaggedForDespawn()){
+			$hasUpdate = $this->tickLoyalty() || $hasUpdate;
+		}
+		return $hasUpdate;
+	}
 
-		return parent::entityBaseTick($tickDiff);
+	private function tickLoyalty() : bool{
+		$loyalty = $this->item->getEnchantmentLevel(VanillaEnchantments::LOYALTY());
+		if($loyalty === 0){
+			return false;
+		}
+		$owner = $this->getOwningEntity();
+		if(!$owner instanceof Player || !$owner->isAlive() || $owner->getWorld() !== $this->getWorld()){
+			if($this->returning){
+				$this->returning = false;
+				$this->setHasGravity(true);
+			}
+			return false;
+		}
+		//also come back after falling for a long time, e.g. when thrown into the void
+		if(!$this->returning && $this->blockHit === null && $this->canCollide && $this->ticksLived < 100 && $this->location->y > $this->getWorld()->getMinY()){
+			//keep being ticked, so that it can return once it hits something
+			return true;
+		}
+
+		$this->returning = true;
+		$this->canCollide = false;
+		$this->blockHit = null;
+		$this->setHasGravity(false);
+
+		$offset = $owner->getEyePos()->subtractVector($this->location);
+		$distance = $offset->length();
+		if($distance < 1.5){
+			$this->pickup($owner);
+			if(!$this->isFlaggedForDespawn()){
+				//inventory is full
+				$this->getWorld()->dropItem($this->location, $this->getItem());
+				$this->flagForDespawn();
+			}
+		}else{
+			$this->setMotion($offset->normalize()->multiply(min($distance, 0.4 + 0.2 * $loyalty)));
+		}
+		return true;
+	}
+
+	protected function move(float $dx, float $dy, float $dz) : void{
+		if(!$this->returning){
+			parent::move($dx, $dy, $dz);
+			return;
+		}
+		//a returning trident flies through blocks
+		$this->location = Location::fromObject($this->location->add($dx, $dy, $dz), $this->location->world, $this->location->yaw, $this->location->pitch);
+		$this->recalculateBoundingBox();
+		$this->getWorld()->onEntityMoved($this);
 	}
 
 	protected function despawnsOnEntityHit() : bool{
@@ -109,7 +167,18 @@ class Trident extends Projectile{
 	}
 
 	protected function onHitEntity(Entity $entityHit, RayTraceResult $hitResult) : void{
+		$baseDamage = $this->damage;
+		$impaling = $this->item->getEnchantmentLevel(VanillaEnchantments::IMPALING());
+		if($impaling > 0 && ImpalingEnchantment::isWet($entityHit)){
+			$this->damage += 2.5 * $impaling;
+		}
 		parent::onHitEntity($entityHit, $hitResult);
+		$this->damage = $baseDamage;
+
+		$world = $this->getWorld();
+		if($world->isThundering() && $this->item->hasEnchantment(VanillaEnchantments::CHANNELING()) && $world->isRainingAt($entityHit->getPosition())){
+			$world->strikeLightning($entityHit->getPosition());
+		}
 
 		$this->canCollide = false;
 		$this->broadcastSound(new TridentHitEntitySound());

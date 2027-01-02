@@ -23,6 +23,9 @@ declare(strict_types=1);
 
 namespace pocketmine\player;
 
+use pocketmine\item\Axe;
+use pocketmine\item\enchantment\VanillaEnchantments;
+use pocketmine\entity\projectile\FishingHook;
 use pocketmine\world\sound\ShieldBlockSound;
 use pocketmine\item\ItemTypeIds;
 use pocketmine\block\BaseSign;
@@ -284,6 +287,8 @@ class Player extends Human implements CommandSender, ChunkListener, IPlayer, Nev
 	protected float $stepHeight = 0.6;
 
 	protected ?Vector3 $sleeping = null;
+
+	private ?FishingHook $fishingHook = null;
 	private ?Position $spawnPosition = null;
 
 	private bool $respawnLocked = false;
@@ -950,7 +955,22 @@ class Player extends Human implements CommandSender, ChunkListener, IPlayer, Nev
 	 * Called by the network system when the pre-spawn sequence is completed (e.g. after sending spawn chunks).
 	 * This fires join events and broadcasts join messages to other online players.
 	 */
+	/**
+	 * Returns the fishing hook the player has cast out, if any.
+	 */
+	public function getFishingHook() : ?FishingHook{
+		return $this->fishingHook;
+	}
+
+	/**
+	 * @internal
+	 */
+	public function setFishingHook(?FishingHook $hook) : void{
+		$this->fishingHook = $hook;
+	}
+
 	public function doFirstSpawn() : void{
+		$this->getNetworkSession()->syncWorldWeather($this->getWorld()->isRaining(), $this->getWorld()->isThundering());
 		if($this->spawned){
 			return;
 		}
@@ -2004,6 +2024,9 @@ class Player extends Human implements CommandSender, ChunkListener, IPlayer, Nev
 			$smashBonus = $heldItem->getSmashBonus($this->getFallDistance());
 			$smashing = $smashBonus > 0;
 			$baseDamage += $smashBonus;
+			if($smashing){
+				$baseDamage += 0.5 * $heldItem->getEnchantmentLevel(VanillaEnchantments::DENSITY()) * $this->getFallDistance();
+			}
 		}
 		$ev = new EntityDamageByEntityEvent($this, $entity, EntityDamageEvent::CAUSE_ENTITY_ATTACK, $baseDamage);
 		if(!$this->canInteract($entity->getLocation(), self::MAX_REACH_DISTANCE_ENTITY_INTERACTION)){
@@ -2041,6 +2064,11 @@ class Player extends Human implements CommandSender, ChunkListener, IPlayer, Nev
 		if($smashing){
 			//a smash attack cancels the fall damage of the attacker
 			$this->resetFallDistance();
+
+			$windBurst = $heldItem->getEnchantmentLevel(VanillaEnchantments::WIND_BURST());
+			if($windBurst > 0){
+				$this->setMotion(new Vector3($this->motion->x, 0.65 + 0.5 * $windBurst, $this->motion->z));
+			}
 		}
 
 		if($ev->getModifier(EntityDamageEvent::MODIFIER_CRITICAL) > 0 && $entity instanceof Living){
@@ -2466,6 +2494,9 @@ class Player extends Human implements CommandSender, ChunkListener, IPlayer, Nev
 	}
 
 	protected function onDispose() : void{
+		$this->fishingHook?->flagForDespawn();
+		$this->fishingHook = null;
+
 		$this->disconnect("Player destroyed");
 		$this->cursorInventory->removeAllViewers();
 		$this->craftingGrid->removeAllViewers();
@@ -2718,8 +2749,16 @@ class Player extends Human implements CommandSender, ChunkListener, IPlayer, Nev
 			}
 		}
 
+		if($this->hasItemCooldown($shield)){
+			return;
+		}
+
 		$source->cancel();
 		$this->broadcastSound(new ShieldBlockSound());
+		if($damager instanceof Human && $damager->getInventory()->getItemInHand() instanceof Axe){
+			//axes disable the shield for a while
+			$this->resetItemCooldown($shield, 100);
+		}
 		if($this->hasFiniteResources() && $shield instanceof Durable && $source->getBaseDamage() >= 3){
 			$shield->applyDamage((int) $source->getBaseDamage() + 1);
 			if($inOffHand){

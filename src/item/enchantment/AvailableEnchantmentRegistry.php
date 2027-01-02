@@ -67,7 +67,7 @@ final class AvailableEnchantmentRegistry{
 		$this->register(Enchantments::SILK_TOUCH(), [Tags::BLOCK_TOOLS], [Tags::SHEARS]);
 		$this->register(
 			Enchantments::UNBREAKING(),
-			[Tags::ARMOR, Tags::WEAPONS, Tags::FISHING_ROD],
+			[Tags::ARMOR, Tags::WEAPONS, Tags::FISHING_ROD, Tags::TRIDENT, Tags::MACE],
 			[Tags::SHEARS, Tags::FLINT_AND_STEEL, Tags::SHIELD, Tags::CARROT_ON_STICK, Tags::ELYTRA, Tags::BRUSH]
 		);
 		$this->register(Enchantments::POWER(), [Tags::BOW], []);
@@ -77,11 +77,23 @@ final class AvailableEnchantmentRegistry{
 		$this->register(
 			Enchantments::MENDING(),
 			[],
-			[Tags::ARMOR, Tags::WEAPONS, Tags::FISHING_ROD,
+			[Tags::ARMOR, Tags::WEAPONS, Tags::FISHING_ROD, Tags::TRIDENT, Tags::MACE,
 				Tags::SHEARS, Tags::FLINT_AND_STEEL, Tags::SHIELD, Tags::CARROT_ON_STICK, Tags::ELYTRA, Tags::BRUSH]
 		);
 		$this->register(Enchantments::VANISHING(), [], [Tags::ALL]);
 		$this->register(Enchantments::SWIFT_SNEAK(), [], [Tags::LEGGINGS]);
+		$this->register(Enchantments::BINDING(), [], [Tags::ARMOR, Tags::ELYTRA]);
+		$this->register(Enchantments::DEPTH_STRIDER(), [Tags::BOOTS], []);
+		$this->register(Enchantments::SOUL_SPEED(), [], [Tags::BOOTS]);
+		$this->register(Enchantments::LUCK_OF_THE_SEA(), [Tags::FISHING_ROD], []);
+		$this->register(Enchantments::LURE(), [Tags::FISHING_ROD], []);
+		$this->register(Enchantments::IMPALING(), [Tags::TRIDENT], []);
+		$this->register(Enchantments::RIPTIDE(), [Tags::TRIDENT], []);
+		$this->register(Enchantments::LOYALTY(), [Tags::TRIDENT], []);
+		$this->register(Enchantments::CHANNELING(), [Tags::TRIDENT], []);
+		$this->register(Enchantments::DENSITY(), [Tags::MACE], []);
+		$this->register(Enchantments::BREACH(), [Tags::MACE], []);
+		$this->register(Enchantments::WIND_BURST(), [], [Tags::MACE]);
 	}
 
 	/**

@@ -23,6 +23,9 @@ declare(strict_types=1);
 
 namespace pocketmine\item;
 
+use pocketmine\world\sound\TridentRiptideSound;
+use pocketmine\item\enchantment\ImpalingEnchantment;
+use pocketmine\item\enchantment\VanillaEnchantments;
 use pocketmine\block\Block;
 use pocketmine\entity\Entity;
 use pocketmine\entity\Location;
@@ -45,6 +48,20 @@ class Trident extends Tool implements Releasable{
 		$diff = $player->getItemUseDuration();
 		if($diff < 14){
 			return ItemUseResult::FAIL;
+		}
+
+		$riptide = $this->getEnchantmentLevel(VanillaEnchantments::RIPTIDE());
+		if($riptide > 0){
+			if(!self::isWet($player)){
+				return ItemUseResult::FAIL;
+			}
+			$player->setMotion($player->getDirectionVector()->multiply(0.75 * (1 + $riptide)));
+			$player->resetFallDistance();
+			$player->getWorld()->addSound($player->getPosition(), new TridentRiptideSound($riptide));
+			if($player->hasFiniteResources()){
+				$this->applyDamage(self::DAMAGE_ON_THROW);
+			}
+			return ItemUseResult::SUCCESS;
 		}
 
 		$item = $this->pop();
@@ -76,6 +93,10 @@ class Trident extends Tool implements Releasable{
 		$location->getWorld()->addSound($location, new TridentThrowSound());
 
 		return ItemUseResult::SUCCESS;
+	}
+
+	private static function isWet(Player $player) : bool{
+		return ImpalingEnchantment::isWet($player);
 	}
 
 	public function getAttackPoints() : int{

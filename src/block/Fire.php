@@ -134,7 +134,10 @@ class Fire extends BaseFire implements Ageable, HorizontalConnectable{
 		$canSpread = true;
 
 		if(!$down->burnsForever()){
-			//TODO: check rain
+			if($this->isExposedToRain() && mt_rand(0, 99) < 20 + $this->age * 3){
+				$this->position->getWorld()->setBlock($this->position, VanillaBlocks::AIR());
+				return;
+			}
 			if($this->age === self::MAX_AGE){
 				if(!$down->isFlammable() && mt_rand(0, 3) === 3){ //1/4 chance to extinguish
 					$canSpread = false;
@@ -163,6 +166,19 @@ class Fire extends BaseFire implements Ageable, HorizontalConnectable{
 
 	public function onScheduledUpdate() : void{
 		$this->onRandomTick();
+	}
+
+	private function isExposedToRain() : bool{
+		$world = $this->position->getWorld();
+		if($world->isRainingAt($this->position)){
+			return true;
+		}
+		foreach(Facing::HORIZONTAL as $face){
+			if($world->isRainingAt($this->position->getSide($face))){
+				return true;
+			}
+		}
+		return false;
 	}
 
 	private function hasAdjacentFlammableBlocks() : bool{

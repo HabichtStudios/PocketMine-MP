@@ -136,7 +136,7 @@ class Bed extends Transparent implements Colored, HorizontalFacing{
 
 			$isNight = ($time >= World::TIME_NIGHT && $time < World::TIME_SUNRISE);
 
-			if(!$isNight){
+			if(!$isNight && !$this->position->getWorld()->isThundering()){
 				$player->sendMessage(KnownTranslationFactory::tile_bed_noSleep()->prefix(TextFormat::GRAY));
 
 				return true;

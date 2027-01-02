@@ -183,6 +183,10 @@ class Farmland extends Transparent{
 			}
 		}
 
+		if($world->isRainingAt($this->position->up())){
+			return true;
+		}
+
 		//no water found at cached position - search the whole area
 		//y will increment after x/z have been exhausted, as usually water will be at the same Y as the farmland
 		for($y = 0; $y < self::WATER_SEARCH_VERTICAL_LENGTH; $y++){

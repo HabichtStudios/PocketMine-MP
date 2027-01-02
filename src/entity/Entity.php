@@ -668,6 +668,10 @@ abstract class Entity{
 			$hasUpdate = true;
 		}
 
+		if($this->isOnFire() && $this->ticksLived % 10 === 0 && $this->getWorld()->isRainingAt($this->location)){
+			$this->extinguish(EntityExtinguishEvent::CAUSE_RAIN);
+		}
+
 		if($this->isOnFire() && $this->doOnFireTick($tickDiff)){
 			$hasUpdate = true;
 		}

@@ -23,6 +23,8 @@ declare(strict_types=1);
 
 namespace pocketmine\network\mcpe;
 
+use pocketmine\network\mcpe\protocol\types\LevelEvent;
+use pocketmine\network\mcpe\protocol\LevelEventPacket;
 use pmmp\encoding\ByteBufferReader;
 use pmmp\encoding\ByteBufferWriter;
 use pmmp\encoding\DataDecodeException;
@@ -1366,12 +1368,17 @@ class NetworkSession{
 			$this->syncWorldTime($world->getTime());
 			$this->syncWorldDifficulty($world->getDifficulty());
 			$this->syncWorldSpawnPoint($world->getSpawnLocation());
-			//TODO: weather needs to be synced here (when implemented)
+			$this->syncWorldWeather($world->isRaining(), $world->isThundering());
 		}
 	}
 
 	public function syncWorldTime(int $worldTime) : void{
 		$this->sendDataPacket(SetTimePacket::create($worldTime));
+	}
+
+	public function syncWorldWeather(bool $raining, bool $thundering) : void{
+		$this->sendDataPacket(LevelEventPacket::create($raining ? LevelEvent::START_RAIN : LevelEvent::STOP_RAIN, $raining ? 65535 : 0, null));
+		$this->sendDataPacket(LevelEventPacket::create($thundering ? LevelEvent::START_THUNDER : LevelEvent::STOP_THUNDER, $thundering ? 65535 : 0, null));
 	}
 
 	public function syncWorldDifficulty(int $worldDifficulty) : void{
